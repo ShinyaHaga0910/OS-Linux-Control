@@ -271,6 +271,7 @@ def create_student_session(event):
     DDB.put_item(TableName=TABLE_NAME, Item={
         "pk": {"S": f"STUDENT_SESSION#{digest(token)}"},
         "kind": {"S": "student_session"},
+        **({"portalCode": {"S": issue_pair(server_id, server, lifetime)}} if PORTAL_CLIENT else {}),
         "role": {"S": "student"},
         "serverId": {"S": server_id},
         "serverTokenHash": {"S": attr_s(server, "tokenHash")},
@@ -395,6 +396,190 @@ def paired_mission_cell(missions, stored_name, display_name):
     )
 
 
+PORTAL_CLIENT = os.environ.get("PORTAL_CLIENT", "")
+CHECKS_PAGE = ""  # embedded by tools/build-template.py
+
+
+def checks_page():
+    import gzip
+    if not PORTAL_CLIENT or not CHECKS_PAGE:
+        return response(404, {})
+    nonce = secrets.token_urlsafe(24)
+    page = gzip.decompress(base64.b64decode(CHECKS_PAGE)).decode("utf-8")
+    result = response(200, page.replace("__CLIENT__", html.escape(PORTAL_CLIENT, quote=True))
+                      .replace("__NONCE__", nonce), "text/html; charset=utf-8")
+    result["headers"]["Content-Security-Policy"] = (
+        "default-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; "
+        f"script-src 'nonce-{nonce}' https://accounts.google.com/gsi/client; "
+        "frame-src https://accounts.google.com; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; "
+        "connect-src 'self' https://accounts.google.com/gsi/; img-src 'self' data: https://accounts.google.com"
+    )
+    result["headers"]["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return result
+
+
+def read_record(key):
+    return DDB.get_item(TableName=TABLE_NAME, Key={"pk": {"S": key}},
+                        ConsistentRead=True).get("Item", {})
+
+
+def issue_pair(server_id, server, lifetime):
+    # Independent of the dashboard URL and the permanent Lab credential.
+    code = secrets.token_urlsafe(16)
+    DDB.put_item(TableName=TABLE_NAME, Item={
+        "pk": {"S": "PAIR#" + digest(code)},
+        "serverId": {"S": server_id},
+        "serverTokenHash": server["tokenHash"],
+        "expiresAt": {"N": str(int(time.time()) + lifetime)},
+    })
+    return code
+
+
+def verified_server(record, email):
+    server_id = attr_s(record, "serverId")
+    if not SERVER_ID_RE.fullmatch(server_id):
+        return None
+    server = read_record("SERVER#" + server_id)
+    if (attr_s(server, "studentEmail") == email and attr_s(server, "tokenHash")
+            and server["tokenHash"] == record.get("serverTokenHash")):
+        return server
+
+
+def pair_student(event, identity, email):
+    try:
+        code = text_field(parse_body(event), "code", 22)
+    except (ValueError, UnicodeDecodeError):
+        return False
+    if not re.fullmatch(r"[A-Za-z0-9_-]{22}", code):
+        return False
+    key = "PAIR#" + digest(code)
+    pair = read_record(key)
+    if not verified_server(pair, email):
+        return False
+    # DynamoDB TTL cleanup is asynchronous. Enforce expiry and consume atomically.
+    try:
+        DDB.delete_item(TableName=TABLE_NAME, Key={"pk": {"S": key}},
+                        ConditionExpression="expiresAt > :now",
+                        ExpressionAttributeValues={":now": {"N": str(int(time.time()))}})
+    except DDB.exceptions.ConditionalCheckFailedException:
+        return False
+    DDB.put_item(TableName=TABLE_NAME, Item={
+        "pk": {"S": identity}, "serverId": pair["serverId"],
+        "serverTokenHash": pair["serverTokenHash"],
+    })
+    return True
+
+
+def portal_scores(server):
+    missions = server.get("missions", {}).get("M", {})
+    scores = {}
+    for name, _ in DISPLAY_MISSIONS:
+        if name in {"P6", "M6"}:
+            parts = [mission_score(missions, name + suffix) for suffix in ("U", "C")]
+            if any(parts):
+                scores[name] = {
+                    "passed": sum(p["passed"] for p in parts if p), "total": 6,
+                    "complete": all(p and p["complete"] for p in parts),
+                    "ubuntu": parts[0], "cloud": parts[1],
+                }
+        elif (score := mission_score(missions, name)):
+            scores[name] = score
+    return scores
+
+
+def current_job(server):
+    job = read_record("CHECK#" + attr_s(server, "serverId"))
+    if (not job or job.get("serverTokenHash") != server.get("tokenHash")
+            or job.get("studentEmail") != server.get("studentEmail")):
+        return {}
+    if int(job["expiresAt"]["N"]) <= time.time():
+        return {}
+    state = attr_s(job, "jobState")
+    if state in ("waiting", "running") and int(job["deadline"]["N"]) <= time.time():
+        state = "expired"
+    return {"task": attr_s(job, "task"), "state": state, "id": attr_s(job, "jobId")}
+
+
+def request_check(event, server):
+    try:
+        task = text_field(parse_body(event), "task", 2)
+    except (ValueError, UnicodeDecodeError):
+        return False
+    if task not in dict(DISPLAY_MISSIONS):
+        return False
+    now = int(time.time())
+    try:
+        DDB.put_item(TableName=TABLE_NAME, Item={
+            "pk": {"S": "CHECK#" + attr_s(server, "serverId")},
+            "jobId": {"S": secrets.token_hex(16)}, "task": {"S": task},
+            "jobState": {"S": "waiting"}, "studentEmail": server["studentEmail"],
+            "serverTokenHash": server["tokenHash"], "deadline": {"N": str(now + 60)},
+            "expiresAt": {"N": str(now + 900)},
+        }, ConditionExpression="attribute_not_exists(pk) OR deadline <= :now",
+            ExpressionAttributeValues={":now": {"N": str(now)}})
+    except DDB.exceptions.ConditionalCheckFailedException:
+        pass  # Show the existing job instead of starting another one.
+    return True
+
+
+def lab_check(event):
+    # The student's foreground CloudShell process only accepts a fixed course task ID.
+    try:
+        body = parse_body(event)
+        server_id = text_field(body, "server_id", 64)
+        if not SERVER_ID_RE.fullmatch(server_id):
+            raise ValueError()
+    except (ValueError, UnicodeDecodeError):
+        return response(400, {})
+    auth = header(event, "Authorization")
+    server = read_record("SERVER#" + server_id)
+    if not PORTAL_CLIENT or not auth.startswith("Bearer ") or not valid_secret(auth[7:], attr_s(server, "tokenHash")):
+        return response(403, {})
+    job = current_job(server)
+    finishing = "id" in body
+    expected = "running" if finishing else "waiting"
+    if job.get("state") != expected or (finishing and job["id"] != body["id"]):
+        return response(200, {})
+    now = int(time.time())
+    state = ("saved" if body.get("saved") is True else "failed") if finishing else "running"
+    try:
+        DDB.update_item(TableName=TABLE_NAME, Key={"pk": {"S": "CHECK#" + server_id}},
+                        UpdateExpression="SET jobState=:state, deadline=:deadline",
+                        ConditionExpression="jobId=:id AND jobState=:old AND deadline > :now",
+                        ExpressionAttributeValues={
+                            ":id": {"S": job["id"]}, ":old": {"S": expected}, ":state": {"S": state},
+                            ":deadline": {"N": str(now if finishing else now + 210)}, ":now": {"N": str(now)},
+                        })
+    except DDB.exceptions.ConditionalCheckFailedException:
+        return response(200, {})
+    return response(200, {} if finishing else {"task": job["task"], "id": job["id"]})
+
+
+def portal(event):
+    context = event.get("requestContext", {})
+    origin = "https://" + context.get("domainName", "")
+    if not PORTAL_CLIENT or header(event, "Origin") not in ("", origin):
+        return response(403, {"error": "forbidden"})
+    route = event["routeKey"]
+    # Only trust claims delivered by the HTTP API JWT authorizer.
+    claims = event["requestContext"].get("authorizer", {}).get("jwt", {}).get("claims", {})
+    subject = claims.get("sub", "")
+    email = str(claims.get("email", "")).lower()
+    if (claims.get("iss") != "https://accounts.google.com" or claims.get("aud") != PORTAL_CLIENT
+            or claims.get("hd") != "jdu.uz" or str(claims.get("email_verified")).lower() != "true"
+            or not re.fullmatch(r"[^@\s]+@jdu[.]uz", email) or not subject
+            or not str(claims.get("exp")).isdigit() or int(claims["exp"]) <= time.time()):
+        return response(403, {"error": "forbidden"})
+    identity = "GOOGLE#" + digest(subject)
+    if route == "POST /portal/link" and not pair_student(event, identity, email):
+        return response(400, {"error": "invalid link"})
+    server = verified_server(read_record(identity), email)
+    if route == "POST /portal/check" and (not server or not request_check(event, server)):
+        return response(400, {"error": "invalid task"})
+    return response(200, {"job": current_job(server) if server else {}, "linked": bool(server), "expires": int(claims["exp"]),
+                       "scores": portal_scores(server) if server else {}})
+
+
 def dashboard(event, personal=False):
     query = event.get("queryStringParameters") or {}
     token = query.get("session", "")
@@ -449,7 +634,13 @@ def dashboard(event, personal=False):
         f'<button type="submit" name="lang" value="{code}" lang="{code}" aria-pressed="{str(code == language).lower()}">{name}</button>'
         for code, name in (("ja", "日本語"), ("uz", "O‘zbekcha"), ("ru", "Русский"))
     )
-    page = f"""<!doctype html><html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>{title}</title><style>body{{font-family:system-ui,sans-serif;margin:24px;background:#f4f6f8;color:#18212b}}h1{{font-size:1.35rem}}p{{color:#52606d}}nav form{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}}button{{min-height:36px;padding:6px 12px;background:white;border:1px solid #8b9bab;border-radius:6px;color:#18212b;cursor:pointer}}button[aria-pressed=true]{{background:#174f83;color:white;border-color:#174f83}}button:focus-visible{{outline:3px solid #c14c00;outline-offset:2px}}.wrap{{overflow:auto;background:white;border:1px solid #d9e2ec;border-radius:10px}}table{{border-collapse:separate;border-spacing:0;width:100%;min-width:1500px}}th,td{{padding:10px;border-bottom:1px solid #e6eaf0;text-align:center}}th:first-child{{text-align:left;position:sticky;left:0;min-width:220px}}tbody th{{background:white;z-index:1}}thead th:first-child{{z-index:3}}thead th{{background:#edf2f7;position:sticky;top:0;z-index:2}}td span,small{{color:#66788a}}.done{{background:#e5f7ea;color:#176b32}}.partial{{background:#fff3d6;color:#815500}}.missing{{color:#8997a5}}footer{{margin-top:12px;font-size:.85rem;color:#66788a}}</style></head><body><header><nav aria-label="{labels['language']}"><form method="get"><span>{labels['language']}:</span><input type="hidden" name="session" value="{session_value}">{language_buttons}</form></nav></header><main><h1>{title}</h1><p>{labels['intro']}</p><div class="wrap" role="region" aria-label="{labels['table']}" tabindex="0"><table><caption>{labels['table']}</caption><thead><tr><th scope="col">{email_header}</th>{''.join(f'<th scope="col">{name}</th>' for name, _ in DISPLAY_MISSIONS)}<th scope="col">{labels['updated']}</th></tr></thead><tbody>{body_rows}</tbody></table></div></main><footer>{footer}</footer></body></html>"""
+    hint = ""
+    if personal and PORTAL_CLIENT and attr_s(item, "portalCode"):
+        label = {"ja": "教材サイトの初回連携コード（このページの有効期間内に1回のみ使用）",
+                 "uz": "Darslik uchun bir martalik kod. Sahifa amal qilayotganda kiriting.",
+                 "ru": "Одноразовый код для учебника. Введите его до истечения срока действия страницы."}
+        hint = f'<p>{label[language]} <code>{html.escape(attr_s(item, "portalCode"))}</code></p>'
+    page = f"""<!doctype html><html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>{title}</title><style>body{{font-family:system-ui,sans-serif;margin:24px;background:#f4f6f8;color:#18212b}}h1{{font-size:1.35rem}}p{{color:#52606d}}nav form{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}}button{{min-height:36px;padding:6px 12px;background:white;border:1px solid #8b9bab;border-radius:6px;color:#18212b;cursor:pointer}}button[aria-pressed=true]{{background:#174f83;color:white;border-color:#174f83}}button:focus-visible{{outline:3px solid #c14c00;outline-offset:2px}}.wrap{{overflow:auto;background:white;border:1px solid #d9e2ec;border-radius:10px}}table{{border-collapse:separate;border-spacing:0;width:100%;min-width:1500px}}th,td{{padding:10px;border-bottom:1px solid #e6eaf0;text-align:center}}th:first-child{{text-align:left;position:sticky;left:0;min-width:220px}}tbody th{{background:white;z-index:1}}thead th:first-child{{z-index:3}}thead th{{background:#edf2f7;position:sticky;top:0;z-index:2}}td span,small{{color:#66788a}}.done{{background:#e5f7ea;color:#176b32}}.partial{{background:#fff3d6;color:#815500}}.missing{{color:#8997a5}}footer{{margin-top:12px;font-size:.85rem;color:#66788a}}</style></head><body><header><nav aria-label="{labels['language']}"><form method="get"><span>{labels['language']}:</span><input type="hidden" name="session" value="{session_value}">{language_buttons}</form></nav></header><main><h1>{title}</h1>{hint}<p>{labels['intro']}</p><div class="wrap" role="region" aria-label="{labels['table']}" tabindex="0"><table><caption>{labels['table']}</caption><thead><tr><th scope="col">{email_header}</th>{''.join(f'<th scope="col">{name}</th>' for name, _ in DISPLAY_MISSIONS)}<th scope="col">{labels['updated']}</th></tr></thead><tbody>{body_rows}</tbody></table></div></main><footer>{footer}</footer></body></html>"""
     result = response(200, page, "text/html; charset=utf-8")
     result["headers"]["Content-Language"] = language
     return result
@@ -458,6 +649,12 @@ def dashboard(event, personal=False):
 def handler(event, context):
     route = event.get("routeKey", "")
     try:
+        if route == "POST /student/check":
+            return lab_check(event)
+        if route == "GET /checks":
+            return checks_page()
+        if route in {"POST /portal/check", "GET /portal/me", "POST /portal/link"}:
+            return portal(event)
         if route == "POST /register":
             return register(event)
         if route == "POST /status":

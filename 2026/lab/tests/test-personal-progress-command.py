@@ -73,3 +73,21 @@ with tempfile.TemporaryDirectory() as temporary:
     else:
         raise AssertionError("Invalid Ubuntu progress credentials accepted")
 print("PASS CloudShell and Ubuntu personal helper authorization, private output, and URL validation")
+
+from unittest.mock import patch
+with patch.object(app.subprocess, "run", return_value=types.SimpleNamespace(stdout="REPORT    PASS (server lab)")) as run:
+    for task in ["P0","P1","M1","P2","M2","P3","M3","P4","M4","P5","M5","P6","M6","M7"]:
+        run.reset_mock()
+        assert app.run_check(task)
+        assert run.call_args_list[0].args[0][-3:] == ["jdu-ubuntu", "/usr/local/bin/jdu-check", task]
+        assert run.call_count == (2 if task in {"P6", "M6"} else 1)
+    run.reset_mock()
+    try:
+        app.run_check("unknown")
+        raise AssertionError("unexpected task")
+    except ValueError:
+        pass
+    run.assert_not_called()
+    run.return_value.stdout = "REPORT    FAIL"
+    assert not app.run_check("M6")
+print("PASS fixed browser-grading commands and two-sided transfer checks")

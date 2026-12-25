@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
+import base64
+import gzip
 import json
 from pathlib import Path
 
 
 root = Path(__file__).resolve().parents[1]
 lambda_code = (root / "lambda" / "progress_app.py").read_text(encoding="utf-8")
+
+page = (root / "lambda" / "checks.html").read_bytes()
+packed = base64.b64encode(gzip.compress(page, mtime=0)).decode("ascii")
+lambda_code = lambda_code.replace('CHECKS_PAGE = ""', f'CHECKS_PAGE = "{packed}"')
 
 template = {
     "AWSTemplateFormatVersion": "2010-09-09",
@@ -26,6 +32,11 @@ template = {
             "NoEcho": True,
             "AllowedPattern": "[0-9a-f]{64}",
         },
+        "PortalGoogleClientId": {
+            "Type": "String", "Default": "",
+            "AllowedPattern": "^$|^[0-9]+-[a-zA-Z0-9_-]+[.]apps[.]googleusercontent[.]com$",
+            "Description": "Public Google Web client ID. Leave empty to disable student portal.",
+        },
         "SessionTtlSeconds": {
             "Type": "Number",
             "Default": 1800,
@@ -33,6 +44,7 @@ template = {
             "MaxValue": 3600,
         },
     },
+    "Conditions": {"HasPortal": {"Fn::Not": [{"Fn::Equals": [{"Ref": "PortalGoogleClientId"}, ""]}]}},
     "Resources": {
         "ProgressTable": {
             "Type": "AWS::DynamoDB::Table",
@@ -58,6 +70,7 @@ template = {
                 "Timeout": 15,
                 "Environment": {
                     "Variables": {
+                        "PORTAL_CLIENT": {"Ref": "PortalGoogleClientId"},
                         "TABLE_NAME": {"Ref": "ProgressTable"},
                         "ADMIN_KEY_HASH": {"Ref": "AdminKeyHash"},
                         "REGISTRATION_KEY_HASH": {"Ref": "RegistrationKeyHash"},
@@ -134,7 +147,45 @@ for logical_id, method, path in [
         },
     }
 
+resources = template["Resources"]
+resources["PortalAuthorizer"] = {
+    "Type": "AWS::ApiGatewayV2::Authorizer", "Condition": "HasPortal",
+    "Properties": {
+        "ApiId": {"Ref": "ProgressApi"}, "AuthorizerType": "JWT",
+        "Name": "JduStudentGoogle", "IdentitySource": ["$request.header.Authorization"],
+        "JwtConfiguration": {"Issuer": "https://accounts.google.com",
+                             "Audience": [{"Ref": "PortalGoogleClientId"}]},
+    },
+}
+for name, method, path in [("Me", "GET", "me"), ("Link", "POST", "link"), ("Check", "POST", "check")]:
+    resources["Portal" + name + method] = {
+        "Type": "AWS::ApiGatewayV2::Route", "Condition": "HasPortal",
+        "Properties": {
+            "ApiId": {"Ref": "ProgressApi"}, "RouteKey": f"{method} /portal/{path}",
+            "Target": {"Fn::Join": ["/", ["integrations", {"Ref": "ProgressIntegration"}]]},
+            "AuthorizationType": "JWT", "AuthorizerId": {"Ref": "PortalAuthorizer"},
+        },
+    }
+
+resources["ChecksPage"] = {
+    "Type": "AWS::ApiGatewayV2::Route", "Condition": "HasPortal",
+    "Properties": {
+        "ApiId": {"Ref": "ProgressApi"}, "RouteKey": "GET /checks",
+        "Target": {"Fn::Join": ["/", ["integrations", {"Ref": "ProgressIntegration"}]]},
+    },
+}
+resources["StudentCheckRoute"] = {
+    "Type": "AWS::ApiGatewayV2::Route", "Condition": "HasPortal",
+    "Properties": {
+        "ApiId": {"Ref": "ProgressApi"}, "RouteKey": "POST /student/check",
+        "Target": {"Fn::Join": ["/", ["integrations", {"Ref": "ProgressIntegration"}]]},
+    },
+}
+
 destination = root / "cloudformation" / "progress-server.json"
 destination.parent.mkdir(parents=True, exist_ok=True)
-destination.write_text(json.dumps(template, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+payload = json.dumps(template, ensure_ascii=False, indent=1) + "\n"
+if len(payload.encode("utf-8")) > 51200:
+    raise ValueError("Template exceeds the CloudFormation inline size limit")
+destination.write_text(payload, encoding="utf-8", newline="\n")
 print(destination)
