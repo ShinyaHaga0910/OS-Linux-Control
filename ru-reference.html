@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Основы Ubuntu и ОС: термины и краткий справочник команд · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-reference.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-reference.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-reference.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details open><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html" aria-current="page"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>REF · Справочник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/reference.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Основы Ubuntu и ОС: термины и краткий справочник команд</h1>
+<p>Среда: Ubuntu Server 24.04 LTS / открытый Lab v1.0.0. Это не таблица для заучивания. Найдите команду по задаче, затем при необходимости перечитайте в учебнике параметры и способ проверки.</p>
+<h2>Термины</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Русский термин</th>
+<th>English</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ОС</td>
+<td>operating system</td>
+<td>Базовая система, управляющая оборудованием и предоставляющая функции процессов, файлов, контроля доступа и связи.</td>
+</tr>
+<tr class="even">
+<td>ядро</td>
+<td>kernel</td>
+<td>Центральная работающая часть ОС; управляет процессором, памятью, устройствами, процессами, файлами и сетью.</td>
+</tr>
+<tr class="odd">
+<td>пространство пользователя</td>
+<td>user space</td>
+<td>Область работы обычных программ, включая оболочку, команды и службы, отделённая от ядра.</td>
+</tr>
+<tr class="even">
+<td>дистрибутив</td>
+<td>distribution</td>
+<td>Набор ядра Linux, инструментов, пакетов, настроек и правил обновления; Ubuntu — пример.</td>
+</tr>
+<tr class="odd">
+<td>интерфейс командной строки</td>
+<td>command-line interface (CLI)</td>
+<td>Способ обмена текстовыми командами и результатами.</td>
+</tr>
+<tr class="even">
+<td>терминал</td>
+<td>terminal</td>
+<td>Экран или интерактивное соединение для ввода и вывода текста.</td>
+</tr>
+<tr class="odd">
+<td>командная оболочка</td>
+<td>shell</td>
+<td>Программа, разбирающая текст и выполняющая команды; в практике обычно Bash.</td>
+</tr>
+<tr class="even">
+<td>файл</td>
+<td>file</td>
+<td>Базовый объект хранения содержимого и метаданных.</td>
+</tr>
+<tr class="odd">
+<td>каталог</td>
+<td>directory</td>
+<td>Особый файл, связывающий имена объектов и образующий иерархию.</td>
+</tr>
+<tr class="even">
+<td>путь</td>
+<td>path</td>
+<td>Строка, указывающая объект через последовательность каталогов.</td>
+</tr>
+<tr class="odd">
+<td>владелец</td>
+<td>owner</td>
+<td>Пользователь, записанный владельцем в метаданных файла или каталога.</td>
+</tr>
+<tr class="even">
+<td>основная группа</td>
+<td>primary group</td>
+<td>Одна базовая группа, назначенная пользователю.</td>
+</tr>
+<tr class="odd">
+<td>дополнительная группа</td>
+<td>supplementary group</td>
+<td>Группа, в которой пользователь состоит дополнительно, например для общего ресурса.</td>
+</tr>
+<tr class="even">
+<td>права доступа</td>
+<td>permission</td>
+<td>Разрешения чтения (r), записи (w), выполнения (x) для владельца (u), группы (g), остальных (o).</td>
+</tr>
+<tr class="odd">
+<td>программа</td>
+<td>program</td>
+<td>Сохранённые на накопителе исполняемые инструкции и связанные файлы.</td>
+</tr>
+<tr class="even">
+<td>процесс</td>
+<td>process</td>
+<td>Работающий в памяти экземпляр программы со своим PID и учётными данными.</td>
+</tr>
+<tr class="odd">
+<td>пакет</td>
+<td>package</td>
+<td>Набор файлов, версии, зависимостей и действий для распространения и установки ПО.</td>
+</tr>
+<tr class="even">
+<td>служба</td>
+<td>service</td>
+<td>Управляемая системой длительная фоновая функция и её единица управления.</td>
+</tr>
+<tr class="odd">
+<td>юнит</td>
+<td>unit</td>
+<td>Конфигурационная единица, через которую systemd управляет службой или другим ресурсом.</td>
+</tr>
+<tr class="even">
+<td>сокет</td>
+<td>socket</td>
+<td>Интерфейс процесса к сетевым функциям ядра.</td>
+</tr>
+<tr class="odd">
+<td>ожидание соединений</td>
+<td>listen</td>
+<td>Состояние сокета, готового принимать соединения клиентов.</td>
+</tr>
+<tr class="even">
+<td>обратная петля</td>
+<td>loopback</td>
+<td>Виртуальный сетевой интерфейс для обмена внутри одного хоста; пример IPv4 — <code>127.0.0.1</code>.</td>
+</tr>
+<tr class="odd">
+<td>порт</td>
+<td>port</td>
+<td>Число для различения точек сетевого обмена внутри хоста.</td>
+</tr>
+<tr class="even">
+<td>журнал</td>
+<td>log</td>
+<td>Записи истории работы, ошибок и изменения состояния программы или ОС.</td>
+</tr>
+<tr class="odd">
+<td>локальный</td>
+<td>local</td>
+<td>Среда, из которой начинается SSH-соединение или перенос SCP; здесь AWS CloudShell.</td>
+</tr>
+<tr class="even">
+<td>удалённый</td>
+<td>remote</td>
+<td>Сервер назначения SSH/SCP; здесь Ubuntu EC2.</td>
+</tr>
+<tr class="odd">
+<td>аутентификация</td>
+<td>authentication</td>
+<td>Проверка, действительно ли субъект тот, за кого себя выдаёт.</td>
+</tr>
+<tr class="even">
+<td>проверка прав доступа</td>
+<td>authorization</td>
+<td>Решение, разрешена ли аутентифицированному субъекту конкретная операция.</td>
+</tr>
+</tbody>
+</table>
+</div><h2>Основные команды</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Задача</th>
+<th>Команда и параметры</th>
+<th>Риск или частая ошибка</th>
+<th>Проверка результата</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Текущий каталог</td>
+<td><code>pwd</code></td>
+<td>Не судите только по строке приглашения.</td>
+<td>Сопоставьте путь с хостом и пользователем.</td>
+</tr>
+<tr class="even">
+<td>Переход</td>
+<td><code>cd PATH</code>, <code>cd ..</code>, <code>cd ~</code></td>
+<td>Относительный путь зависит от текущего каталога.</td>
+<td><code>pwd</code>.</td>
+</tr>
+<tr class="odd">
+<td>Список</td>
+<td><code>ls -la</code>, <code>ls -ld DIR</code></td>
+<td><code>-l DIR</code> показывает содержимое, <code>-ld DIR</code> — сам каталог.</td>
+<td>При необходимости <code>stat</code>, <code>tree</code>.</td>
+</tr>
+<tr class="even">
+<td>Дерево каталогов</td>
+<td><code>tree PATH</code></td>
+<td>Не показывает всё содержимое файлов и все подробности прав.</td>
+<td>Сопоставьте с <code>ls -l</code>.</td>
+</tr>
+<tr class="odd">
+<td>Создание каталога</td>
+<td><code>mkdir -p PATH</code></td>
+<td>Не создайте ошибочное дерево из-за неверного пути.</td>
+<td><code>tree</code>, <code>ls -ld</code>.</td>
+</tr>
+<tr class="even">
+<td>Копирование</td>
+<td><code>cp SOURCE DEST</code></td>
+<td>Не перепутайте источник и назначение; берегитесь перезаписи.</td>
+<td><code>cat</code>, <code>sha256sum</code>.</td>
+</tr>
+<tr class="odd">
+<td>Перемещение или переименование</td>
+<td><code>mv SOURCE DEST</code></td>
+<td>Возможна непреднамеренная перезапись.</td>
+<td><code>ls</code>.</td>
+</tr>
+<tr class="even">
+<td>Удаление</td>
+<td><code>rm FILE</code></td>
+<td>Обычно нет «корзины»; в заданиях не используйте <code>rm -rf</code>.</td>
+<td>Перед удалением <code>pwd</code>, <code>ls</code>; после него убедитесь в отсутствии.</td>
+</tr>
+<tr class="odd">
+<td>Редактирование</td>
+<td><code>nano FILE</code></td>
+<td>Проверьте путь и сохранение.</td>
+<td><code>Ctrl+O</code>, <code>Enter</code>, <code>Ctrl+X</code>, затем <code>cat</code>.</td>
+</tr>
+<tr class="even">
+<td>Чтение</td>
+<td><code>cat FILE</code>, <code>less FILE</code></td>
+<td>Не выводите через <code>cat</code> огромный или двоичный файл.</td>
+<td>Выйдите из <code>less</code> клавишей <code>q</code>.</td>
+</tr>
+<tr class="odd">
+<td>Поиск строк</td>
+<td><code>grep [-F] PATTERN FILE</code></td>
+<td><code>-n</code> добавляет номер строки; не включайте его, если нужна исходная строка.</td>
+<td>Сверьте строки и код завершения.</td>
+</tr>
+<tr class="even">
+<td>Последние строки</td>
+<td><code>tail -n N FILE</code></td>
+<td>Здесь <code>-n</code> означает число строк, не то же, что у <code>grep</code>.</td>
+<td>Проверьте число и порядок.</td>
+</tr>
+<tr class="odd">
+<td>Запись stdout</td>
+<td><code>&gt;</code>, <code>&gt;&gt;</code></td>
+<td><code>&gt;</code> обнуляет существующий файл; не указывайте входной файл и выходной как один и тот же.</td>
+<td><code>cat</code>, <code>wc -l</code>.</td>
+</tr>
+<tr class="even">
+<td>Конвейер</td>
+<td><code>|</code></td>
+<td>Через него проходит stdout, но обычно не stderr.</td>
+<td>Сначала проверьте каждую команду отдельно.</td>
+</tr>
+<tr class="odd">
+<td>Пользователь и группы</td>
+<td><code>id [USER]</code>, <code>groups [USER]</code></td>
+<td>Различайте запись об аккаунте и группы работающего сеанса.</td>
+<td>После нового входа выполните <code>id</code>.</td>
+</tr>
+<tr class="even">
+<td>База учётных записей</td>
+<td><code>getent passwd USER</code>, <code>getent group GROUP</code></td>
+<td>Список членов группы может не показывать тех, для кого она основная.</td>
+<td>Сопоставьте с <code>id USER</code>.</td>
+</tr>
+<tr class="odd">
+<td>Переключение пользователя</td>
+<td><code>sudo su - USER</code>, <code>exit</code></td>
+<td>Оболочки вкладываются друг в друга; учебные пользователи не имеют sudo.</td>
+<td>После каждого перехода <code>id -un</code>, <code>pwd</code>.</td>
+</tr>
+<tr class="even">
+<td>Одна команда под другим пользователем</td>
+<td><code>sudo -u USER -- COMMAND</code></td>
+<td>Успех под root не доказывает успех под нужным пользователем.</td>
+<td>Сразу проверьте <code>echo $?</code>.</td>
+</tr>
+<tr class="odd">
+<td>Добавить в группу</td>
+<td><code>usermod -aG GROUP USER</code></td>
+<td>Без <code>-a</code> параметр <code>-G</code> может удалить другие дополнительные группы.</td>
+<td><code>id USER</code> и новый сеанс.</td>
+</tr>
+<tr class="even">
+<td>Удалить из группы</td>
+<td><code>gpasswd -d USER GROUP</code></td>
+<td>Соблюдайте порядок имени пользователя и группы.</td>
+<td><code>id USER</code>.</td>
+</tr>
+<tr class="odd">
+<td>Сменить владельца и группу</td>
+<td><code>chown OWNER:GROUP PATH</code></td>
+<td>Рекурсивный <code>-R</code> может затронуть лишние файлы.</td>
+<td><code>stat -c '%U:%G %a %n'</code>.</td>
+</tr>
+<tr class="even">
+<td>Сменить режим</td>
+<td><code>chmod MODE PATH</code></td>
+<td>Не ставьте <code>777</code> без причины; <code>x</code> у файла и каталога различается.</td>
+<td><code>stat</code> и <code>test</code> под другим пользователем.</td>
+</tr>
+<tr class="odd">
+<td>Процессы</td>
+<td><code>ps -e -o ...</code>, <code>ps -p PID -o ...</code></td>
+<td>Не копируйте пример PID из учебника.</td>
+<td>Сверьте пользователя, команду и PID.</td>
+</tr>
+<tr class="even">
+<td>Сигнал процессу</td>
+<td><code>kill -TERM PID</code></td>
+<td>Убедитесь, что PID не пуст, не 0, не отрицателен и не 1. <code>pkill</code> не принимает PID в этом смысле.</td>
+<td><code>ps</code> или состояние службы.</td>
+</tr>
+<tr class="odd">
+<td>Пакеты</td>
+<td><code>apt show NAME</code>, <code>sudo apt update</code>, <code>sudo apt install NAME</code></td>
+<td>Различайте обновление индекса (<code>update</code>) и пакетов (<code>upgrade</code>). Не обновляйте всю систему без связи с заданием.</td>
+<td><code>command -v</code>, <code>dpkg-query</code>.</td>
+</tr>
+<tr class="even">
+<td>Настройка службы</td>
+<td><code>systemctl cat UNIT</code></td>
+<td>Не редактируйте учебный юнит без задания.</td>
+<td>Сверьте <code>User</code>, <code>WorkingDirectory</code>, <code>ExecStart</code>.</td>
+</tr>
+<tr class="odd">
+<td>Состояние службы</td>
+<td><code>systemctl status/start/stop</code></td>
+<td><code>active</code> не гарантирует исправность функции.</td>
+<td><code>is-active</code>, MainPID, <code>curl</code>.</td>
+</tr>
+<tr class="even">
+<td>Автозапуск</td>
+<td><code>systemctl enable/disable UNIT</code></td>
+<td><code>start/stop</code> и <code>enable/disable</code> — разные действия.</td>
+<td><code>is-enabled</code>.</td>
+</tr>
+<tr class="odd">
+<td>Главный PID</td>
+<td><code>systemctl status UNIT</code></td>
+<td>Читайте актуальное число после <code>Main PID:</code>; у остановленной службы поле может отсутствовать.</td>
+<td><code>ps -fp PID</code>.</td>
+</tr>
+<tr class="even">
+<td>Сокеты</td>
+<td><code>sudo ss -lntp</code></td>
+<td>Сверьте адрес, порт и PID.</td>
+<td>Сопоставьте с Main PID.</td>
+</tr>
+<tr class="odd">
+<td>HTTP</td>
+<td><code>curl -i URL</code>, при необходимости <code>--max-time</code></td>
+<td>Успешное TCP-соединение, статус HTTP и тело ответа — отдельные проверки.</td>
+<td>Строка статуса, тело, код завершения.</td>
+</tr>
+<tr class="even">
+<td>Системный журнал</td>
+<td><code>sudo journalctl -u UNIT --no-pager -n N</code></td>
+<td>Не смешивайте старый запуск с текущим.</td>
+<td>Найдите нужный путь запроса.</td>
+</tr>
+<tr class="odd">
+<td>SSH</td>
+<td><code>ssh HOST</code>, <code>ssh HOST 'COMMAND'</code></td>
+<td>Отличайте псевдоним SSH от DNS-имени, локальную подстановку от удалённой; берегите ключ.</td>
+<td>На адресате: <code>id -un</code>, <code>hostname</code>, <code>pwd</code>.</td>
+</tr>
+<tr class="even">
+<td>Передача SCP</td>
+<td><code>scp SOURCE DEST</code></td>
+<td>Не перепутайте направление и не перезапишите файл.</td>
+<td>Сравните <code>sha256sum</code> на обеих сторонах и <code>stat</code> на адресате.</td>
+</tr>
+</tbody>
+</table>
+</div><h2>Как читать команду</h2>
+<p>Делите запись на имя команды, опции и объект действия. В <code>tail -n 4 practice.log</code> программа — <code>tail</code>, опция <code>-n</code> со значением <code>4</code> задаёт число строк, а <code>practice.log</code> — читаемый файл. Читайте части, разделённые пробелами, по порядку. Прописные <code>FILE</code>, <code>PATH</code> и <code>N</code> в справке — поясняющие обозначения; при выполнении заменяйте их настоящим именем, путём или числом.</p>
+<p>Опция меняет действие команды. Краткая форма часто состоит из дефиса и буквы, например <code>-u</code>, длинная — из двух дефисов и слова, например <code>--user</code>. Не у каждой команды есть обе формы. У <code>find -name</code> слово следует после одного дефиса. Можно использовать английское значение как подсказку, но проверять точное действие нужно в справке конкретной команды.</p>
+<h3>Запоминайте через английские слова</h3>
+<p>Слова ниже помогают запомнить команды, но не все являются официальной исторической расшифровкой их названия. <code>find</code> и <code>tail</code> — обычные английские слова.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Команда</th>
+<th>Английская подсказка</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pwd</code></td>
+<td>print working directory</td>
+<td>Показывает рабочий каталог.</td>
+</tr>
+<tr class="even">
+<td><code>cd</code></td>
+<td>change directory</td>
+<td>Меняет рабочий каталог.</td>
+</tr>
+<tr class="odd">
+<td><code>ls</code></td>
+<td>list</td>
+<td>Показывает список имён.</td>
+</tr>
+<tr class="even">
+<td><code>mkdir</code></td>
+<td>make directory</td>
+<td>Создаёт каталог.</td>
+</tr>
+<tr class="odd">
+<td><code>cp</code></td>
+<td>copy</td>
+<td>Копирует: сначала источник, затем назначение.</td>
+</tr>
+<tr class="even">
+<td><code>mv</code></td>
+<td>move</td>
+<td>Перемещает или переименовывает в том же каталоге.</td>
+</tr>
+<tr class="odd">
+<td><code>rm</code></td>
+<td>remove</td>
+<td>Удаляет указанный файл.</td>
+</tr>
+<tr class="even">
+<td><code>cat</code></td>
+<td>concatenate</td>
+<td>Соединяет и выводит содержимое файлов; работает и с одним файлом.</td>
+</tr>
+<tr class="odd">
+<td><code>tree</code></td>
+<td>tree</td>
+<td>Показывает структуру каталогов в виде дерева.</td>
+</tr>
+<tr class="even">
+<td><code>find</code></td>
+<td>find</td>
+<td>Ищет объект по условиям, проходя каталоги.</td>
+</tr>
+<tr class="odd">
+<td><code>grep</code></td>
+<td>global / regular expression / print (<code>g/re/p</code>)</td>
+<td>Ищет строки внутри файла, в отличие от <code>find</code> для имён объектов.</td>
+</tr>
+<tr class="even">
+<td><code>tail</code></td>
+<td>tail</td>
+<td>Показывает конец файла.</td>
+</tr>
+<tr class="odd">
+<td><code>id</code></td>
+<td>identity / identifier</td>
+<td>Показывает идентификаторы пользователя и групп.</td>
+</tr>
+<tr class="even">
+<td><code>chown</code></td>
+<td>change owner</td>
+<td>Меняет владельца.</td>
+</tr>
+<tr class="odd">
+<td><code>chmod</code></td>
+<td>change mode</td>
+<td>Меняет режим прав доступа.</td>
+</tr>
+<tr class="even">
+<td><code>ssh</code></td>
+<td>Secure Shell</td>
+<td>Защищённо соединяет с другим компьютером.</td>
+</tr>
+</tbody>
+</table>
+</div><h3>Разберите id -un по частям</h3>
+<p>Без опций <code>id</code> показывает UID, GID и группы. Сравните:</p>
+<pre class="bash"><code>id
+id -u
+id -u -n
+id -un</code></pre>
+<p><code>-u</code> соответствует <code>--user</code> и выводит только эффективный UID. <code>-n</code> соответствует <code>--name</code> и заменяет номер именем. Поэтому <code>id -u -n</code> и <code>id -un</code> означают одно и то же; после подключения к нашему Ubuntu они показывают <code>ssm-user</code>.</p>
+<p><strong>Одного <code>id -n</code> недостаточно:</strong> нужно указать, какой идентификатор переводить в имя. Используйте <code>-n</code> вместе с <code>-u</code>, <code>-g</code> либо <code>-G</code>. <code>id -gn</code> показывает имя эффективной группы, <code>id -Gn</code> — имена всех групп. Проверяйте не только английскую подсказку, но и допустимые сочетания.</p>
+<h3>Одна буква у разных команд означает разное</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Пример</th>
+<th>Значение опции</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id -un</code></td>
+<td><code>-u</code> — user, <code>-n</code> — name</td>
+<td>Имя эффективного пользователя.</td>
+</tr>
+<tr class="even">
+<td><code>grep -n 'WARN' practice.log</code></td>
+<td><code>-n</code> — <code>--line-number</code></td>
+<td>Номер перед каждой найденной строкой.</td>
+</tr>
+<tr class="odd">
+<td><code>tail -n 4 practice.log</code></td>
+<td><code>-n</code> — <code>--lines</code>, значение <code>4</code></td>
+<td>Последние четыре строки.</td>
+</tr>
+<tr class="even">
+<td><code>ls -la</code></td>
+<td><code>-l</code> — длинный формат, <code>-a</code> — все записи</td>
+<td>Подробный список, включая скрытые файлы.</td>
+</tr>
+<tr class="odd">
+<td><code>mkdir -p logs/archive</code></td>
+<td><code>-p</code> — <code>--parents</code></td>
+<td>Создаёт недостающие родительские каталоги.</td>
+</tr>
+<tr class="even">
+<td><code>grep -F 'WARN' practice.log</code></td>
+<td><code>-F</code> — <code>--fixed-strings</code></td>
+<td>Ищет буквальную строку, не регулярное выражение.</td>
+</tr>
+<tr class="odd">
+<td><code>chown -R USER DIR</code></td>
+<td><code>-R</code> — <code>--recursive</code></td>
+<td>Меняет владельца также внутри каталога.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Краткие опции иногда объединяются, как в <code>id -un</code>, но не всегда. Запись с отдельным значением (<code>tail -n 4</code>) и слова-условия (<code>find -name</code>) используйте в показанной форме.</p>
+<h3>Перенаправление не является опцией команды</h3>
+<pre class="bash"><code>grep 'WARN' ../logs/practice.log
+grep 'WARN' ../logs/practice.log &gt; warnings.txt</code></pre>
+<p>Первая строка выводит результат на экран. Во второй <code>&gt;</code> — знак оболочки, меняющий направление стандартного вывода на <code>warnings.txt</code>, а не опция <code>grep</code>. Проверьте сохранение через <code>cat warnings.txt</code>. <code>&gt;&gt;</code> добавляет текст в конец файла.</p>
+<h2>Читайте find поэтапно</h2>
+<p><code>tree</code> помогает видеть форму всего дерева. <code>find</code> позволяет ограничить результаты условиями. В P1 сначала осматривают структуру через <code>tree</code>, затем находят файлы <code>.tmp</code> через <code>find</code> и только после проверки удаляют конкретные пути через <code>rm</code>.</p>
+<h3>Отделите начальный каталог, условия и вывод</h3>
+<pre class="bash"><code>find . -type f -name '*.tmp' -print</code></pre>
+<p>Читайте: «Обойти текущий каталог и его потомков; показать пути обычных файлов, имя которых заканчивается на <code>.tmp</code>».</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Часть</th>
+<th>Значение</th>
+<th>Подсказка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>find</code></td>
+<td>Команда поиска.</td>
+<td>find — найти.</td>
+</tr>
+<tr class="even">
+<td><code>.</code></td>
+<td>Начальное место.</td>
+<td>Текущий каталог и его потомки.</td>
+</tr>
+<tr class="odd">
+<td><code>-type f</code></td>
+<td>Условие: обычный файл.</td>
+<td>type — тип; каталог — <code>-type d</code>.</td>
+</tr>
+<tr class="even">
+<td><code>-name '*.tmp'</code></td>
+<td>Условие: имя совпадает с шаблоном.</td>
+<td>Содержимое файла не ищется.</td>
+</tr>
+<tr class="odd">
+<td><code>-print</code></td>
+<td>Действие: вывести путь.</td>
+<td>Не означает печать на бумаге.</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>-type</code> и <code>-name</code> — тесты (условия), <code>-print</code> — действие. Условия без явного оператора между ними обычно связываются логическим И: каталог с именем <code>something.tmp</code> не попадёт в результат при <code>-type f</code>. Простой поиск обычно выводит пути и без <code>-print</code>; здесь действие указано для ясности.</p>
+<h3>Добавляйте условия постепенно</h3>
+<p>В P1 запускайте строки по одной и сравнивайте:</p>
+<pre class="bash"><code>cd ~/jdu-lab/p1/practice01
+find . -print
+find . -type f -print
+find . -type f -name '*.tmp' -print</code></pre>
+<p>Сначала видны начальная точка и все элементы, затем только файлы, наконец только файлы с окончанием <code>.tmp</code>. До удаления результат содержит два пути (порядок может быть иным):</p>
+<pre class="text"><code>./staging/training.conf.tmp
+./staging/practice.log.tmp</code></pre>
+<p>Если файлы уже удалены в шаге 6, отсутствие вывода нормально. Не сбрасывайте задание только ради этого примера.</p>
+<h3>Зачем нужны кавычки</h3>
+<p><code>*</code> в <code>'*.tmp'</code> означает произвольную последовательность символов, включая пустую. Кавычки не дают оболочке раскрыть шаблон по именам текущего каталога; <code>find</code> получит его без изменений и проверит имена на каждом уровне. Без кавычек аргумент может измениться ещё до запуска <code>find</code>.</p>
+<p><code>-name</code> проверяет только имя объекта, без родительских каталогов. Для шаблона всего пути есть <code>-path</code>. Это шаблоны имён, а не регулярные выражения.</p>
+<h3>Другие условия по мере необходимости</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Указание</th>
+<th>Английская подсказка</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-type d</code></td>
+<td>directory</td>
+<td>Только каталоги.</td>
+</tr>
+<tr class="even">
+<td><code>-iname '*.log'</code></td>
+<td>case-insensitive name</td>
+<td>Имя без учёта регистра.</td>
+</tr>
+<tr class="odd">
+<td><code>-path './staging/*'</code></td>
+<td>path</td>
+<td>Шаблон полного пути.</td>
+</tr>
+<tr class="even">
+<td><code>-maxdepth 2</code></td>
+<td>maximum depth</td>
+<td>Обход до глубины 2, начальная точка — глубина 0.</td>
+</tr>
+<tr class="odd">
+<td><code>-mindepth 1</code></td>
+<td>minimum depth</td>
+<td>Не включать начальную точку.</td>
+</tr>
+<tr class="even">
+<td><code>-empty</code></td>
+<td>empty</td>
+<td>Пустой файл или пустой каталог.</td>
+</tr>
+<tr class="odd">
+<td><code>-user ssm-user</code></td>
+<td>user</td>
+<td>Объект указанного владельца.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Ограничения глубины удобно ставить сразу после начального пути. Пример: обычные файлы не глубже двух уровней.</p>
+<pre class="bash"><code>find . -maxdepth 2 -type f -print</code></pre>
+<h3>Отделяйте поиск от удаления</h3>
+<p>В P1 <code>find</code> только показывает результаты. После проверки удаляйте точные пути через <code>rm</code>:</p>
+<pre class="bash"><code>rm staging/training.conf.tmp staging/practice.log.tmp
+tree
+find . -type f -name '*.tmp' -print</code></pre>
+<p>Сверьте структуру через <code>tree</code>, затем убедитесь, что <code>find</code> больше не показывает <code>.tmp</code>. У <code>find</code> есть действия <code>-delete</code> и <code>-exec</code>, которые изменяют объекты или запускают команды; пока не научились читать результат, разделяйте поиск и удаление.</p>
+<h2>Ищите строки внутри файла через grep</h2>
+<p><code>grep</code> выводит строки, совпавшие с шаблоном. Название происходит от записи <code>g/re/p</code> (global / regular expression / print) редактора Unix <code>ed</code>. Запомните: <code>find</code> ищет объекты по имени или типу, <code>grep</code> — строки внутри файла.</p>
+<pre class="bash"><code>grep 'WARN' ../logs/practice.log</code></pre>
+<p>Здесь <code>grep</code> — команда, <code>'WARN'</code> — шаблон, а <code>../logs/practice.log</code> — файл. По умолчанию регистр учитывается, шаблон трактуется как базовое регулярное выражение. <code>WARN</code> находит строку с этими буквами. Выводится вся строка, а не только слово.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Опция</th>
+<th>Длинная форма</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-n</code></td>
+<td><code>--line-number</code></td>
+<td>Добавляет исходный номер строки.</td>
+</tr>
+<tr class="even">
+<td><code>-i</code></td>
+<td><code>--ignore-case</code></td>
+<td>Игнорирует регистр.</td>
+</tr>
+<tr class="odd">
+<td><code>-F</code></td>
+<td><code>--fixed-strings</code></td>
+<td>Буквальная строка вместо регулярного выражения.</td>
+</tr>
+<tr class="even">
+<td><code>-v</code></td>
+<td><code>--invert-match</code></td>
+<td>Показывает не совпавшие строки.</td>
+</tr>
+<tr class="odd">
+<td><code>-c</code></td>
+<td><code>--count</code></td>
+<td>Число совпавших строк, не число вхождений слова.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Например, <code>grep -n 'WARN' ../logs/practice.log</code> добавляет номера. Если файл для P1/M1 должен содержать исходные строки без номеров, не используйте <code>-n</code> при сохранении. <code>grep -F</code> ищет буквальную строку.</p>
+<h3>Сначала посмотрите, затем сохраните</h3>
+<pre class="bash"><code>grep 'WARN' ../logs/practice.log
+grep 'WARN' ../logs/practice.log &gt; warnings.txt
+cat warnings.txt</code></pre>
+<p>Сначала посмотрите найденные строки, затем запишите тот же результат и перечитайте файл. При перенаправлении <code>&gt;</code> отсутствие вывода на экране нормально. Если строк нет, это может означать отсутствие совпадений. Обычные коды завершения <code>grep</code>: 0 — совпадение, 1 — нет совпадения, 2 — ошибка. Отличайте отсутствие совпадения от ошибки чтения файла.</p>
+<h2>Читайте конец файла через tail</h2>
+<p><code>tail</code> означает «хвост». Без опций <code>tail FILE</code> показывает последние десять строк (или все, если их меньше). Это удобно для последних событий журнала.</p>
+<pre class="bash"><code>tail -n 4 ../logs/practice.log</code></pre>
+<p><code>-n 4</code> задаёт число строк, а <code>../logs/practice.log</code> — читаемый файл. <code>-n</code> здесь соответствует <code>--lines</code>, а не добавлению номеров, как у <code>grep -n</code>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Опция</th>
+<th>Длинная форма</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-n 4</code></td>
+<td><code>--lines=4</code></td>
+<td>Последние четыре строки.</td>
+</tr>
+<tr class="even">
+<td><code>-n 5</code></td>
+<td><code>--lines=5</code></td>
+<td>Последние пять строк.</td>
+</tr>
+<tr class="odd">
+<td><code>-f</code></td>
+<td><code>--follow</code></td>
+<td>Продолжать показывать добавленные строки.</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>tail</code> не переворачивает строки. Он выбирает последние строки, сохраняя порядок файла: четыре в P1, пять в M1.</p>
+<h3>Сначала посмотрите, затем сохраните</h3>
+<pre class="bash"><code>tail -n 4 ../logs/practice.log
+tail -n 4 ../logs/practice.log &gt; recent.txt
+cat recent.txt</code></pre>
+<p>Первая строка помогает проверить число и порядок, вторая сохраняет вывод. <code>recent.txt</code> должен совпасть с последними четырьмя строками. <code>tail -f FILE</code> продолжает ждать новых записей; выйдите из него через Ctrl+C. Для создания файла задания используйте завершающуюся команду <code>tail -n N FILE</code>.</p>
+<h2>Как выяснять неизвестные опции</h2>
+<pre class="bash"><code>id --help
+find --help
+man find
+help cd</code></pre>
+<p><code>--help</code> даёт краткую справку многих внешних команд, <code>man</code> — подробное руководство, <code>help</code> — справку встроенных команд Bash. Из <code>man</code> выходят клавишей <code>q</code>. Если <code>man</code> не установлен в Lab, используйте <code>--help</code>, <code>help</code> или официальные материалы:</p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/id-invocation.html" rel="noreferrer" target="_blank">GNU Coreutils: id</a></li>
+<li><a href="https://www.gnu.org/software/grep/manual/grep.html" rel="noreferrer" target="_blank">GNU Grep</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html" rel="noreferrer" target="_blank">GNU Coreutils: tail</a></li>
+<li><a href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" rel="noreferrer" target="_blank">GNU Findutils</a></li>
+</ul>
+<p>Проверяйте по порядку: (1) назначение команды, (2) смысл опции, (3) значение после неё, (4) объект действия. Обращаясь к ИИ, просите разобрать <code>find . -type f -name '*.tmp' -print</code> по частям и сверяйте ответ со справкой.</p>
+<h2>Используются на занятиях, но не требуют запоминания</h2>
+<p><code>uname -r</code>, <code>hostname</code>, <code>find</code>, <code>touch</code>, <code>stat</code>, <code>namei -l</code>, <code>test -r/-w</code>, <code>echo $?</code>, <code>printf</code>, <code>command -v</code>, <code>dpkg-query</code>, <code>dpkg -S</code>, <code>sha256sum</code>, <code>readlink</code>, <code>tr</code>, <code>/proc/PID/</code>.</p>
+<p>При необходимости возвращайтесь к назначению и чтению вывода в учебнике, к <code>man</code>/<code>help</code> и этой таблице.</p>
+<h2>Команды последующих разделов курса</h2>
+<p><code>ip</code>, <code>ping</code>, <code>dig</code>, <code>tcpdump</code>, <code>mount</code>, <code>df</code>, <code>psql</code>. Здесь показана связь с темой; подробная настройка изучается в разделах сети, хранилищ, DNS и баз данных.</p>
+<h2>Вне рамок этой книги</h2>
+<p>Сборка и отладка ядра, внутреннее выполнение инструкций CPU, алгоритмы замещения страниц памяти, планировщик дискового ввода-вывода, создание файловых систем и изменение разделов диска, сканирование портов внешних хостов, изменение настроек SSH-сервера.</p>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-missions.html"><small>← Предыдущая страница</small>M Основы Ubuntu и ОС — самостоятельные задания</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

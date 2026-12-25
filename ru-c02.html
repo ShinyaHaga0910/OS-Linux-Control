@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 2. От Unix до современных ОС · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c02.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c02.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c02.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details open><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html" aria-current="page"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C2 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/02-unix-linux-os-history.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 2. От Unix до современных ОС</h1>
+<h2>Зачем изучать историю</h2>
+<p>Цель исторического обзора — не запомнить даты. Он помогает понять, почему Linux, macOS и Windows используют похожие термины, но нередко разные команды. Важно избежать ошибок: «Linux прямо унаследовал исходный код Unix», «macOS — разновидность Linux», «Windows произошла от Unix».</p>
+<h2>2.1 Идеи Unix</h2>
+<p>Разработка Unix началась в Bell Labs в 1969 году. По мере развития Unix распространил принципы, применяемые и в современных ОС: иерархическую файловую систему, процессы, работу нескольких пользователей и сочетание небольших инструментов.</p>
+<p><a href="assets/historical/dec-pdp-7-computergeek7066-cc-by-sa-4.0.jpg"><img src="assets/historical/dec-pdp-7-computergeek7066-cc-by-sa-4.0.jpg" alt="Сохранившийся компьютер DEC PDP-7, модель для первых разработок Unix" loading="lazy"></a></p>
+<p><strong>Фото 2-1. Сохранившийся DEC PDP-7 — модель, использованная при ранней разработке Unix. Снимок сделан в музее США в 2018 году: ComputerGeek7066, <a href="https://commons.wikimedia.org/wiki/File:DEC_PDP-7.jpg" rel="noreferrer" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer" target="_blank">CC BY-SA 4.0</a>; изображение не изменено.</strong></p>
+<p>На фотографии не конкретная машина из Bell Labs. PDP-7 выпускался в 1960-е годы, и на компьютере этой модели работал ранний Unix.</p>
+<p>Эти идеи связаны с нашей практикой: файлы расположены в иерархии каталогов; работающие программы наблюдаются как процессы; права разграничиваются по пользователям и группам; вывод <code>grep</code> передаётся другой команде или в файл. Такая модель работы давно применяется в Unix-подобных системах.</p>
+<p>«Unix» — не название единого набора команд. Системы, испытавшие его влияние, не обязательно используют один и тот же исходный код или официально сертифицированы на торговую марку UNIX. Систему с похожей организацией и интерфейсами обычно называют <strong>Unix-подобной (Unix-like)</strong>. Классификацию по принципам устройства следует отличать от формальной сертификации продукта.</p>
+<h2>2.2 GNU и свободная Unix-совместимая среда</h2>
+<p>Проект GNU был объявлен в 1983 году. Его цель — создать свободную программную систему, совместимую с Unix. Были разработаны оболочки, компиляторы и многие базовые утилиты. Во многих современных дистрибутивах Linux вокруг ядра работает разнообразное ПО, в том числе инструменты GNU.</p>
+<p><strong>Командная оболочка (shell)</strong> — программа пространства пользователя. Она читает введённый текст, разбирает его как команду и запускает нужные программы. Оболочка не ограничивается запуском одной команды: она разбирает аргументы, организует перенаправление ввода и вывода и конвейеры, подставляет значения переменных среды, последовательно выполняет команды сценария. Так она связывает действия пользователя с множеством инструментов.</p>
+<p><strong>Bash</strong> — одна из оболочек проекта GNU. Название происходит от «Bourne-Again Shell». Bash не является ни ядром Linux, ни окном терминала. Он разбирает текст, введённый в терминале Ubuntu, и запускает программы, например <code>ls</code> и <code>cp</code>. Операция <code>cd</code>, меняющая состояние самой оболочки, выполняется встроенной командой Bash. Отличия терминала, оболочки и команды подробно рассмотрены в главе 3.</p>
+<p>Само по себе ядро ещё не составляет систему, с которой работает студент. Bash предоставляет оболочку, GNU coreutils — базовые команды вроде <code>ls</code> и <code>cp</code>. Практически полезная система возникает при соединении ядра с менеджером пакетов, <code>systemd</code>, библиотеками, файлами конфигурации и приложениями.</p>
+<h2>2.3 Linux — независимо созданное ядро</h2>
+<p>Разработка ядра Linux началась в 1991 году. Оно создавалось с функциями и интерфейсами, похожими на Unix, но не возникло как прямая ветвь исторического исходного кода Unix. Поэтому на схеме происхождения ОС связь Unix и Linux следует изображать как влияние идей или стремление к совместимости, а не как прямое наследование кода.</p>
+<p>Ядро Linux отвечает за низкоуровневую работу процессов, памяти, файловой системы, устройств и сети. Ubuntu — дистрибутив, который объединяет ядро Linux с пользовательскими инструментами, пакетами, начальными настройками и политикой выпусков.</p>
+<p>Семейство Windows NT, напротив, проектировалось отдельно от Unix-подобных систем. <code>cmd.exe</code> и PowerShell в Windows тоже являются командными оболочками, но отличаются от Bash синтаксисом, встроенными командами, записью путей и способами администрирования. Существуют похожие названия команд и программы, работающие на нескольких ОС, однако рассчитывать на полную взаимозаменяемость команд Unix-подобных систем и Windows нельзя. Bash — не сам Linux, а одна из оболочек, доступных и в Linux, и в macOS.</p>
+<p><a href="assets/figures/ru/fig03-os-history-map.svg"><img src="assets/figures/ru/fig03-os-history-map.svg" alt="Связь Unix, GNU, дистрибутивов Linux, macOS и Windows" loading="lazy"></a></p>
+<p><strong>Рисунок 2-1. Unix-подобное семейство и семейство Windows NT имеют разное происхождение; одинаковые команды не гарантированы.</strong> Linux независимо реализует похожие на Unix интерфейсы, а macOS не происходит от Linux.</p>
+<h2>2.4 Дистрибутив выбирает и объединяет компоненты</h2>
+<p>На ядре Linux построены разные дистрибутивы: Ubuntu, Debian, Fedora и другие. Каждый выбирает программное обеспечение, формат пакетов, правила обновления, начальные настройки и срок поддержки.</p>
+<p>Для практики в этом курсе используется Ubuntu Server 24.04 LTS. Команды <code>ls</code> и <code>grep</code> часто работают и в других дистрибутивах, но команды управления пакетами, расположение настроек, механизмы безопасности и начальная конфигурация служб могут различаться. Инструкции для Red Hat/RHEL нельзя без проверки применять к Ubuntu.</p>
+<p><a href="assets/figures/ru/fig04-linux-distribution-stack.svg"><img src="assets/figures/ru/fig04-linux-distribution-stack.svg" alt="Компоненты системы Ubuntu на основе ядра Linux" loading="lazy"></a></p>
+<p><strong>Рисунок 2-2. Дистрибутив объединяет ядро Linux, библиотеки, базовые команды, системное управление, пакеты и приложения.</strong> Ubuntu и Linux не следует считать полными синонимами.</p>
+<h2>2.5 Основа macOS — Darwin</h2>
+<p>В основе современной macOS лежит Darwin. По документации Apple он включает технологии Mach, BSD и собственные разработки Apple. Благодаря технологиям BSD, связанным с процессами, правами доступа и сетью, в терминале macOS доступны команды и пути, похожие на Unix-подобные.</p>
+<p>Однако macOS — не дистрибутив Linux: её ядро не Linux. Кроме того, macOS включает графическую систему и платформенные компоненты Apple, не сводящиеся к Darwin. Следует также различать старую Classic Mac OS и линию на основе Darwin, начавшуюся с Mac OS X.</p>
+<h2>2.6 Windows — отдельная линия развития</h2>
+<p>У ранних потребительских версий Windows существовала линия на основе MS-DOS, например Windows 95/98. Линия Windows NT, ведущая к современной Windows, была спроектирована отдельно. Windows 2000, XP и более поздние версии нельзя изображать как простое ответвление Unix.</p>
+<p>В Windows есть режим ядра и режим пользователя, процессы, права доступа к файлам, службы, сетевые сокеты и CLI. Эти общие черты объясняются тем, что современные ОС решают похожие задачи, а не происхождением Windows от Unix. Наличие PowerShell или Windows Subsystem for Linux (WSL) также не превращает само ядро Windows в Linux.</p>
+<h2>2.7 Как сопоставлять общее и различное</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Критерий</th>
+<th>Ubuntu/Linux</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ядро</td>
+<td>Linux</td>
+<td>Darwin (включая Mach и BSD)</td>
+<td>семейство Windows NT</td>
+</tr>
+<tr class="even">
+<td>Типичный CLI</td>
+<td>оболочка и Unix-подобные инструменты</td>
+<td>оболочка и инструменты BSD/Unix</td>
+<td>PowerShell, cmd и др.</td>
+</tr>
+<tr class="odd">
+<td>Пример пути</td>
+<td><code>/home/user</code></td>
+<td><code>/Users/user</code></td>
+<td><code>C:\Users\user</code></td>
+</tr>
+<tr class="even">
+<td>Установка ПО</td>
+<td>менеджер пакетов дистрибутива</td>
+<td>App Store, установщики, менеджеры пакетов</td>
+<td>Microsoft Store, установщики, менеджеры пакетов</td>
+</tr>
+<tr class="odd">
+<td>Роль в курсе</td>
+<td>практическая среда</td>
+<td>объект сравнения</td>
+<td>объект сравнения</td>
+</tr>
+</tbody>
+</table>
+</div><p>Даже при одинаковом назначении конкретные команды, настройки по умолчанию и детали прав доступа различаются между ОС. Изучая общие принципы на Ubuntu, учитесь затем искать не «ту же команду», а механизм, выполняющий ту же задачу в другой системе.</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1. Объясните разницу между Linux и Ubuntu с помощью терминов «ядро» и «дистрибутив».</h3>
+<h3>Вопрос 2. Что такое командная оболочка? Приведите пример Bash.</h3>
+<h3>Вопрос 3. Почему macOS нельзя назвать дистрибутивом Linux?</h3>
+<h3>Вопрос 4. Доказывает ли наличие процессов и прав доступа в Windows её прямое происхождение от Unix? Почему?</h3>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> Linux — ядро, управляющее процессами, памятью, устройствами и другими ресурсами. Ubuntu — дистрибутив Linux, в котором ядро объединено с инструментами GNU, оболочкой, библиотеками, управлением пакетами и настройками.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> оболочка разбирает введённые пользователем команды и выполняет запуск программ, передачу аргументов, перенаправления, конвейеры, подстановку переменных и сценарии. Bash — оболочка проекта GNU, а не само ядро Linux.</p>
+<h3>Вопрос 3</h3>
+<p><strong>Ответ:</strong> основой macOS является Darwin с технологиями Mach и BSD. Поскольку её ядро не Linux, macOS не является дистрибутивом Linux.</p>
+<h3>Вопрос 4</h3>
+<p><strong>Ответ:</strong> нет. Процессы и права доступа нужны многим современным ОС. Windows NT развивалась отдельно от Unix; <code>cmd.exe</code> и PowerShell отличаются от среды Bash синтаксисом, командами, путями и администрированием.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Dennis M. Ritchie, <a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html" rel="noreferrer" target="_blank">The Evolution of the Unix Time-sharing System</a> (проверено 2026-09-18).</li>
+<li>Bell Labs, <a href="https://archive.computerhistory.org/resources/access/text/2022/08/102804421-05-01-acc.pdf" rel="noreferrer" target="_blank">A history of computing at Bell Research Laboratories (1937-1975)</a> (проверено 2026-09-24; ранний Unix и PDP-7).</li>
+<li>Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:DEC_PDP-7.jpg" rel="noreferrer" target="_blank">DEC PDP-7.jpg</a> (проверено 2026-09-24; ComputerGeek7066, CC BY-SA 4.0; музейная машина в 2018 году).</li>
+<li>GNU Project, <a href="https://www.gnu.org/gnu/initial-announcement.en.html" rel="noreferrer" target="_blank">Initial Announcement</a> (проверено 2026-09-18).</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html" rel="noreferrer" target="_blank">What is a shell?</a> (проверено 2026-09-21).</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html" rel="noreferrer" target="_blank">What is Bash?</a> (проверено 2026-09-21).</li>
+<li>Linux Kernel Documentation, <a href="https://cdn.kernel.org/doc/html/latest/process/1.Intro.html" rel="noreferrer" target="_blank">Introduction</a> (проверено 2026-09-18).</li>
+<li>Apple, <a href="https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html" rel="noreferrer" target="_blank">Kernel Architecture Overview</a> (проверено 2026-09-18; архивная страница используется только для истории и устройства).</li>
+<li>Microsoft, <a href="https://learn.microsoft.com/en-us/sysinternals/resources/archive/v02n03" rel="noreferrer" target="_blank">Windows NT Build History</a> (проверено 2026-09-18; исторический источник).</li>
+<li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" rel="noreferrer" target="_blank">Windows commands</a> (проверено 2026-09-21).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-c01.html"><small>← Предыдущая страница</small>C1 Компьютер и операционная система</a><a class="button primary" rel="next" href="ru-c03.html"><small>Следующая страница →</small>C3 GUI, CLI, терминал и командная оболочка</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

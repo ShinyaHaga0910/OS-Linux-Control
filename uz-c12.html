@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>12-bob. SSH orqali masofadan boshqarish va file uzatish · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c12.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-c12.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c12.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details open><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html" aria-current="page"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C12 · Darslik</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/textbook/12-ssh-and-file-transfer.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>12-bob. SSH orqali masofadan boshqarish va file uzatish</h1>
+<h2>12.1 Ulanish manbasi va manzili</h2>
+<p>Masofadagi kompyuterni boshqarayotganda <code>command</code>ni kiritayotgan tomon bilan uni bajaradigan tomonni ajrating. SSH ulanishini boshlaydigan muhit <strong><code>local</code></strong>, ulaniladigan muhit <strong><code>remote</code></strong> deyiladi. Bu nomlar amalni bajarayotgan odamning nuqtayi nazariga bog‘liq. <code>local</code> doim stol ustingizdagi fizik PC emas. Agar brauzerda ochilgan bulut <code>terminal</code>idan SSH bajarilsa, o‘sha <code>terminal</code> ishlayotgan muhit ulanish manbasi bo‘ladi.</p>
+<pre class="text"><code>Command kiritiladigan muhit (local)
+              ↓ SSH ulanishi
+Command bajariladigan server (remote)</code></pre>
+<p>Ulanishdan oldin va keyin <code>user</code> nomi, <code>hostname</code> va ish <code>directory</code>si o‘zgarishi mumkin. Masalan, avval <code>id -un</code>, <code>hostname</code>, <code>pwd</code> bajarilsa <code>local</code> holati ko‘rinadi. SSH orqali login qilingach, ayni <code>command</code>lar <code>remote</code> holatini ko‘rsatadi. <code>exit</code> <code>remote shell</code>ni tugatib, oldingi <code>local shell</code>ga qaytaradi. Faqat <code>prompt</code> ko‘rinishiga qarab qaysi muhitda ekaningizni taxmin qilmang.</p>
+<h2>12.2 SSH nimani himoya qiladi?</h2>
+<p><strong>SSH (Secure Shell)</strong> uzoqdagi kompyuter bilan shifrlangan aloqa yo‘lini yaratib, <code>remote shell</code> va <code>command</code>lardan foydalanishga imkon beradi. Ulanishda asosan ikkita tekshiruv bor.</p>
+<ol type="1">
+<li><strong>Ulaniladigan <code>host</code>ni tekshirish (<code>host authentication</code>):</strong> u haqiqatan mo‘ljallangan <code>server</code> ekanini <code>host key</code> orqali aniqlash.</li>
+<li><strong><code>user</code>ni tekshirish (<code>user authentication</code>):</strong> ulanuvchining login huquqi borligini aniqlash. <code>public key authentication</code>da <code>user</code>ning kalit jufti ishlatiladi.</li>
+</ol>
+<p>Shundan keyin <code>command</code>lar, natijalar va uzatiladigan ma’lumotlar shifrlangan SSH aloqasidan o‘tadi. Lekin shifrlashning o‘zi <code>server</code>ga yetib borishni ta’minlamaydi; ular o‘rtasida tarmoq yo‘li ham bo‘lishi kerak. SSH login muvaffaqiyatli bo‘lsa ham, <code>remote</code>dagi har bir <code>file</code>ni o‘qish yoki o‘zgartirish mumkin degani emas. Login keyingi amallarga <code>remote OS</code>dagi <code>user</code> va <code>permission</code>lar qo‘llanadi.</p>
+<p><a href="assets/figures/uz/fig17-ssh-ssm-path.svg"><img src="assets/figures/uz/fig17-ssh-ssm-path.svg" alt="SSH ulanishining ikki tomonidagi kalitlar vazifasi" loading="lazy"></a></p>
+<p><strong>12-1-rasm. SSHda serverni aniqlaydigan host key va userni tasdiqlaydigan user key turli vazifani bajaradi.</strong></p>
+<h2>12.3 User key va host key qayerda saqlanadi?</h2>
+<p><code>public key authentication</code>da ulanuvchi <code>user</code>ning **<code>private key</code>**i SSH <code>client</code> tomonida saqlanadi. Unga mos <strong><code>public key</code></strong> odatda <code>remote user</code>ning <code>~/.ssh/authorized_keys</code> <code>file</code>ida ro‘yxatdan o‘tkaziladi. SSH <code>client</code> <code>private key</code>ni <code>server</code>ga bermasdan unga egaligini isbotlaydi.</p>
+<p><strong><code>host key</code></strong> esa <code>server</code>ni aniqlaydi. <code>server</code> <code>host private key</code>ni o‘zida saqlaydi. <code>client</code> <code>server</code> ko‘rsatgan <code>host public key</code>ni tekshiradi; ishonilgan yozuv odatda <code>~/.ssh/known_hosts</code>da saqlanadi. Birinchi ulanishda ko‘rsatilgan kalit barmoq izini ishonchli boshqa yo‘ldan olingan ma’lumot bilan solishtirgach qabul qiling. Noma’lum kalitni ko‘r-ko‘rona qabul qilsangiz, soxta <code>server</code>ni sezmay qolishingiz mumkin.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Kalit turi</th>
+<th>Asosiy maqsad</th>
+<th><code>private key</code> joyi</th>
+<th><code>public key</code>ga oid ma’lumot</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>user key</code></td>
+<td>Ulanuvchi <code>user</code>ning <code>authentication</code>i</td>
+<td><code>local</code></td>
+<td><code>remote</code>dagi <code>authorized_keys</code></td>
+</tr>
+<tr class="even">
+<td><code>host key</code></td>
+<td>Ulaniladigan <code>server</code>ni tekshirish</td>
+<td><code>remote</code></td>
+<td><code>local</code>dagi <code>known_hosts</code> va boshqa yozuvlar</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>private key</code>ni e’lon qilmang va Git <code>repository</code>ga qo‘shmang. Boshqa <code>user</code>lar o‘qiy oladigan <code>private key file</code>ini SSH <code>client</code> ishlatishni rad etishi mumkin. Jadvaldagi <code>~</code> har bir muhitdagi <code>user</code>ning <code>home directory</code>sini bildiradi. Belgisi bir xil bo‘lsa ham, <code>local</code> va <code>remote</code>da boshqa joyni ko‘rsatadi.</p>
+<h2>12.4 Ulanish nomi va tarmoq yo‘li</h2>
+<p>SSH <code>client</code> har bir ulanish uchun sozlamani <code>local</code>dagi <code>~/.ssh/config</code>ga yozishi mumkin. Quyidagi namuna shunday sozlamadir.</p>
+<pre class="text"><code>Host study-server
+    HostName server.example.edu
+    User learner
+    IdentityFile ~/.ssh/id_ed25519</code></pre>
+<p>Shu sozlama bilan <code>ssh study-server</code> yozilsa, SSH <code>client</code> <code>study-server</code>ga bog‘langan <code>hostname</code>, <code>user</code> va <code>private key file</code>ini ishlatadi. <code>Host</code> qiymati SSH sozlamasidagi <strong><code>host alias</code></strong> bo‘lib, DNSda ro‘yxatga olingan <code>hostname</code>dan farq qiladi. Shu sababli SSHda ishlaydigan alias SSH sozlamasini o‘qimaydigan boshqa <code>program</code>da nomga aylantirilmasligi mumkin.</p>
+<p><code>remote</code> tarmoqqa bevosita yetib bo‘lmasa, SSH aloqasi oraliq <code>host</code> yoki uzatuvchi <code>program</code> orqali o‘tishi mumkin. OpenSSHda yo‘lni <code>ProxyJump</code> yoki <code>ProxyCommand</code> bilan belgilash mumkin. Bu “ulanish qanday yetib boradi?” savoliga javob; “kim login qila oladi?” degan <code>user authentication</code>dan boshqa masala. To‘g‘ri <code>private key</code> bo‘lsa ham tarmoq yo‘li bo‘lmasa, ulanish amalga oshmaydi.</p>
+<h2>12.5 Interaktiv login va remote command</h2>
+<p><code>ssh study-server</code> muvaffaqiyatli <code>authentication</code>dan keyin <code>remote</code>dagi interaktiv <code>shell</code>ni ochadi. SSH <code>command</code>idan keyin bajariladigan matn yozilsa, u faqat <code>remote</code>da bajariladi va natija <code>local</code>ga qaytariladi.</p>
+<pre class="bash"><code>ssh study-server 'id -un; hostname; pwd'</code></pre>
+<p>Bu misoldagi <code>id -un</code>, <code>hostname</code>, <code>pwd</code> <code>remote</code>da ishlaydi. Tashqi yakka qo‘shtirnoqlar <code>local shell</code>ning <code>$HOME</code> yoki <code>$(...)</code>ni muddatidan oldin kengaytirishiga ham yo‘l qo‘ymaydi. Masalan, <code>ssh study-server 'printf "%s\n" "$(hostname)" "$HOME"'</code>da <code>remote shell</code> <code>hostname</code> va <code>home directory</code>ni aniqlaydi. Tashqarisiga qo‘sh qo‘shtirnoq ishlatilsa, buni avval <code>local shell</code> kengaytiradi.</p>
+<p><code>~</code> ham qaysi <code>host</code> va qaysi <code>user shell</code>i talqin qilishiga qarab boshqa <code>home directory</code>ni anglatadi. <code>local</code>dagi <code>~/notes.txt</code> bilan <code>remote</code>dagi <code>~/notes.txt</code> nomi o‘xshash, lekin boshqa <code>file</code>lardir.</p>
+<pre class="bash"><code>ssh study-server 'printf "%s\n" "$HOME" &gt; "$HOME/home-path.txt"'
+ssh study-server 'printf "%s\n" "$HOME"' &gt; local-result.txt</code></pre>
+<p>Birinchi qatorda <code>$HOME</code> kengaytirilishi ham, <code>&gt;</code> orqali saqlash ham <code>remote</code>da bajariladi; <code>file</code> <code>remote user</code>ning <code>home directory</code>sida yaratiladi. Ikkinchi qatorda tashqi qo‘shtirnoqlardan keyingi <code>&gt;</code>ni <code>local shell</code> talqin qiladi. <code>remote</code>dan qaytgan natija <code>local</code>dagi <code>local-result.txt</code>ga yoziladi. Qaysi <code>shell</code> matnni talqin qilishi ayni belgining ta’sirini o‘zgartiradi.</p>
+<h2>12.6 SCP orqali file yuborish va qabul qilish</h2>
+<p><code>scp</code> SSH aloqa va <code>authentication</code>idan foydalanib <code>file</code> uzatadi. Umumiy ko‘rinishi <code>scp SOURCE DESTINATION</code>; <code>remote path</code> <code>hostname:path</code> shaklida yoziladi.</p>
+<pre class="bash"><code>scp notes.txt study-server:~/notes.txt
+scp study-server:~/report.txt report.txt</code></pre>
+<p>Birinchi qator <code>local</code>dagi <code>notes.txt</code>ni <code>remote</code>ga yuboradi — <strong>upload</strong>. Ikkinchisi <code>remote</code>dagi <code>report.txt</code>ni <code>local</code>ga oladi — <strong>download</strong>. <code>:</code>dan keyingi <code>~</code> <code>remote user</code>ning <code>home directory</code>sini anglatadi. <code>study-server</code> kabi SSH alias <code>scp</code>da ham ishlaydi.</p>
+<p><a href="assets/figures/uz/fig18-scp-directions.svg"><img src="assets/figures/uz/fig18-scp-directions.svg" alt="SCP upload va download yo‘nalishlari" loading="lazy"></a></p>
+<p><strong>12-2-rasm. Upload va download command bajarilayotgan tomon nuqtayi nazaridan farqlanadi.</strong></p>
+<p><code>SOURCE</code> va <code>DESTINATION</code>ni almashtirib yuborsangiz, <code>file</code> kutilganiga teskari yo‘nalishda ko‘chadi. Manzilda shu nomli <code>file</code> bo‘lsa ustidan yozilishi mumkin. <code>local</code> va <code>remote</code> <code>file</code>lari alohida <code>file system</code>larda saqlanadi.</p>
+<h2>12.7 Mazmun mosligi va file atributlari</h2>
+<p>Uzatgandan keyin ikki <code>file</code> mazmuni bir xil ekanini tekshirish uchun ikkalasida <code>sha256sum</code> bajarib, <code>hash</code> qiymatlarini solishtirish mumkin.</p>
+<pre class="bash"><code>sha256sum notes.txt
+ssh study-server 'sha256sum ~/notes.txt'</code></pre>
+<p><code>hash</code> qiymatlari mos kelishi ikkala <code>file</code>ning <strong>mazmuni</strong> bir xil ekaniga kuchli dalil. Lekin <code>owner</code>, <code>group</code>, <code>permission mode</code> va saqlash manzili <code>hash</code>ga kirmaydi. Uzatilgan <code>file</code>ning egasi yoki <code>permission</code>i manzilda boshqacha bo‘lishi mumkin. Atributlarni <code>remote</code>da <code>stat</code> bilan alohida tekshiring.</p>
+<pre class="bash"><code>ssh study-server 'stat -c "%U:%G %a %n" ~/notes.txt'</code></pre>
+<p>Mazmunni tekshirish bilan atributni tekshirish turli savollarga javob beradi. <code>sha256sum</code>: “ichidagi ma’lumot bir xilmi?” <code>stat</code>: “<code>remote</code>da <code>file</code> kimga tegishli va qanday <code>permission</code>ga ega?”</p>
+<h2>Bob yakunidagi savollar</h2>
+<h3>1-savol</h3>
+<p>Brauzerda ochilgan bulut terminalidan boshqa serverga SSH ulansa, local va remote qaysi muhitlar bo‘ladi?</p>
+<h3>2-savol</h3>
+<p>SSH user key va host key nimani tekshiradi? User private key qayerda bo‘ladi?</p>
+<h3>3-savol</h3>
+<p>SSH host alias bilan DNS hostname farqi nima? To‘g‘ri kalit bo‘lsa ham ulanish nima uchun amalga oshmasligi mumkin?</p>
+<h3>4-savol</h3>
+<p>Quyidagi ikki <code>command</code>da <code>$HOME</code> qayerda kengaytiriladi va natija qayerda saqlanadi?</p>
+<pre class="bash"><code>ssh study-server 'printf "%s\n" "$HOME" &gt; "$HOME/home-path.txt"'
+ssh study-server 'printf "%s\n" "$HOME"' &gt; local-result.txt</code></pre>
+<h3>5-savol</h3>
+<p><code>scp</code> bilan uzatilgan ikki filening SHA-256 qiymati bir xil. Egasi va permission mode ham bir xil deyish mumkinmi?</p>
+<details class="answers"><summary>Bob yakunidagi javoblar</summary><h3>1-savol</h3>
+<p><strong>Javob:</strong> SSH <code>command</code>i ishlayotgan bulut <code>terminal</code> muhiti <code>local</code>, ulaniladigan <code>server</code> esa <code>remote</code>. Brauzerni ko‘rsatayotgan fizik PC har doim <code>local</code> bo‘lavermaydi.</p>
+<h3>2-savol</h3>
+<p><strong>Javob:</strong> <code>user key</code> ulanuvchi <code>user</code>ni tasdiqlaydi; <code>host key</code> ulaniladigan <code>server</code>ni tekshiradi. <code>user private key</code> <code>local</code>da saqlanadi va <code>remote</code>ga berilmaydi.</p>
+<h3>3-savol</h3>
+<p><strong>Javob:</strong> <code>host alias</code> <code>local</code>dagi SSH sozlamasida yozilgan boshqa nom, u DNS <code>hostname</code> bo‘lishi shart emas. Kalit to‘g‘ri bo‘lsa ham, <code>remote</code>gacha tarmoq yo‘li bo‘lmasa SSH ulana olmaydi.</p>
+<h3>4-savol</h3>
+<p><strong>Javob:</strong> Ikkalasida ham <code>$HOME</code> <code>remote</code>da kengaytiriladi. Birinchi qatordagi <code>&gt;</code> qo‘shtirnoq ichida bo‘lgani uchun <code>remote</code>da yozadi. Ikkinchisidagi <code>&gt;</code> qo‘shtirnoq tashqarisida bo‘lgani uchun <code>local</code>da yozadi.</p>
+<h3>5-savol</h3>
+<p><strong>Javob:</strong> Yo‘q. <code>hash</code> <code>file</code> mazmunini solishtiradi, egasi va <code>permission mode</code>ni o‘z ichiga olmaydi. Ularni manzilda <code>stat</code> bilan alohida tekshiring.</p>
+</details><h2>Foydalanilgan manbalar</h2>
+<ul>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" rel="noreferrer" target="_blank">OpenSSH server</a> (2026-09-24 kuni tekshirilgan)</li>
+<li>OpenBSD manual pages, <a href="https://man.openbsd.org/ssh" rel="noreferrer" target="_blank">ssh(1)</a>, <a href="https://man.openbsd.org/ssh_config" rel="noreferrer" target="_blank">ssh_config(5)</a>, <a href="https://man.openbsd.org/scp" rel="noreferrer" target="_blank">scp(1)</a> (2026-09-24 kuni tekshirilgan)</li>
+<li>GNU Coreutils, <a href="https://man7.org/linux/man-pages/man1/sha256sum.1.html" rel="noreferrer" target="_blank">sha256sum(1)</a> (2026-09-24 kuni tekshirilgan)</li>
+</ul>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-m5.html"><small>← Oldingi sahifa</small>M5 Port, socket, and log</a><a class="button primary" rel="next" href="uz-p6.html"><small>Keyingi sahifa →</small>P6 SSH, remote command, scp</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

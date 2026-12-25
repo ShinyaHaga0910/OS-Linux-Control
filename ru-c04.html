@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 4. Файлы, каталоги, пути и редактирование · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c04.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c04.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c04.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details open><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html" aria-current="page"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C4 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/04-files-paths-editor.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 4. Файлы, каталоги, пути и редактирование</h1>
+<h2>4.1 У файла есть содержимое и метаданные</h2>
+<p>Помимо данных файла ОС хранит его <strong>метаданные (metadata)</strong>: имя, тип, владельца, группу, права доступа, размер, время последнего изменения и другое. Два файла с одинаковым выводом <code>cat</code> могут считаться разными по состоянию в ОС, если у них разные владельцы или права.</p>
+<pre class="bash"><code>ls -l /srv/jdu-share/README.txt
+stat /srv/jdu-share/README.txt</code></pre>
+<p><code>ls -l</code> выводит основные сведения о содержимом каталога списком. <code>stat</code> подробно показывает метаданные одного указанного объекта.</p>
+<h2>4.2 Каталог связывает имя с объектом</h2>
+<p>Представление каталога только как «коробки, куда физически складывают файлы» неточно. Каталог — особый файл, связывающий имена файлов и других каталогов с соответствующими объектами и образующий иерархию. Путь <code>/srv/jdu-share/README.txt</code> задаёт движение от корневого каталога <code>/</code> через имена <code>srv</code>, <code>jdu-share</code> и <code>README.txt</code>.</p>
+<p><a href="assets/figures/ru/fig06-path-tree.svg"><img src="assets/figures/ru/fig06-path-tree.svg" alt="Иерархия от корневого каталога" loading="lazy"></a></p>
+<p><strong>Рисунок 4-1. Иерархия в виде дерева, похожая на вывод <code>tree</code>: положение файла определяется последовательностью ветвей.</strong></p>
+<p>В Linux вся система представлена одним <strong>деревом каталогов</strong> с вершиной <code>/</code>. Даже физически разные диски и виртуальные файловые системы можно присоединить к определённому каталогу и представить частью общего дерева. Такое присоединение называется <strong>монтированием (mount)</strong>. Здесь достаточно понять принцип; форматирование диска и практическое монтирование изучаются в последующем разделе о хранении данных.</p>
+<p><strong>Корневой каталог</strong> <code>/</code> — начало всего дерева. <strong>Домашний каталог</strong> — место для файлов конкретного пользователя. Например, домашний каталог <code>ssm-user</code> — <code>/home/ssm-user</code>: от <code>/</code> нужно пройти через <code>home</code> и <code>ssm-user</code>. <code>/home</code> — родительский каталог для домашних каталогов разных пользователей, а не домашний каталог самого <code>ssm-user</code>. <code>/</code> и <code>/home/ssm-user</code> имеют разные роли и положение. Похожее по названию <code>/root</code> — ещё одно отдельное место, не корневой каталог <code>/</code>.</p>
+<h2>4.3 Абсолютные и относительные пути</h2>
+<p>Путь, начинающийся с <code>/</code>, — <strong>абсолютный путь</strong>. Он обозначает одно и то же место независимо от текущего каталога.</p>
+<pre class="text"><code>/srv/jdu-share/README.txt</code></pre>
+<p>Путь без начального <code>/</code> — <strong>относительный путь</strong>. Его отсчитывают от текущего рабочего каталога.</p>
+<pre class="bash"><code>cd /srv/jdu-share
+cat README.txt</code></pre>
+<p><code>pwd</code> показывает текущий каталог. <code>.</code> означает «этот каталог», <code>..</code> — «родительский каталог». <code>~</code> (тильда) разворачивается оболочкой в домашний каталог текущего пользователя.</p>
+<pre class="bash"><code>cd ~/jdu-lab/m1
+pwd
+cd ..
+pwd</code></pre>
+<p><code>~</code> не означает корневой каталог <code>/</code>. Его значение меняется с пользователем и хостом. Например, у <code>ssm-user</code> это может быть <code>/home/ssm-user</code>, а после <code>su - jduops</code> — домашний каталог <code>jduops</code>, например <code>/home/jduops</code>. На другом хосте оно относится к текущему пользователю этого хоста. Текущий каталог показывает <code>pwd</code>, а путь домашнего каталога — <code>printf '%s\n' "$HOME"</code>. <code>HOME</code> — переменная среды; переменные объясняются в главе 5.</p>
+<h2>4.4 Часто встречающиеся каталоги Ubuntu</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Путь</th>
+<th>Назначение в этой книге</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/home</code></td>
+<td>Домашние каталоги обычных пользователей.</td>
+</tr>
+<tr class="even">
+<td><code>/etc</code></td>
+<td>Общесистемные настройки и идентификационные файлы служб; здесь же находится <code>/etc/os-release</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>/usr/bin</code></td>
+<td>Исполняемые файлы многих обычных команд.</td>
+</tr>
+<tr class="even">
+<td><code>/var/log</code></td>
+<td>Файлы журналов системы и служб; не все журналы находятся только здесь.</td>
+</tr>
+<tr class="odd">
+<td><code>/srv</code></td>
+<td>Данные, предоставляемые системой или службой; в практике — общие каталоги и содержимое веб-сервера.</td>
+</tr>
+<tr class="even">
+<td><code>/tmp</code></td>
+<td>Временные файлы; доступен для записи многим пользователям, но не подходит для постоянного хранения.</td>
+</tr>
+<tr class="odd">
+<td><code>/proc</code></td>
+<td>Виртуальная файловая система, через которую ядро представляет состояние процессов и системы как файлы.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Эта таблица не означает, что каждый объект обязан находиться строго в указанном месте. Детали зависят от политики дистрибутива и проектирования приложения.</p>
+<h2>4.5 Создание, копирование, перемещение и удаление</h2>
+<pre class="bash"><code>mkdir -p ~/jdu-lab/p1/practice01/config
+cp inbox/config/training.conf practice01/config/training.conf
+mv old-name.txt new-name.txt
+rm unwanted.tmp</code></pre>
+<ul>
+<li><code>mkdir -p</code> создаёт и отсутствующие родительские каталоги; существующий целевой каталог не вызывает ошибку.</li>
+<li><code>cp SOURCE DESTINATION</code> копирует объект. Не перепутайте порядок источника и назначения.</li>
+<li><code>mv</code> переносит файл или меняет его имя.</li>
+<li><code>rm</code> удаляет файл сразу, не помещая его в привычную по GUI «корзину». Перед выполнением проверьте путь через <code>pwd</code> и <code>ls</code>.</li>
+</ul>
+<p>В упражнениях для начинающих не используется опасная команда <code>rm -rf</code>, способная без предупреждения удалить всё дерево каталога. Даже перед удалением ненужных файлов <code>.tmp</code> сначала выведите их список через <code>find</code>.</p>
+<pre class="bash"><code>find ~/jdu-lab/p1/practice01 -type f -name '*.tmp' -print</code></pre>
+<p>Одинарные кавычки вокруг <code>'*.tmp'</code> запрещают оболочке преждевременно разворачивать шаблон и передают его самой команде <code>find</code>. Визуально проверьте найденные файлы, а затем удаляйте их по одному либо действуйте только в безопасных границах, указанных в упражнении.</p>
+<h2>4.6 Другие команды проверки</h2>
+<pre class="bash"><code>ls -la
+ls -ld /srv/jdu-share
+tree ~/jdu-lab/m1/case01
+stat -c '%U:%G %a %n' /srv/jdu-share/README.txt</code></pre>
+<ul>
+<li><code>ls -la</code> подробно перечисляет все объекты текущего каталога, включая скрытые имена с начальной точкой.</li>
+<li><code>ls -ld DIR</code> показывает метаданные самого каталога <code>DIR</code>, а не список его содержимого.</li>
+<li><code>tree</code> наглядно показывает дерево каталогов. В нашей практической среде она установлена заранее.</li>
+<li><code>stat -c</code> выводит выбранные поля в заданном формате: <code>%U</code> — имя владельца, <code>%G</code> — имя группы, <code>%a</code> — права в восьмеричной записи, <code>%n</code> — имя или путь.</li>
+</ul>
+<p>Выбирайте команду в зависимости от вопроса: дерево (<code>tree</code>), список содержимого (<code>ls</code>) или подробные свойства объекта (<code>stat</code>). Ни одна из этих команд не заменяет остальные во всех случаях.</p>
+<h2>4.7 Редактирование в nano</h2>
+<p><code>nano FILE</code> — простой текстовый редактор внутри терминала. Перед редактированием перейдите в нужный каталог и проверьте место и целевой файл через <code>pwd</code> и <code>ls</code>.</p>
+<pre class="bash"><code>cd ~/jdu-lab/m0
+pwd
+nano observation.env</code></pre>
+<p><a href="assets/figures/ru/fig07-nano-workflow.svg"><img src="assets/figures/ru/fig07-nano-workflow.svg" alt="Открытие, правка, сохранение и выход в nano" loading="lazy"></a></p>
+<p><strong>Рисунок 4-2. Основные действия в nano; знак ^ внизу экрана обозначает клавишу Ctrl.</strong></p>
+<ol type="1">
+<li>Перемещайте курсор стрелками и редактируйте текст обычным вводом.</li>
+<li>Нажмите <code>Ctrl+O</code>, чтобы начать запись файла.</li>
+<li>Когда внизу появится имя файла, проверьте путь и подтвердите сохранение клавишей <code>Enter</code>.</li>
+<li>Нажмите <code>Ctrl+X</code>, чтобы выйти из nano.</li>
+<li>Снова прочитайте результат, например <code>cat observation.env</code>, и убедитесь, что изменения сохранились.</li>
+</ol>
+<p>При выходе с несохранёнными изменениями nano спрашивает, сохранить ли их. В англоязычном интерфейсе <code>Y</code> (Yes) сохраняет, <code>N</code> (No) отбрасывает, <code>Ctrl+C</code> отменяет действие. Не нажимайте клавиши наугад, не прочитав сообщение.</p>
+<h2>4.8 Важны и права на родительские каталоги</h2>
+<p>Чтобы прочитать файл, ОС проходит путь по порядку от начала. На <strong>каждом промежуточном каталоге</strong> она проверяет, разрешён ли текущему пользователю проход. Если хотя бы один каталог пройти нельзя, файл не удастся прочитать даже при наличии права чтения <code>r</code> у самого файла. <code>namei -l</code> показывает все компоненты пути по отдельности вместе с их владельцами и правами.</p>
+<pre class="bash"><code>namei -l /srv/jdu-web/index.txt</code></pre>
+<p>Для каталога право выполнения <code>x</code> означает не «запуск файла-программы», а возможность пройти через каталог и обратиться к именам внутри него. Подробности разбираются в главе 7.</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1. Чем корневой каталог отличается от домашнего?</h3>
+<h3>Вопрос 2. Что показывают <code>ls -l DIR</code> и <code>ls -ld DIR</code>?</h3>
+<h3>Вопрос 3. Что следует проверить через <code>namei -l</code>, если файл с правом чтения <code>r</code> не открывается?</h3>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> корневой каталог <code>/</code> — начало всего дерева каталогов. Домашний каталог — личное рабочее место пользователя, например <code>/home/ssm-user</code>. <code>~</code> обозначает домашний каталог текущего пользователя.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> <code>ls -l DIR</code> подробно показывает объекты внутри <code>DIR</code>, а <code>ls -ld DIR</code> — свойства самого каталога <code>DIR</code>.</p>
+<h3>Вопрос 3</h3>
+<p><strong>Ответ:</strong> проверьте у каждого родительского каталога, начиная с начала пути, есть ли у текущего пользователя право прохода <code>x</code>. Одного непроходимого каталога достаточно, чтобы нельзя было прочитать файл даже с <code>r</code>.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Linux man-pages, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" rel="noreferrer" target="_blank">path_resolution(7)</a> (проверено 2026-09-18).</li>
+<li>Руководства <code>man hier</code>, <code>man find</code>, <code>man stat</code> и интерфейс nano в Ubuntu 24.04 (проверяются в рабочей системе при подготовке).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-p0.html"><small>← Предыдущая страница</small>P0 Среда и ОС</a><a class="button primary" rel="next" href="ru-c05.html"><small>Следующая страница →</small>C5 Работа с текстом и потоками ввода-вывода</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

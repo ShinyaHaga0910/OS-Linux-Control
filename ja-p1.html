@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>P1 ファイルを整理し、ログを抽出する · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-p1.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-p1.html" lang="ru" hreflang="ru">Русский</a><a href="ja-p1.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details open><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html" aria-current="page"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>P1 · 練習問題</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/practice.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>P1 ファイルを整理し、ログを抽出する</h1>
+<blockquote>
+<p>コピーした元データと、抜き出した行の内容・順序を見比べる。</p>
+</blockquote>
+<h3>学ぶこと</h3>
+<p>ホームと現在地の違いを意識してファイルを整理し、指定の行だけを保存する。</p>
+<h3>課題</h3>
+<p><code>~/jdu-lab/p1/inbox</code>に設定ファイルとログがある。<code>~/jdu-lab/p1/practice01</code>は未完成で、不要な<code>.tmp</code>ファイルが残っている。次の状態に仕上げる。</p>
+<ol type="1">
+<li><code>practice01</code>の下に<code>config</code>、<code>logs</code>、<code>notes</code>の三つのディレクトリを作る。</li>
+<li><code>inbox/config/training.conf</code>を<code>practice01/config/training.conf</code>へ、<code>inbox/logs/practice.log</code>を<code>practice01/logs/practice.log</code>へコピーする。元ファイルとコピーの内容を変えない。</li>
+<li><code>practice01</code>以下の<code>.tmp</code>ファイルをすべて削除する。それ以外のファイルは消さない。</li>
+<li>完成した<code>practice01</code>以下のディレクトリとファイルの所有者を、Ubuntuの管理ユーザー<code>ssm-user</code>にする。</li>
+<li>コピーしたログから<code>WARN</code>を含む行だけを、行番号を付けずに<code>practice01/notes/warnings.txt</code>へ保存する。</li>
+<li>同じログの最後の4行を、元の順序で<code>practice01/notes/recent.txt</code>へ保存する。</li>
+</ol>
+<p>完成状態を<code>jdu-check P1</code>で判定する。6項目すべてがPASSなら終了する。</p>
+<h3>解答例（操作手順）</h3>
+<h4>手順1: ホームディレクトリへ移動する</h4>
+<pre class="bash"><code># ホームディレクトリへ移動する。
+cd ~
+# 現在地を表示する。
+pwd</code></pre>
+<p>表示が<code>/home/ssm-user</code>であることを確認する。</p>
+<h4>手順2: P1 ディレクトリへ移動する</h4>
+<pre class="bash"><code># P1の作業ディレクトリへ移動する。
+cd ~/jdu-lab/p1
+# 現在地を表示する。
+pwd
+# 元ファイルと未完成の提出先を木構造で表示する。
+tree</code></pre>
+<p><code>inbox</code>と、未完成の<code>practice01</code>を確認する。</p>
+<h4>手順3: 必要なディレクトリを作る</h4>
+<pre class="bash"><code># P1の作業ディレクトリへ移動する。
+cd ~/jdu-lab/p1
+# 設定ファイル用ディレクトリを作る。
+mkdir -p practice01/config
+# ログ用ディレクトリを作る。
+mkdir -p practice01/logs
+# 結果ファイル用ディレクトリを作る。
+mkdir -p practice01/notes
+# 作成した構成を表示する。
+tree practice01</code></pre>
+<h4>手順4: 設定ファイルをコピーする</h4>
+<p>コピー先のディレクトリへ移動する。</p>
+<pre class="bash"><code># コピー先の設定ディレクトリへ移動する。
+cd ~/jdu-lab/p1/practice01/config
+# 現在地を確認する。
+pwd
+# 元の設定ファイルを現在のディレクトリへコピーする。
+cp ../../inbox/config/training.conf .
+# コピーしたファイルを表示する。
+ls -l</code></pre>
+<p><code>.</code>は現在のディレクトリを表す。</p>
+<h4>手順5: ログファイルをコピーする</h4>
+<pre class="bash"><code># コピー先のログディレクトリへ移動する。
+cd ~/jdu-lab/p1/practice01/logs
+# 現在地を確認する。
+pwd
+# 元のログを現在のディレクトリへコピーする。
+cp ../../inbox/logs/practice.log .
+# コピーしたファイルを表示する。
+ls -l</code></pre>
+<h4>手順6: 一時ファイルを確認して削除する</h4>
+<p><code>practice01</code>へ移動し、削除前の構成を確認する。</p>
+<pre class="bash"><code># 完成させるディレクトリへ移動する。
+cd ~/jdu-lab/p1/practice01
+# 現在地を確認する。
+pwd
+# 削除前のファイル構成を表示する。
+tree</code></pre>
+<p><code>tree</code>の表示から、<code>staging</code>の中にある<code>training.conf.tmp</code>と<code>practice.log.tmp</code>を探す。次に、同じ2つのファイルを<code>find</code>で検索する。</p>
+<pre class="bash"><code># 現在地以下の.tmpファイルだけを検索する。
+find . -type f -name '*.tmp' -print</code></pre>
+<p><code>.</code>は現在のディレクトリから探す指定、<code>-type f</code>は通常のファイルだけを対象にする条件、<code>-name '*.tmp'</code>は名前が<code>.tmp</code>で終わる条件、<code>-print</code>は一致したパスを表示する指示である。<code>'*.tmp'</code>を引用符で囲む理由を含め、詳しい読み方は巻末の参照資料で説明する。</p>
+<p><code>./staging/training.conf.tmp</code>と<code>./staging/practice.log.tmp</code>が表示されることを確認する。表示順は問わない。検索結果と<code>tree</code>の構成を照合したら、この2つの不要なファイルを<code>rm</code>で削除する。</p>
+<pre class="bash"><code># 確認済みの不要な一時ファイル2件を削除する。
+rm staging/training.conf.tmp staging/practice.log.tmp
+# 削除後の構成を確認する。
+tree</code></pre>
+<p>削除後の<code>tree</code>で、2つの<code>.tmp</code>ファイルが表示されないことを確認する。コピーした<code>config/training.conf</code>と<code>logs/practice.log</code>が残っていることも確認する。</p>
+<h4>手順7: WARN行を確認して保存する</h4>
+<p>出力先の<code>notes</code>へ移動する。まず、<code>grep</code>の結果を画面で確認する。</p>
+<pre class="bash"><code># 結果ファイル用ディレクトリへ移動する。
+cd ~/jdu-lab/p1/practice01/notes
+# 現在地を確認する。
+pwd
+# ログのWARNを含む行を画面に表示する。
+grep 'WARN' ../logs/practice.log</code></pre>
+<p><code>WARN</code>を含む行だけが表示されることを確認する。次に、同じコマンドに<code>&gt;</code>を追加して、結果を<code>warnings.txt</code>へ保存する。<code>&gt;</code>は出力先を画面からファイルへ変更し、同名のファイルがあれば内容を上書きする。</p>
+<pre class="bash"><code># WARN行をwarnings.txtへ保存する。
+grep 'WARN' ../logs/practice.log &gt; warnings.txt
+# 保存結果を表示する。
+cat warnings.txt</code></pre>
+<p><code>cat</code>で、先ほど画面に表示された行が保存されていることを確認する。</p>
+<h4>手順8: 最後の4行を確認して保存する</h4>
+<p>まず、<code>tail</code>の結果を画面で確認する。</p>
+<pre class="bash"><code># 結果ファイル用ディレクトリへ移動する。
+cd ~/jdu-lab/p1/practice01/notes
+# ログの最後の4行を画面に表示する。
+tail -n 4 ../logs/practice.log</code></pre>
+<p>ログの最後の4行が、元の順序で表示されることを確認する。次に、<code>&gt;</code>を追加して結果を<code>recent.txt</code>へ保存する。</p>
+<pre class="bash"><code># 最後の4行をrecent.txtへ保存する。
+tail -n 4 ../logs/practice.log &gt; recent.txt
+# 保存結果を表示する。
+cat recent.txt</code></pre>
+<p><code>cat</code>で、先ほど画面に表示された4行が保存されていることを確認する。</p>
+<h4>手順9: 全体を確認する</h4>
+<pre class="bash"><code># P1の作業ディレクトリへ戻る。
+cd ~/jdu-lab/p1
+# 完成したディレクトリ構成を表示する。
+tree practice01
+# P1の完成状態を採点する。
+jdu-check P1</code></pre>
+<p>全6件がPASSになったら、M1へ進む。</p>
+<section class="course-navigation"><h2>採点</h2><p><a class="button primary" href="ja-scores.html">採点方法を確認する</a></p><p class="course-note"><a href="ja-practice.html">共通の手順</a></p><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-c05.html"><small>← 前のページ</small>C5 テキストと入出力を組み合わせる</a><a class="button primary" rel="next" href="ja-m1.html"><small>次のページ →</small>M1 ファイルを整理し、ログを抽出する</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

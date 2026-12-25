@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 10. systemd и службы · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c10.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c10.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c10.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details open><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html" aria-current="page"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C10 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/10-services-and-systemd.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 10. systemd и службы</h1>
+<h2>10.1 Что такое служба</h2>
+<p><strong>Служба (service)</strong> — программа, которую система управляемо запускает в фоновом режиме для длительного предоставления функции без ручного запуска из терминала каждый раз. Примеры — веб-сервер, SSH-сервер, синхронизация времени и управление журналом. Не каждый процесс является службой, и не каждой службе нужен сетевой порт для ожидания соединений.</p>
+<p>В Ubuntu 24.04 <code>systemd</code> запускается как процесс PID 1 и централизованно управляет многими службами. Важно: <code>systemd</code> не выполняет работу каждой службы сам. Это <strong>менеджер служб</strong>, отвечающий за запуск, остановку, зависимости, наблюдение за состоянием и автоматический запуск при загрузке.</p>
+<h2>10.2 Файл юнита — настройка, процесс — работа</h2>
+<p><code>systemd</code> управляет ресурсами через общую единицу — <strong>юнит (unit)</strong>. В файле юнита <code>.service</code> задаются правила: какой исполняемый файл запустить, от имени какого пользователя и в каком рабочем каталоге.</p>
+<pre class="ini"><code>[Service]
+User=jduapp
+WorkingDirectory=/srv/jdu-status
+ExecStart=/usr/bin/python3 /srv/jdu-status/server.py</code></pre>
+<ul>
+<li><code>User</code> — пользователь, от имени которого работает процесс службы.</li>
+<li><code>WorkingDirectory</code> — текущий каталог процесса при запуске.</li>
+<li><code>ExecStart</code> — абсолютный путь к программе и аргументы.</li>
+</ul>
+<pre class="bash"><code>systemctl cat jdu-status.service</code></pre>
+<p><code>systemctl cat</code> показывает файл юнита на диске и дополняющие настройки (drop-in). Если после изменения файлов не выполнить <code>daemon-reload</code>, показанный текст может не совпадать с конфигурацией, загруженной в <code>systemd</code>.</p>
+<p><a href="assets/figures/ru/fig14-systemd-service-lifecycle.svg"><img src="assets/figures/ru/fig14-systemd-service-lifecycle.svg" alt="Связь юнита, systemd, процесса службы и ядра" loading="lazy"></a></p>
+<p><strong>Рисунок 10-1. Юнит задаёт правила, systemd управляет, а процесс службы выполняет реальную работу.</strong></p>
+<h2>10.3 active и enabled — разные состояния</h2>
+<pre class="bash"><code>systemctl is-active jdu-status.service
+systemctl is-enabled jdu-status.service</code></pre>
+<ul>
+<li><strong>active / inactive</strong> — служба сейчас работает в памяти или остановлена.</li>
+<li><strong>enabled / disabled</strong> — включён или выключен её автоматический запуск при загрузке системы.</li>
+</ul>
+<p>Возможны оба сочетания: «active, но disabled» означает работающую сейчас службу без включённого автозапуска; «inactive, но enabled» — остановленную сейчас службу, которая должна запускаться при следующей загрузке. Немедленный <code>start</code> и настройка автозапуска <code>enable</code> — независимые операции.</p>
+<pre class="bash"><code>sudo systemctl start jdu-status.service
+sudo systemctl enable jdu-status.service</code></pre>
+<p><code>enable --now</code> сочетает включение автозапуска с немедленным запуском.</p>
+<h2>10.4 start, stop, restart и reload</h2>
+<ul>
+<li><strong>start</strong> запускает остановленную службу.</li>
+<li><strong>stop</strong> останавливает работающую службу.</li>
+<li><strong>restart</strong> останавливает и снова запускает её; возникает краткий перерыв в доступности.</li>
+<li><strong>reload</strong> просит уже работающий процесс перечитать его настройки без остановки. Не каждая служба это поддерживает.</li>
+</ul>
+<p><code>systemctl daemon-reload</code> перечитывает изменённые <strong>файлы юнитов самим systemd</strong>. Это не то же самое, что <code>reload</code> настроек работающего процесса службы.</p>
+<h2>10.5 Сверка настроек юнита с реальным процессом</h2>
+<pre class="bash"><code>systemctl status jdu-status.service
+systemctl show --property MainPID --value jdu-status.service</code></pre>
+<p>В главе 8 мы находили процесс по Main PID. Теперь сопоставим <code>User=</code>, <code>ExecStart=</code>, <code>WorkingDirectory=</code> в юните с реальным процессом. <code>systemctl status</code> показывает загрузку и состояние юнита, Main PID и последние связанные записи журнала. Если вывод открылся в постраничном просмотрщике, нажмите <code>q</code>. <code>systemctl show</code> выдаёт значение конкретного свойства.</p>
+<p>Получив Main PID, проверьте соответствие процесса настройкам. Число <code>1234</code> ниже служит только примером: замените его на показанный на вашем сервере Main PID.</p>
+<pre class="bash"><code>ps -p 1234 -o pid,user,comm,args
+sudo readlink -f /proc/1234/cwd</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Настройка юнита</th>
+<th>Где проверить у процесса</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>User=</code></td>
+<td>Поле USER в <code>ps</code>.</td>
+</tr>
+<tr class="even">
+<td><code>ExecStart=</code></td>
+<td>Поле args в <code>ps</code> и <code>/proc/PID/cmdline</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>WorkingDirectory=</code></td>
+<td>Цель символической ссылки <code>/proc/PID/cwd</code>.</td>
+</tr>
+</tbody>
+</table>
+</div><h2>10.6 active не доказывает исправность функции</h2>
+<p>Процесс может числиться <code>active</code>, но не отвечать пользователю: нет прав чтения файла содержимого, сокет слушает не на том IP-адресе или приложение выдаёт исключение. В следующей главе мы расширим проверку от состояния службы к процессу, сокету, HTTP-ответу и журналу.</p>
+<h2>10.7 <code>systemctl status</code> не перечисляет все процессы</h2>
+<p>Без указания юнита <code>systemctl status</code> показывает сводку системы и дерево процессов; отдельные службы не обязательно удобно видны. Для проверки конкретной службы явно называйте её юнит.</p>
+<pre class="bash"><code>systemctl status systemd-journald.service --no-pager
+systemctl list-units --type=service 'systemd-*'</code></pre>
+<p>Существует много процессов, не являющихся непосредственно процессами юнитов служб, например запущенная человеком командная оболочка. Для общего списка процессов используйте <code>ps</code>, а для состояния служб под управлением systemd — <code>systemctl</code>.</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1</h3>
+<p>Различите роли файла юнита, systemd и процесса службы.</p>
+<h3>Вопрос 2</h3>
+<p>Может ли служба быть одновременно <code>active</code> и <code>disabled</code>? Что это значит?</p>
+<h3>Вопрос 3</h3>
+<p>Как по <code>/proc</code> проверить, применён ли <code>WorkingDirectory</code> к работающему процессу?</p>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> файл юнита содержит правила запуска. systemd использует их для управления. Работающий процесс службы выполняет саму функцию.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> да. <code>active</code> говорит о текущей работе, <code>disabled</code> — что автозапуск юнита не включён. Так бывает после ручного <code>start</code>.</p>
+<h3>Вопрос 3</h3>
+<p><strong>Ответ:</strong> узнайте Main PID через <code>systemctl show --property MainPID --value ИМЯ_ЮНИТА</code>, затем проверьте рабочий каталог процесса через <code>readlink -f /proc/PID/cwd</code> и сравните его с <code>WorkingDirectory=</code>.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Ubuntu 24.04: <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html" rel="noreferrer" target="_blank">systemctl(1)</a>, <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noreferrer" target="_blank">systemd.exec(5)</a>, <a href="https://manpages.ubuntu.com/manpages/noble/man5/proc_pid_cwd.5.html" rel="noreferrer" target="_blank">proc_pid_cwd(5)</a> (проверено 2026-09-24).</li>
+<li>Юниты и проверки P4/M4 открытого Lab v1.0.0 (первоисточник конкретных значений для Lab).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-m3.html"><small>← Предыдущая страница</small>M3 Процесс и пакет</a><a class="button primary" rel="next" href="ru-p4.html"><small>Следующая страница →</small>P4 Служба systemd</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>3-bob. GUI, CLI, terminal va shell · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c03.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-c03.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c03.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details open><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html" aria-current="page"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C3 · Darslik</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/textbook/03-interfaces-and-shell.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>3-bob. GUI, CLI, terminal va shell</h1>
+<h2>3.1 Boshqarish oynasi va amalni bajaruvchi programni ajratish</h2>
+<p>GUI (Graphical User Interface) — oyna, belgi, menyu va ko‘rsatkich yordamida ko‘rib boshqarish usuli. CLI (Command Line Interface) — <code>command</code>larni matn sifatida kiritish va natijani matn ko‘rinishida olish usuli. Ikkalasi ham odamning kompyuterga ko‘rsatma berishi uchun kirish nuqtasidir. GUI ishlashi uchun u ichkarida albatta CLIga aylanishi kerak degan qoida yo‘q.</p>
+<p><strong><code>terminal</code></strong> — matn kiritish va natijani ko‘rsatish oynasi yoki ulanish muhiti. <strong><code>shell</code></strong> esa kiritilgan matnni o‘qiydigan, <code>command</code>ni talqin qilib bajaradigan <code>program</code>. Ushbu amaliy muhitda asosan Bash <code>shell</code>i ishlatiladi.</p>
+<pre class="text"><code>Odam (operator) → terminal → Bash (shell) → command processi → kernel imkoniyati</code></pre>
+<p><code>terminal</code> va <code>shell</code> bir xil narsa emas. <code>terminal</code> matn almashiladigan joy; <code>shell</code> esa kiritilgan matnning ma’nosini aniqlab, amalni bajaradigan <code>program</code>.</p>
+<p><a href="assets/figures/uz/fig05-gui-cli-shell.svg"><img src="assets/figures/uz/fig05-gui-cli-shell.svg" alt="GUI va CLI uchun parallel boshqarish yo‘llari" loading="lazy"></a></p>
+<p><strong>3-1-rasm. GUI va CLI parallel kirish usullaridir. CLI ishlatilganda terminal va shell vazifalarini farqlash kerak.</strong></p>
+<h2>3.2 Prompt matn kiritiladigan joyni ko‘rsatadi</h2>
+<p><code>shell</code> <code>user</code>dan yangi ko‘rsatma kutayotganda ko‘rsatadigan matn <strong><code>prompt</code></strong> deyiladi. Unda ko‘pincha <code>user</code> nomi, <code>hostname</code> va joriy ish <code>directory</code>si ko‘rsatiladi. Aniq ko‘rinishi sozlamaga bog‘liq.</p>
+<p>Darslikdagi quyidagi <code>$</code> — <code>prompt</code> namunasi. Uni foydalanuvchi o‘zi kiritmaydi.</p>
+<pre class="text"><code>$ pwd
+/home/ssm-user</code></pre>
+<p>Kiritiladigan <code>command</code> — <code>pwd</code>. Keyingi qator uning chiqishiga misol. Kitobdagi ayrim misollarda kiritilgan matnni natijadan ajratish uchun <code>$</code> ko‘rsatiladi.</p>
+<h2>3.3 Command, argument va option</h2>
+<p>Asosiy tuzilishni quyidagicha o‘qing.</p>
+<pre class="text"><code>command   option   argument
+ls        -l       /srv</code></pre>
+<p><code>ls</code> — bajariladigan <code>command</code>; <code>-l</code> — batafsil ko‘rsatishni tanlaydigan <code>option</code>; <code>/srv</code> — ishlov beriladigan obyektni bildiradigan argument. Ko‘p <code>command</code>larda qisqa <code>option</code>lar birlashtiriladi, masalan <code>ls -la</code>. Lekin bir xil harf har bir <code>command</code>da bir xil vazifani anglatmaydi. Masalan, <code>grep -n</code> satr raqamlarini ko‘rsatadi, <code>tail -n 5</code> esa ko‘rsatiladigan satrlar sonini belgilaydi.</p>
+<p><code>command</code> satrida bo‘sh joy elementlarni ajratadi. Shu sababli ichida bo‘sh joy bor matnni bitta argument sifatida uzatish uchun uni qo‘shtirnoq yoki apostrof bilan o‘rash kerak.</p>
+<pre class="bash"><code>printf '%s\n' 'JDU SSH transfer test'</code></pre>
+<p>Qo‘shtirnoqlar, o‘zgaruvchilarni kengaytirish va chiqishni qayta yo‘naltirish 5-bobda batafsil o‘rganiladi.</p>
+<h2>3.4 Shell builtin va tashqi command</h2>
+<p><code>shell</code>ga kiritiladigan <code>command</code>lar ikki asosiy turga bo‘linadi: <strong><code>shell builtin</code></strong> va <strong>tashqi <code>command</code></strong>.</p>
+<p><code>shell builtin</code> — Bashning o‘ziga kiritilgan funksiya. Uni bajarish uchun alohida ishlatiladigan <code>file</code>ni topib ishga tushirish shart emas. Masalan, <code>cd</code> hozir ishlayotgan Bashning o‘z ish <code>directory</code>sini o‘zgartiradigan <code>shell builtin</code>dir.</p>
+<p>Tashqi <code>command</code> esa saqlash qurilmasidagi <code>program</code>dir; <code>shell</code> uni topib ishga tushiradi. <code>ls</code>, <code>mkdir</code> va <code>grep</code> Ubuntu o‘rnatilganda ko‘pincha mavjud bo‘ladi. Lekin ular Bashning ichki funksiyasi emas, tashqi <code>program</code>dir. Demak, <strong>boshidan mavjud bo‘lish</strong> va <strong><code>shell</code> ichiga kiritilgan bo‘lish</strong> — ikki boshqa tasnif.</p>
+<p>Ba’zi tashqi <code>command</code>lar <code>OS</code> bilan birga keladi, boshqalari kerak bo‘lganda qo‘shimcha o‘rnatiladi. Masalan, <code>python3</code> Python <code>program</code>larini ishga tushiradigan tashqi <code>command</code>. U faqat Python o‘rnatilgan muhitda ishlaydi. Ubuntu turiga qarab oldindan mavjud bo‘lishi yoki keyin <code>package</code> sifatida o‘rnatilishi mumkin. <code>package</code> o‘rnatish 9-bobda ko‘riladi.</p>
+<pre class="bash"><code>type cd
+type mkdir
+type python3</code></pre>
+<p><code>type</code> kiritilgan nomni Bash qanday talqin qilishini ko‘rsatadi. <code>shell builtin</code> bo‘lsa shu haqida xabar beradi; tashqi <code>command</code> bo‘lsa uning bajariladigan <code>file</code>i joylashgan <code>path</code>ni ko‘rsatadi. Nom topilmasa, hozirgi muhitda bu <code>command</code>dan foydalanib bo‘lmaydi.</p>
+<p><code>type</code> natijasida <strong><code>alias</code></strong> ham chiqishi mumkin. <code>alias</code> — uzun yoki tez-tez ishlatiladigan <code>command</code>ga qisqa boshqa nom berish imkoniyati. Masalan, ayrim muhitlarda <code>ll</code> nomi <code>ls -alF</code>ga bog‘langan. Bunday nomning mavjudligi va mazmuni muhitga qarab o‘zgaradi.</p>
+<p>Tashqi <code>command</code> kiritilganda, <code>shell</code> <code>PATH</code> sozlamasida sanab o‘tilgan <code>directory</code>larni ketma-ket ko‘rib, mos nomli bajariladigan <code>file</code>ni izlaydi. Uning joylashgan manzilini oldindan yodlash kerak emas. Avval <code>type</code> orqali nom <code>shell builtin</code>, tashqi <code>command</code> yoki <code>alias</code> ekanini tekshiring.</p>
+<h2>3.5 Shell commandni qanday bajaradi?</h2>
+<p><code>shell</code> kiritilgan matnni o‘zgartirmasdan <code>kernel</code>ga yubormaydi. Taxminan quyidagi amallarni bajaradi.</p>
+<ol type="1">
+<li>Matnni <code>command</code> nomi, <code>option</code> va argumentlarga ajratib talqin qiladi.</li>
+<li>Qo‘shtirnoq qoidalari, muhit o‘zgaruvchilari, <code>$(...)</code> orqali <code>command</code> natijasini qo‘yish va <code>wildcard</code>larni tegishli qoida bo‘yicha kengaytiradi.</li>
+<li><code>shell builtin</code> bo‘lsa o‘zida bajaradi; tashqi <code>command</code> bo‘lsa bajariladigan <code>file</code>ni qidiradi.</li>
+<li>Kerakli kirish-chiqish oqimlarini qayta yo‘naltirish va <code>pipe</code> orqali ulashga tayyorlaydi.</li>
+<li><code>process</code>ni boshlaydi; u oldingi planda tugashini kutadi yoki orqa planda ishlashda davom etadi.</li>
+<li><code>process</code>ning <code>exit status</code> qiymatini oladi.</li>
+</ol>
+<p>Bu tartib xato qayerda yuz berganini aniqlashga yordam beradi. <code>command</code> topilmasa, uning nomi va tashqi <code>program</code> qayerdan qidirilganini tekshiring. Kutilgan obyektga amal qilinmasa, <code>option</code> va argumentlar to‘g‘ri talqin qilinganini tekshiring. Kirish-chiqish 5-bobda, <code>process</code>lar 8-bobda batafsil ko‘riladi.</p>
+<h2>3.6 Qiyin vaziyatda foydali amallar va tekshirish commandlari</h2>
+<p>CLI ishlatayotganda qayerda turganingizni yoki <code>command</code>ning vazifasini bilmay qolsangiz, taxmin bilan davom etish o‘rniga holatni tekshiring.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Amal yoki <code>command</code></th>
+<th>Nimani bilib olasiz?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl+C</code></td>
+<td>Hozirgi amalga to‘xtash signali yuboradi va <code>prompt</code>ga qaytishga yordam beradi.</td>
+</tr>
+<tr class="even">
+<td><code>pwd</code></td>
+<td>Joriy ish <code>directory</code>sini ko‘rsatadi.</td>
+</tr>
+<tr class="odd">
+<td><code>cd directory_name</code></td>
+<td>Ish <code>directory</code>sini o‘zgartiradi.</td>
+</tr>
+<tr class="even">
+<td><code>ls</code></td>
+<td>Joriy <code>directory</code>dagi <code>file</code> va <code>directory</code>larni ko‘rsatadi.</td>
+</tr>
+<tr class="odd">
+<td><code>grep 'search_text' file_name</code></td>
+<td><code>file</code>dan ko‘rsatilgan matn bor satrlarni izlaydi.</td>
+</tr>
+<tr class="even">
+<td><code>type command_name</code></td>
+<td>Nom <code>shell builtin</code>, tashqi <code>command</code> yoki <code>alias</code> ekanini aniqlaydi.</td>
+</tr>
+<tr class="odd">
+<td><code>help command_name</code></td>
+<td>Bash <code>shell builtin</code>i uchun tushuntirishni ko‘rsatadi.</td>
+</tr>
+<tr class="even">
+<td><code>exit</code></td>
+<td>Hozirgi <code>shell</code>dan chiqib, uni boshlashdan oldingi holatga qaytadi.</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>pwd</code>, <code>cd</code> va <code>ls</code> “qayerda, nimani boshqaryapman?” savoliga javob topishda asosiy vositalardir. <code>grep</code> katta matn yoki <code>log</code>dan kerakli satrni qidiradi. <code>type</code> va <code>help</code> <code>command</code>ning turi va ishlatilishini aniqlashga yordam beradi. <code>grep</code> va <code>ls</code> foydali tekshirish vositalari bo‘lsa ham, <code>shell builtin</code> emas; yuqoridagi jadvaldagi hamma amal <code>shell</code> ichiga kiritilgan degani emas.</p>
+<h2>3.7 Manual va helpdan foydalanish</h2>
+<p>Tashqi <code>command</code> uchun <code>man</code>, Bash <code>shell builtin</code>i uchun esa <code>help</code> ma’lumot olishning boshlang‘ich nuqtasidir.</p>
+<pre class="bash"><code>man ls
+help cd
+grep --help</code></pre>
+<p>Manualdagi <code>NAME</code> bo‘limi <code>command</code>ning qisqa maqsadini, <code>SYNOPSIS</code> yozilish tartibini, <code>DESCRIPTION</code> ishlashini, <code>OPTIONS</code> esa <code>option</code>larning ma’nosini ko‘rsatadi. Sintaksisdagi <code>[ ]</code> odatda “ixtiyoriy” degan belgi; bu qavslarning o‘zini kiritish kerak emas. <code>man</code> oynasidan chiqish uchun <code>q</code> tugmasini bosing.</p>
+<h2>3.8 Exit status orqali natijani aniqlash</h2>
+<p><code>command</code> ekranga chiqargan matndan tashqari, natijani bildiradigan kichik butun sonni <code>shell</code>ga qaytaradi. Bu son <strong><code>exit status</code></strong> yoki <code>exit code</code> deyiladi. Unix-like tizimlarda <code>0</code> odatda muvaffaqiyatli yakunlanishni, <code>0</code>dan boshqa son esa muvaffaqiyatsizlik yoki xatoni bildiradi.</p>
+<pre class="bash"><code>test -e /etc/os-release
+echo $?</code></pre>
+<p><code>$?</code> oxirgi bajarilgan <code>command</code>ning <code>exit status</code>ini saqlaydigan maxsus o‘zgaruvchi. Keyingi <code>command</code> bajarilishi bilan bu qiymat yangilanadi. Shuning uchun kerakli <code>command</code>dan darhol keyin tekshirish zarur. <code>0</code>dan boshqa qiymatlarning hammasi bir xil sababni anglatmaydi. Masalan, <code>grep</code> mos satr topilmaganda <code>1</code>, <code>file</code> yo‘qligi kabi bajarish xatosida <code>2</code> qaytaradi. Faqat ekrandagi xabarga emas, natija qanday baholanishiga ham qarang.</p>
+<h2>Bob yakunidagi savollar</h2>
+<h3>1-savol. Terminal va shell vazifalari nimasi bilan farqlanadi?</h3>
+<h3>2-savol. Nima uchun <code>cd</code> shell builtin bo‘lishi kerak?</h3>
+<h3>3-savol. Nima uchun “boshidan mavjud command” va “shell builtin” bir xil tushuncha emas?</h3>
+<h3>4-savol. Command turini qanday tekshirasiz?</h3>
+<details class="answers"><summary>Bob yakunidagi javoblar</summary><h3>1-savol</h3>
+<p><strong>Javob:</strong> <code>terminal</code> matn kiritiladigan va natija ko‘rsatiladigan oyna yoki ulanish muhiti. <code>shell</code> esa kiritilgan matnni talqin qilib, ichki funksiyani bajaradigan yoki tashqi <code>program</code>ni ishga tushiradigan <code>program</code>.</p>
+<h3>2-savol</h3>
+<p><strong>Javob:</strong> <code>cd</code> aynan hozir ishlayotgan <code>shell</code>ning ish <code>directory</code>sini o‘zgartirishi kerak. Agar faqat alohida tashqi <code>process</code> o‘z joyini o‘zgartirsa, asl <code>shell</code>ning joriy joyi o‘zgarmaydi.</p>
+<h3>3-savol</h3>
+<p><strong>Javob:</strong> Boshidan mavjud tashqi <code>program</code>lar ham bor. Masalan, <code>mkdir</code> Ubuntuda ko‘pincha oldindan mavjud, lekin Bash ichiga kiritilgan emas; u tashqi <code>command</code>. <code>cd</code> esa Bashning <code>shell builtin</code>idir.</p>
+<h3>4-savol</h3>
+<p><strong>Javob:</strong> <code>type command_name</code> yordamida nom <code>shell builtin</code>, tashqi <code>command</code> yoki <code>alias</code> ekanini bilib olish mumkin.</p>
+</details><h2>Foydalanilgan manbalar</h2>
+<ul>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/tutorial/basic-installation/" rel="noreferrer" target="_blank">Welcome to the terminal</a> (2026-09-18 kuni ko‘rilgan; sahifaning hozirgi tuzilishi nashrdan oldin qayta tekshiriladi)</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/bash.html" rel="noreferrer" target="_blank">Bash Reference Manual</a> (2026-09-18 kuni matnni yuklashda timeout bo‘lgan; yozilgan ma’lumot Ubuntu 24.04dagi <code>help</code> va <code>man bash</code> orqali ham tekshiriladi)</li>
+</ul>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-c02.html"><small>← Oldingi sahifa</small>C2 Unixdan hozirgi operatsion tizimlargacha</a><a class="button primary" rel="next" href="uz-p0.html"><small>Keyingi sahifa →</small>P0 Environment and OS</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

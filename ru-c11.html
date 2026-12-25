@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 11. Наблюдаем службу через сокеты, HTTP и журнал · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c11.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c11.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c11.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details open><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html" aria-current="page"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C11 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/11-sockets-http-and-logs.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 11. Наблюдаем службу через сокеты, HTTP и журнал</h1>
+<h2>11.1 Как связаны служба, процесс и сокет</h2>
+<p><code>systemd</code> запускает процесс службы по правилам юнита. Если программе нужна сеть, она через системные вызовы просит ядро создать <strong>сокет (socket)</strong>. Ядро использует IP-адрес, протокол и номер порта, чтобы передать полученные по сети данные нужному процессу.</p>
+<p>Точнее говорить не «служба сама создаёт сокет», а «программа, работающая как служба, использует предоставляемый ядром механизм сокетов». <code>systemd</code> управляет процессом и наблюдает за ним, но не выполняет вместо него весь обмен сетевыми данными.</p>
+<p><a href="assets/figures/ru/fig15-service-process-socket.svg"><img src="assets/figures/ru/fig15-service-process-socket.svg" alt="Связь systemd, процесса, сокета и клиента" loading="lazy"></a></p>
+<p><strong>Рисунок 11-1. Управление (systemd), выполнение (процесс), сетевой механизм (ядро и сокет) и запрос клиента — разные этапы.</strong> У службы может быть несколько сокетов или вообще не быть сетевого обмена.</p>
+<h2>11.2 Протокол, IP-адрес и порт</h2>
+<p><strong>TCP (Transmission Control Protocol)</strong> — один из протоколов транспортного уровня, часто используемых в веб-связи. Он подтверждает доставку и сохраняет порядок данных. Установка соединения и повторная передача подробно рассматриваются в последующем сетевом разделе.</p>
+<p><strong>IP-адрес</strong> обозначает сетевой интерфейс хоста. <strong>Номер порта</strong> помогает различить, какому коммуникационному входу внутри этого хоста предназначены данные. Порт сам по себе не программа. Ядро сопоставляет номер порта с ожидающим сокетом и передаёт данные соответствующему процессу.</p>
+<ul>
+<li><code>127.0.0.1</code> — <strong>адрес обратной петли (loopback)</strong> IPv4. Напрямую извне он недоступен; обычно принимает соединения только внутри того же хоста.</li>
+<li><code>0.0.0.0</code> — особая запись ожидания на всех локальных IPv4-адресах данного хоста, то есть на всех его сетевых интерфейсах.</li>
+<li><code>[::]</code> — ожидание на всех локальных IPv6-адресах. В зависимости от настроек ОС может также принимать IPv4.</li>
+</ul>
+<h2>11.3 Читаем ожидающие соединения сокеты через <code>ss</code></h2>
+<p><code>ss</code> (Socket Statistics) показывает подробное состояние сокетов, которыми управляет ядро.</p>
+<pre class="bash"><code>sudo ss -lntp | grep ':8081'</code></pre>
+<ul>
+<li><code>-l</code> — только сокеты в состоянии ожидания соединений (<code>LISTEN</code>).</li>
+<li><code>-n</code> — числовые порты без обратного преобразования в имена служб.</li>
+<li><code>-t</code> — только сокеты TCP.</li>
+<li><code>-p</code> — сведения об использующем сокет процессе, включая имя и PID; иногда нужны административные права.</li>
+</ul>
+<p>Схематический пример вывода:</p>
+<pre class="text"><code>State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+LISTEN 0      5      127.0.0.1:8081  0.0.0.0:*       users:(("python3",pid=2451,fd=3))</code></pre>
+<p>Читайте сначала состояние <code>LISTEN</code>, затем локальный адрес с портом <code>127.0.0.1:8081</code>, затем процесс и <code>pid=...</code>. Сверьте адрес и порт, а также PID с Main PID службы из <code>systemd</code>. Число <code>2451</code> дано только для примера: в своей системе читайте реально выведенный PID.</p>
+<p><a href="assets/figures/ru/fig16-ss-output-anatomy.svg"><img src="assets/figures/ru/fig16-ss-output-anatomy.svg" alt="Как читать вывод ss" loading="lazy"></a></p>
+<p><strong>Рисунок 11-2. Строка <code>ss -lntp</code> разбирается на состояние, адрес, порт и данные процесса.</strong></p>
+<h2>11.4 Клиент, сервер и HTTP</h2>
+<p>Процесс <strong>сервера</strong> создаёт сокет и ожидает соединения и запросы клиентов. <strong>Клиент</strong> подключается к сокету сервера и посылает запрос. В нашей практике команда <code>curl</code> на том же хосте Ubuntu выступает клиентом, а процесс <code>jdu-web.service</code> — сервером.</p>
+<pre class="bash"><code>curl -i http://127.0.0.1:8081/</code></pre>
+<p>В URL <code>http://127.0.0.1:8081/</code> часть <code>http</code> обозначает протокол, <code>127.0.0.1</code> — адрес хоста, <code>8081</code> — порт, <code>/</code> — путь запроса. Параметр <code>-i</code> выводит не только тело ответа, но и заголовки HTTP.</p>
+<pre class="text"><code>HTTP/1.0 200 OK
+Content-Type: text/plain
+
+(тело ответа)</code></pre>
+<p>Код <code>200 OK</code> относится к уровню приложения HTTP. Успешное соединение TCP, получение заголовков HTTP и правильное содержание тела — три разных результата, которые нужно проверять отдельно.</p>
+<h2>11.5 Открытый и закрытый порт</h2>
+<pre class="bash"><code>curl --max-time 2 http://127.0.0.1:18081/
+sudo ss -lnt | grep ':18081'</code></pre>
+<p>Если на <code>127.0.0.1:18081</code> никто не ожидает соединение, запрос обычно отклоняется и <code>curl</code> показывает <code>Connection refused</code>. Отсутствие этого адреса и порта в <code>ss -lnt</code> указывает на отсутствие ожидающего TCP-сокета. <code>--max-time 2</code> ограничивает всю операцию <code>curl</code> двумя секундами.</p>
+<p>Наличие ожидающего сокета не гарантирует HTTP-ответ: после соединения серверная программа должна обработать запрос. Тайм-аут лишь означает, что операция не завершилась вовремя; по одному этому результату нельзя заключить, что сокета нет.</p>
+<h2>11.6 Права пользователя службы на чтение</h2>
+<p>Чтобы веб-сервер вернул содержимое файла, его пользователь должен иметь нужные права на сам файл и все родительские каталоги — чтение и проход.</p>
+<pre class="bash"><code>id jduweb
+stat -c '%U:%G %a %n' /srv/jdu-web/index.txt
+namei -l /srv/jdu-web/index.txt
+sudo -u jduweb -- test -r /srv/jdu-web/index.txt
+echo $?</code></pre>
+<p>Невозможность интерактивно войти через <code>su -</code> от имени <code>jduweb</code> не мешает проверке. Для учётной записи службы интерактивная оболочка обычно отключена. Через <code>sudo -u</code> можно проверить доступ с её учётными данными, не открывая вход для человека.</p>
+<h2>11.7 Откуда берутся записи журнала</h2>
+<p>Во время работы программа может выдавать разные сообщения. В системе с <code>systemd</code> демон <code>systemd-journald</code> собирает stdout, stderr процессов служб и системные сообщения и хранит их в двоичном формате. Команда <code>journalctl</code> служит для чтения и поиска накопленных записей.</p>
+<pre class="bash"><code>curl -i http://127.0.0.1:8081/
+sudo journalctl -u jdu-web.service --no-pager -n 20</code></pre>
+<p><code>-u</code> ограничивает вывод нужным юнитом, <code>-n 20</code> показывает двадцать последних записей, <code>--no-pager</code> выводит их без постраничного просмотрщика. Если сервер запрограммирован записывать обращения, появится строка для запроса. Наличие и текст записи зависят от реализации и настроек программы.</p>
+<h2>11.8 От настройки службы до ответа на запрос</h2>
+<p>На примере веб-службы настройки, выполнение, сеть, ответ и журнал связаны так:</p>
+<pre class="text"><code>Файл юнита → systemd → процесс службы
+                           ↓ использует сокеты ядра
+                     ожидающий сокет (IP-адрес и порт)
+                           ↓ подключение и запрос клиента
+                     обработка запроса процессом
+                       ├─ HTTP-ответ
+                       └─ при необходимости запись в журнал</code></pre>
+<p>Файл юнита определяет способ запуска, но запрос обрабатывает процесс службы. Ожидающий сокет — точка приёма соединений; HTTP-ответ — результат работы программы. Журнал помогает позднее понять ход обработки и ошибки. <code>systemctl</code> показывает состояние службы, <code>ss</code> — сокет, <code>curl</code> — HTTP-ответ, <code>journalctl</code> — собранные записи. Это сведения о разных этапах, а не четыре имени одного и того же факта.</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1</h3>
+<p>Назовите две возможные причины неправильного HTTP-ответа при состоянии службы <code>active</code>.</p>
+<h3>Вопрос 2</h3>
+<p>Чем отличаются <code>127.0.0.1:8081</code> и <code>0.0.0.0:8081</code> с точки зрения доступа извне?</p>
+<h3>Вопрос 3</h3>
+<p>Для чего сопоставлять PID процесса из <code>ss</code> с Main PID из systemd?</p>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> например, программа слушает другой адрес или порт; либо её пользователь не может прочитать файл содержимого.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> <code>127.0.0.1:8081</code> принимает соединения внутри того же хоста. <code>0.0.0.0:8081</code> слушает на всех его локальных IPv4-адресах. Фактическая доступность извне зависит также от межсетевого экрана и сети.</p>
+<h3>Вопрос 3</h3>
+<p><strong>Ответ:</strong> чтобы убедиться, что ожидающий сокет принадлежит процессу нужной управляемой службы. У многопроцессной службы PID сокета может отличаться от Main PID.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Linux man-pages, <a href="https://man7.org/linux/man-pages/man7/socket.7.html" rel="noreferrer" target="_blank">socket(7)</a> (проверено 2026-09-18).</li>
+<li>Linux man-pages, <a href="https://www.man7.org/linux/man-pages/man2/connect.2.html" rel="noreferrer" target="_blank">connect(2)</a> (проверено 2026-09-24).</li>
+<li>curl, <a href="https://curl.se/docs/manpage.html" rel="noreferrer" target="_blank">How to use curl</a> (проверено 2026-09-24).</li>
+<li>Локальные руководства Ubuntu 24.04: <code>man ss</code>, <code>man curl</code>, <code>man journalctl</code> (проверяются при подготовке).</li>
+<li>Программы, юниты и проверки P5/M5 открытого Lab v1.0.0 (первоисточник значений конкретной среды).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-m4.html"><small>← Предыдущая страница</small>M4 Служба systemd</a><a class="button primary" rel="next" href="ru-p5.html"><small>Следующая страница →</small>P5 Порт, сокет, HTTP и журнал</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

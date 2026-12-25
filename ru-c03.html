@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 3. GUI, CLI, терминал и командная оболочка · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c03.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c03.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c03.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details open><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html" aria-current="page"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C3 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/03-interfaces-and-shell.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 3. GUI, CLI, терминал и командная оболочка</h1>
+<h2>3.1 Отделяем интерфейс от исполнителя</h2>
+<p>GUI (графический пользовательский интерфейс) позволяет управлять компьютером визуально: через окна, значки, меню и указатель. В CLI (интерфейсе командной строки) вводят текстовую команду и получают текстовый результат. Оба способа служат входом для указаний человека. GUI не обязан «превращаться в CLI», чтобы работать.</p>
+<p><strong>Терминал (terminal)</strong> — окно или среда соединения для ввода текста и показа результата. <strong>Командная оболочка (shell)</strong> — программа, которая читает введённый текст, разбирает команды и выполняет их. В практической среде в основном используется Bash.</p>
+<pre class="text"><code>Человек → терминал → Bash (оболочка) → процесс команды → функции ядра</code></pre>
+<p>Терминал и оболочка — разные вещи. Терминал обеспечивает обмен символами; оболочка определяет смысл введённого текста и организует выполнение.</p>
+<p><a href="assets/figures/ru/fig05-gui-cli-shell.svg"><img src="assets/figures/ru/fig05-gui-cli-shell.svg" alt="Параллельные пути управления через GUI и CLI" loading="lazy"></a></p>
+<p><strong>Рисунок 3-1. GUI и CLI — два способа взаимодействия; при использовании CLI важно различать терминал и оболочку.</strong></p>
+<h2>3.2 Приглашение показывает место ввода</h2>
+<p>Строка, которую оболочка выводит, ожидая ввода, называется <strong>приглашением командной строки (prompt)</strong>. В ней часто есть имя пользователя, имя хоста и текущий каталог, но содержание зависит от настроек.</p>
+<p>Символ <code>$</code> в следующем примере изображает приглашение; самостоятельно вводить его не нужно.</p>
+<pre class="text"><code>$ pwd
+/home/ssm-user</code></pre>
+<p>Здесь вводится <code>pwd</code>, а следующая строка — пример вывода. В этой книге <code>$</code> иногда используется для различения вводимой команды и результата.</p>
+<h2>3.3 Команда, аргумент и параметр</h2>
+<p>Общую форму читают так:</p>
+<pre class="text"><code>команда   параметр   аргумент
+ls        -l         /srv</code></pre>
+<p><code>ls</code> — выполняемая команда, <code>-l</code> — параметр подробного вывода, <code>/srv</code> — аргумент, указывающий объект. Во многих командах короткие параметры объединяются, например <code>ls -la</code>. Но одинаковая буква не обязательно означает одно и то же: <code>grep -n</code> добавляет номера строк, а <code>tail -n 5</code> задаёт количество выводимых строк.</p>
+<p>Пробелы разделяют части командной строки. Чтобы передать строку с пробелами как один аргумент, заключайте её в кавычки.</p>
+<pre class="bash"><code>printf '%s\n' 'JDU SSH transfer test'</code></pre>
+<p>Кавычки, подстановка переменных и перенаправление подробнее рассматриваются в главе 5.</p>
+<h2>3.4 Встроенные команды оболочки и внешние программы</h2>
+<p>Команды, вводимые в оболочке, в основном делятся на <strong>встроенные команды</strong> и <strong>внешние программы</strong>.</p>
+<p>Встроенная команда (shell builtin) реализована самой Bash; отдельный исполняемый файл искать и запускать не нужно. Например, <code>cd</code> меняет рабочий каталог текущей оболочки Bash и поэтому является встроенной командой.</p>
+<p>Для внешней команды оболочка ищет программу на накопителе и запускает её. <code>ls</code>, <code>mkdir</code>, <code>grep</code> обычно доступны сразу после установки Ubuntu, но это внешние программы, а не встроенные функции Bash. Следовательно, <strong>«доступна по умолчанию»</strong> и <strong>«встроена в оболочку»</strong> — разные характеристики.</p>
+<p>Часть внешних программ устанавливается вместе с ОС, другие добавляются при необходимости. <code>python3</code> — внешняя команда для запуска Python. Она доступна, только если Python установлен. В некоторых конфигурациях Ubuntu он уже есть, в других его устанавливают пакетом. Установка пакетов рассматривается в главе 9.</p>
+<pre class="bash"><code>type cd
+type mkdir
+type python3</code></pre>
+<p>Команда <code>type</code> показывает, как Bash воспринимает введённое имя: как встроенную команду или как внешнюю программу с определённым расположением файла. Если имя не найдено, такая команда в текущей среде недоступна.</p>
+<p>Иногда <code>type</code> сообщает об <strong>алиасе (alias)</strong>. Алиас — короткое альтернативное имя для более длинной команды или часто используемого набора параметров. Например, в некоторых средах <code>ll</code> обозначает <code>ls -alF</code>. Наличие и значение алиасов зависят от настроек.</p>
+<p>Для поиска внешней команды оболочка по очереди проверяет каталоги, перечисленные в настройке <code>PATH</code>. Заранее запоминать расположение каждого исполняемого файла не нужно. Сначала используйте <code>type</code>, чтобы узнать, считается ли имя встроенной командой, внешней программой или алиасом.</p>
+<h2>3.5 Как оболочка выполняет команду</h2>
+<p>Оболочка не передаёт введённый текст ядру без обработки. В общих чертах она:</p>
+<ol type="1">
+<li>Разбирает строку на имя команды, параметры и аргументы.</li>
+<li>По правилам обрабатывает кавычки, переменные среды, подстановку команд <code>$(...)</code> и шаблоны имён файлов.</li>
+<li>Выполняет встроенную команду сама либо ищет исполняемый файл внешней программы.</li>
+<li>Подготавливает потоки ввода и вывода, перенаправления и конвейеры.</li>
+<li>Запускает процесс и ждёт его завершения на переднем плане либо оставляет работать в фоне.</li>
+<li>Получает код завершения процесса.</li>
+</ol>
+<p>Это помогает понять, на каком этапе возникла проблема. Если команда не найдена, проверьте её имя и поиск внешней программы. Если обработан не тот объект, проверьте параметры и аргументы. Ввод-вывод и процессы подробнее описаны в главах 5 и 8.</p>
+<h2>3.6 Полезные действия и команды для ориентации</h2>
+<p>Если в CLI вы не знаете, где находитесь или что означает команда, остановитесь и уточните ситуацию.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Действие или команда</th>
+<th>Что показывает или делает</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl+C</code></td>
+<td>Просит остановить текущую операцию и вернуть приглашение.</td>
+</tr>
+<tr class="even">
+<td><code>pwd</code></td>
+<td>Показывает текущий рабочий каталог.</td>
+</tr>
+<tr class="odd">
+<td><code>cd КАТАЛОГ</code></td>
+<td>Переходит в другой рабочий каталог.</td>
+</tr>
+<tr class="even">
+<td><code>ls</code></td>
+<td>Показывает файлы и каталоги текущего каталога.</td>
+</tr>
+<tr class="odd">
+<td><code>grep 'ТЕКСТ' ФАЙЛ</code></td>
+<td>Ищет в файле строки с указанным текстом.</td>
+</tr>
+<tr class="even">
+<td><code>type ИМЯ_КОМАНДЫ</code></td>
+<td>Показывает, является имя встроенной командой, внешней программой или алиасом.</td>
+</tr>
+<tr class="odd">
+<td><code>help ИМЯ_КОМАНДЫ</code></td>
+<td>Показывает справку о встроенной команде Bash.</td>
+</tr>
+<tr class="even">
+<td><code>exit</code></td>
+<td>Завершает текущую оболочку и возвращает к предыдущему состоянию.</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>pwd</code>, <code>cd</code> и <code>ls</code> помогают понять, «где и с чем я работаю». <code>grep</code> ищет нужные строки в тексте и журналах. <code>type</code> и <code>help</code> помогают выяснить тип команды и правила её использования. <code>grep</code> и <code>ls</code> — полезные внешние программы, а не встроенные команды оболочки.</p>
+<h2>3.7 Справочные руководства</h2>
+<p>Для внешних команд отправной точкой служит <code>man</code>, для встроенных команд Bash — <code>help</code>.</p>
+<pre class="bash"><code>man ls
+help cd
+grep --help</code></pre>
+<p>В руководстве <code>NAME</code> кратко описывает назначение команды, <code>SYNOPSIS</code> — форму записи, <code>DESCRIPTION</code> — поведение, <code>OPTIONS</code> — параметры. Квадратные скобки <code>[ ]</code> в записи синтаксиса обычно означают необязательную часть; сами скобки вводить не нужно. Просмотр <code>man</code> завершается клавишей <code>q</code>.</p>
+<h2>3.8 Успех операции и код завершения</h2>
+<p>Помимо текста на экране, команда возвращает оболочке небольшое целое число — <strong>код завершения (exit status)</strong>. В Unix-подобных системах <code>0</code> означает успешное завершение, а ненулевое значение — неуспех или ошибку.</p>
+<pre class="bash"><code>test -e /etc/os-release
+echo $?</code></pre>
+<p>Специальная переменная <code>$?</code> содержит код завершения последней команды. Следующая команда сразу заменит это значение, поэтому проверять его нужно непосредственно после интересующей операции. Ненулевые значения не всегда указывают на одну причину. Например, <code>grep</code> возвращает <code>1</code>, если совпадений нет, и <code>2</code> при ошибке выполнения, например при отсутствии файла. Важно учитывать не только сообщение на экране, но и то, что сама программа считает успехом или неуспехом.</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1. Чем терминал отличается от оболочки?</h3>
+<h3>Вопрос 2. Почему <code>cd</code> должна быть встроенной командой оболочки?</h3>
+<h3>Вопрос 3. Почему «команда доступна сразу» не означает «команда встроена в оболочку»?</h3>
+<h3>Вопрос 4. Как определить тип команды?</h3>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> терминал — место или среда соединения для ввода и вывода текста. Оболочка — программа, которая разбирает введённый текст, выполняет встроенные действия и запускает внешние программы.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> <code>cd</code> должна менять рабочий каталог самой текущей оболочки. Если каталог изменит только отдельный внешний процесс, текущий каталог исходной оболочки останется прежним.</p>
+<h3>Вопрос 3</h3>
+<p><strong>Ответ:</strong> по умолчанию могут быть установлены и внешние программы. Например, <code>mkdir</code> часто доступна сразу в Ubuntu, но не встроена в Bash, тогда как <code>cd</code> встроена.</p>
+<h3>Вопрос 4</h3>
+<p><strong>Ответ:</strong> выполните <code>type ИМЯ_КОМАНДЫ</code>. Результат покажет встроенную команду, внешнюю программу или алиас.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/tutorial/basic-installation/" rel="noreferrer" target="_blank">Welcome to the terminal</a> (проверено 2026-09-18; актуальную структуру страницы следует перепроверить при публикации).</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/bash.html" rel="noreferrer" target="_blank">Bash Reference Manual</a> (получение страницы 2026-09-18 завершилось по тайм-ауту; содержание также сверяется с <code>help</code> и <code>man bash</code> в Ubuntu 24.04).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-c02.html"><small>← Предыдущая страница</small>C2 От Unix до современных ОС</a><a class="button primary" rel="next" href="ru-p0.html"><small>Следующая страница →</small>P0 Среда и ОС</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

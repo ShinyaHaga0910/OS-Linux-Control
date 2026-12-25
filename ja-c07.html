@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第7章 アクセス権と共有ディレクトリ · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c07.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c07.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c07.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details open><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html" aria-current="page"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C7 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/07-permissions-and-sharing.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第7章 アクセス権と共有ディレクトリ</h1>
+<blockquote>
+<p>共有フォルダーの文書は読めるのに、同じ場所に新しい文書を置けない。二つの操作で、誰のどの権限が必要だろう。</p>
+</blockquote>
+<h2>7.1 一人につき、どの3文字を読むか</h2>
+<p>P2が完成したときの表示を簡略化した。最初の文字は種類（<code>-</code> は通常ファイル、<code>d</code> はディレクトリ）。次の9文字を左から3文字ずつ読む。</p>
+<pre class="text"><code>-rw-rw-r--  1 root practiceops  ... GUIDE.txt
+drwxrwsr-x  2 root practiceops  ... jdu-practice-share</code></pre>
+<p><a href="assets/figures/fig10-permission-decision.svg"><img src="assets/figures/fig10-permission-decision.svg" alt="所有者ならそこで決まる。該当する欄の権限が足りなくても、別の欄には移らない。" loading="lazy"></a></p>
+<p><strong>図7-1　所有者ならそこで決まる。該当する欄の権限が足りなくても、別の欄には移らない。</strong></p>
+<p>通常の権限判定では、カーネルは操作するプロセスのユーザーとグループを、対象の所有者・所有グループと照合する。ここでは追加のアクセス制御リスト（ACL）や管理者の特権がない場合を考える。</p>
+<h2>7.2 ファイルとディレクトリで変わる意味</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>通常ファイル</th>
+<th>ディレクトリ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>r</code> 読み取り</td>
+<td>内容を読む</td>
+<td>中の名前を一覧する</td>
+</tr>
+<tr class="even">
+<td><code>w</code> 書き込み</td>
+<td>内容を変える</td>
+<td>名前を追加・削除する。通常 <code>x</code> も必要</td>
+</tr>
+<tr class="odd">
+<td><code>x</code> 実行・通過</td>
+<td>プログラムとして実行する</td>
+<td>名前を指定して中へ進む</td>
+</tr>
+</tbody>
+</table>
+</div><p>既存の文書を開くには、途中の全ディレクトリの <code>x</code> と文書の <code>r</code> が要る。新しい文書を作るときは、置き場所の <code>w</code> と <code>x</code> を見る。<code>namei -l</code> にパスを渡すと途中の権限も調べられる。</p>
+<h2>7.3 664と2775を読み解く</h2>
+<p>一つの欄の中で <code>r=4</code>、<code>w=2</code>、<code>x=1</code> を足す。例えば <code>6</code> は <code>4+2</code> なので <code>rw-</code> だ。次の表はP2で目指す状態を示す。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>対象</th>
+<th>特殊な指定</th>
+<th>所有者</th>
+<th>所有グループ</th>
+<th>その他</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文書 <code>0664</code></td>
+<td><code>0</code> なし</td>
+<td><code>6 rw-</code></td>
+<td><code>6 rw-</code></td>
+<td><code>4 r--</code></td>
+</tr>
+<tr class="even">
+<td>共有先 <code>2775</code></td>
+<td><code>2</code> setgid</td>
+<td><code>7 rwx</code></td>
+<td><code>7 rws</code></td>
+<td><code>5 r-x</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>閲覧担当は所有者でも <code>practiceops</code> のメンバーでもない。表の右端を見る。共有先を通過でき、文書を読めるが、新規作成に必要な共有先の <code>w</code> はない。<code>777</code> にすると、この制限が失われる。</p>
+<h2>7.4 何を変更したいかでコマンドを選ぶ</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>目的</th>
+<th>P2での例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>所有者と所有グループを決める</td>
+<td><code>sudo chown root:practiceops GUIDE.txt</code></td>
+</tr>
+<tr class="even">
+<td>各欄の権限を決める</td>
+<td><code>sudo chmod 664 GUIDE.txt</code></td>
+</tr>
+<tr class="odd">
+<td>変更結果を一行で確認する</td>
+<td><code>stat -c '%U:%G %a %n' GUIDE.txt</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>上の例は <code>/srv/jdu-practice-share</code> での操作だ。ディレクトリに対する変更だけで既存ファイルの属性まで一括して変わることはない。再帰指定 <code>-R</code> は下の階層にも及ぶため、対象を限定して操作する。</p>
+<p><strong>削除は何を変えるか</strong>　削除は親ディレクトリから名前を取り除く操作だ。内容を書き換えられないファイルでも、親の権限によっては削除できる。<code>ls -ld /tmp</code> の末尾の <code>t</code> はsticky bitを示す。こうした共有場所では削除や改名を原則としてファイルの所有者、ディレクトリの所有者などに制限する。</p>
+<h2>7.5 グループを引き継ぐ仕組み</h2>
+<p>作成者ごとに主グループが違うと、新しく置く文書の共有先がそろわない。ディレクトリのsetgidは、新規項目のグループを親とそろえる。</p>
+<p><a href="assets/figures/fig11-setgid-inheritance.svg"><img src="assets/figures/fig11-setgid-inheritance.svg" alt="同じ人が異なる場所に作った例。新しいファイルの所有者はどちらも作成者だ。" loading="lazy"></a></p>
+<p><strong>図7-2　同じ人が異なる場所に作った例。新しいファイルの所有者はどちらも作成者だ。</strong></p>
+<p><code>2775</code> の先頭の <code>2</code> がsetgidだ。グループの <code>x</code> の位置が <code>s</code> なら通過権もあり、<code>S</code> なら通過権はない。すでに置かれた文書のグループは変化しない。</p>
+<h2>7.6 グループが同じでも書けない理由</h2>
+<p>新規ファイルに許す権限は、アプリが要求した値から <code>umask</code> が指定するビットを外して決める。次は既定ACLのない一時ディレクトリでの例。丸括弧の中だけ設定を変えるので、今のシェルの設定は残る。</p>
+<pre class="bash"><code>work=$(mktemp -d)
+(umask 002 &amp;&amp; touch "$work/team")
+(umask 022 &amp;&amp; touch "$work/read")
+stat -c '%a %n' "$work/team" "$work/read"</code></pre>
+<p><code>touch</code> が新規作成時に要求する <code>666</code> に対し、結果は順に <code>664</code> と <code>644</code>。<code>022</code> はグループとその他の書き込みを外す。setgidでグループがそろっても、書き込み権限が自動的に付くわけではない。</p>
+<h2>7.7 誰に許して、誰に拒否したか確かめる</h2>
+<p>P2の設定を終えたら、<code>ssm-user</code> に戻って試す。ファイルやディレクトリを変えずに、閲覧担当者の権限で調べられる。</p>
+<pre class="bash"><code>cd /srv/jdu-practice-share
+id jdupracticeviewer
+ls -ld . GUIDE.txt
+sudo -u jdupracticeviewer -- test -r GUIDE.txt
+echo $?
+sudo -u jdupracticeviewer -- test -w .
+echo $?</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>確認したこと</th>
+<th>完成時の値</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>文書を読めるか</td>
+<td><code>0</code> 条件成立</td>
+<td>文書のその他が <code>r--</code>、経路も通過できる</td>
+</tr>
+<tr class="even">
+<td>今の場所に書けるか</td>
+<td><code>1</code> 条件不成立</td>
+<td>ディレクトリのその他が <code>r-x</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>二つ目の <code>1</code> は意図した制限を示す。sudo自体のエラーが出た場合は別だ。実行ユーザーと現在地を先に確認する。練習帳では新規作成も試して結果を照合する。</p>
+<blockquote>
+<p>判断の順序　操作する人を特定する。次に、何を読むか、どこに作るかを分ける。最後にそれぞれの対象で該当する3文字を読む。</p>
+</blockquote>
+<h2>章末問題</h2>
+<h3>問1　アクセス権モード<code>2775</code>の各桁は何を表すか。</h3>
+<h3>問2　setgidディレクトリ内で新規ファイルを作ると、何が親から引き継がれ、何は引き継がれないか。</h3>
+<h3>問3　rootがファイルを読めても、サービス用ユーザーが読める証明にならないのはなぜか。</h3>
+<h3>実践問題　所有者がaki、グループがteamのファイルが <code>0460</code>。akiもteamの一員なら、通常の権限で内容を書き換えられるか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>先頭の<code>2</code>はディレクトリのsetgidである。続く<code>7</code>は所有者の<code>rwx</code>、次の<code>7</code>は所有グループの<code>rwx</code>、最後の<code>5</code>はその他の<code>r-x</code>を表す。ディレクトリなら記号表記は<code>rwxrwsr-x</code>になる。</p>
+<h3>問2</h3>
+<p>新規ファイルの所有グループは、通常、親ディレクトリの所有グループを引き継ぐ。所有ユーザーやアクセス権モード全体はコピーされない。新規ファイルのモードには、作成プログラムが要求する値とumaskなどが影響する。</p>
+<h3>問3</h3>
+<p>rootは通常のファイルアクセス権による制限を越えて読み取れる場合がある。一方、サービス用ユーザーのプロセスには、そのUIDと所属グループに応じた権限判定が適用されるためである。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　書き換えられない。所有者の欄 <code>4</code> が先に選ばれる。グループ欄 <code>6</code> の書き込み権限を足すことはできない。</p>
+</details><h2>読み取り練習　どの場所で止まるか</h2>
+<p>次は <code>namei -l</code> の一部を簡略化した例だ。閲覧担当者はteamに所属していない。ファイルの <code>r</code> だけで判断せず、上の行からたどろう。</p>
+<pre class="text"><code>drwxr-xr-x   root  root   /
+drwxr-xr-x   root  root   srv
+drwxr-x---   root  team   notes
+-rw-r--r--   aki   team   report.txt</code></pre>
+<p><code>notes</code> では「その他」の3文字が <code>---</code> なので通過できない。文書自体には <code>r</code> があるが、文書に到達する前に止まる。共有範囲を確認してから、修正すべき対象を選ぶ。</p>
+<h2>参考資料</h2>
+<ul>
+<li>Linux man-pages, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" rel="noreferrer" target="_blank">path_resolution(7)</a>（2026-09-18確認）</li>
+<li>Ubuntu 24.04で調べるには <code>man chmod</code>、<code>man chown</code>、<code>man umask</code></li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-c06.html"><small>← 前のページ</small>C6 ユーザー、グループ、ログイン</a><a class="button primary" rel="next" href="ja-p2.html"><small>次のページ →</small>P2 共有先の読み書きを分ける</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

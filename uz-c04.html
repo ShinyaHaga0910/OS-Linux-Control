@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>4-bob. File, directory, path va tahrirlash · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c04.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-c04.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c04.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details open><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html" aria-current="page"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C4 · Darslik</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/textbook/04-files-paths-editor.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>4-bob. File, directory, path va tahrirlash</h1>
+<h2>4.1 File ichidagi ma’lumot va metadata</h2>
+<p><code>file</code> faqat ichidagi matn yoki ma’lumotdan iborat emas. Uning nomi, turi, egasi (<code>owner</code>), <code>group</code>i, <code>permission</code>i, hajmi va oxirgi o‘zgartirilgan vaqti kabi **<code>metadata</code>**si ham bor. <code>cat</code> bilan ko‘rsatilganda mazmuni aynan bir xil bo‘lgan ikkita <code>file</code>ning egasi yoki <code>permission</code>i farq qilsa, <code>OS</code> ularni turli holatdagi obyektlar deb hisoblaydi.</p>
+<pre class="bash"><code>ls -l /srv/jdu-share/README.txt
+stat /srv/jdu-share/README.txt</code></pre>
+<p><code>ls -l</code> <code>directory</code>dagi asosiy ma’lumotlarni ro‘yxat shaklida ko‘rsatadi. <code>stat</code> esa bitta belgilangan obyektning <code>metadata</code>sini batafsil ko‘rsatadi.</p>
+<h2>4.2 Directory nomni obyektga bog‘laydi</h2>
+<p><code>directory</code>ni shunchaki “ichiga <code>file</code>lar solingan quti” deb tushunish to‘liq emas. Aslida u <code>file</code> va boshqa <code>directory</code>larning nomini tegishli obyektlarga bog‘lab, iyerarxiya hosil qiladigan maxsus turdagi <code>file</code>dir. <code>/srv/jdu-share/README.txt</code> <code>path</code>i eng yuqoridagi <code>/</code> <code>directory</code>sidan boshlanib, <code>srv</code>, <code>jdu-share</code>, so‘ng <code>README.txt</code> nomlarini ketma-ket bosib o‘tadigan manzildir.</p>
+<p><a href="assets/figures/uz/fig06-path-tree.svg"><img src="assets/figures/uz/fig06-path-tree.svg" alt="Root directorydan tarqaladigan iyerarxiya" loading="lazy"></a></p>
+<p><strong>4-1-rasm. Tree commandi chiqishiga o‘xshash iyerarxik chizma. Shoxlarni ketma-ket kuzatib, file joyini aniqlash mumkin.</strong></p>
+<p>Linuxda butun tizim yuqorisida <code>/</code> joylashgan yagona <strong><code>directory tree</code></strong> ko‘rinishida taqdim etiladi. Turli fizik disklar yoki virtual <code>file system</code>lar ham ma’lum <code>directory</code>ga ulanib, butun tizimning bir qismidek ko‘rsatilishi mumkin. Bunday ulash <strong><code>mount</code></strong> deyiladi. Bu bobda faqat g‘oya tushuntiriladi. Diskni formatlash va <code>mount</code>ni amalda bajarish keyingi saqlash mavzusida o‘rganiladi.</p>
+<p><strong><code>root directory</code></strong> — butun <code>directory tree</code>ning boshlanish nuqtasi, ya’ni <code>/</code>. <strong><code>home directory</code></strong> — har bir <code>user</code> o‘z <code>file</code>larini saqlaydigan joy. Masalan, <code>ssm-user</code>ning <code>home directory</code>si <code>/home/ssm-user</code>. Unga <code>/</code>dan boshlab <code>home</code>, keyin <code>ssm-user</code> nomi orqali boriladi. <code>/home</code> bir nechta <code>user</code>ning <code>home directory</code>larini o‘z ichiga oladigan yuqori <code>directory</code>; u <code>ssm-user</code>ning shaxsiy <code>home directory</code>si emas. <code>/</code> va <code>/home/ssm-user</code>ning vazifasi ham, joyi ham boshqa. Nomi o‘xshash <code>/root</code> ham <code>/</code> <code>root directory</code>si bilan bir xil joy emas.</p>
+<h2>4.3 Absolute path va relative path</h2>
+<p><code>/</code> belgisi bilan boshlanadigan <code>path</code> <strong><code>absolute path</code></strong> deyiladi. Hozir qaysi <code>directory</code>da bo‘lishingizdan qat’i nazar, u bir xil joyni ko‘rsatadi.</p>
+<pre class="text"><code>/srv/jdu-share/README.txt</code></pre>
+<p><code>/</code> bilan boshlanmaydigan <code>path</code> <strong><code>relative path</code></strong> deyiladi. U joyni hozirgi ish <code>directory</code>siga nisbatan belgilaydi.</p>
+<pre class="bash"><code>cd /srv/jdu-share
+cat README.txt</code></pre>
+<p><code>pwd</code> hozirgi ish <code>directory</code>sini ko‘rsatadi. <code>.</code> — “hozirgi <code>directory</code>”, <code>..</code> — “bir pog‘ona yuqoridagi <code>directory</code>”. <code>~</code> esa <code>shell</code> tomonidan hozirgi <code>user</code>ning <code>home directory</code>siga kengaytiriladi.</p>
+<pre class="bash"><code>cd ~/jdu-lab/m1
+pwd
+cd ..
+pwd</code></pre>
+<p><code>~</code> <code>root directory</code> <code>/</code>ni emas, aynan hozirgi <code>user</code>ning <code>home directory</code>sini anglatadi. Shu sababli <code>~</code> bor <code>path</code>ning aniq joyi <code>user</code> va <code>host</code>ga qarab o‘zgaradi. Masalan, <code>ssm-user</code> uchun <code>~</code> <code>/home/ssm-user</code> bo‘lsa, <code>su - jduops</code> bilan <code>user</code> almashtirilgach, u <code>jduops</code>ning <code>home directory</code>sini (masalan, <code>/home/jduops</code>) ko‘rsatadi. Boshqa <code>host</code>ga ulanganda ham o‘sha <code>host</code>dagi hozirgi <code>user</code>ning <code>home directory</code>si ko‘rsatiladi. Hozirgi joyni <code>pwd</code>, <code>home directory</code>ni esa <code>printf '%s\n' "$HOME"</code> bilan tekshirish mumkin. <code>HOME</code> shu manzilni saqlaydigan muhit o‘zgaruvchisidir; o‘zgaruvchilar 5-bobda tushuntiriladi.</p>
+<h2>4.4 Ubuntuda ko‘p uchraydigan directorylar</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th><code>path</code></th>
+<th>Ushbu kitobdagi vazifasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/home</code></td>
+<td>Odatdagi <code>user</code>larning <code>home directory</code>lari joylashadi.</td>
+</tr>
+<tr class="even">
+<td><code>/etc</code></td>
+<td>Tizim va <code>service</code>larning sozlama hamda identifikatsiya <code>file</code>lari joylashadi. <code>/etc/os-release</code> ham shu yerda.</td>
+</tr>
+<tr class="odd">
+<td><code>/usr/bin</code></td>
+<td>Ko‘p oddiy <code>command</code>larning bajariladigan <code>file</code>lari saqlanadi.</td>
+</tr>
+<tr class="even">
+<td><code>/var/log</code></td>
+<td>Tizim va <code>service</code>larning <code>log file</code>lari joylashadi. Barcha <code>log</code>lar aynan shu yerda bo‘lishi shart emas.</td>
+</tr>
+<tr class="odd">
+<td><code>/srv</code></td>
+<td>Tizim yoki <code>service</code> taqdim etadigan ma’lumotlar uchun joy. Amaliy mashg‘ulotda umumiy <code>directory</code> va veb-kontent shu yerda.</td>
+</tr>
+<tr class="even">
+<td><code>/tmp</code></td>
+<td>Vaqtinchalik <code>file</code>lar uchun <code>directory</code>. Ko‘pchilik undan foydalana oladi, lekin u doimiy saqlash joyi emas.</td>
+</tr>
+<tr class="odd">
+<td><code>/proc</code></td>
+<td><code>kernel</code> <code>process</code> va tizim holatini <code>file</code> ko‘rinishida ko‘rsatadigan virtual <code>file system</code>.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Bu jadval “barcha <code>file</code>lar faqat shu joyda bo‘lishi shart” degan qat’iy qoida emas. Tafsilotlar <code>distribution</code> siyosati va ilova tuzilishiga qarab farqlanishi mumkin.</p>
+<h2>4.5 Yaratish, nusxalash, ko‘chirish va o‘chirish</h2>
+<pre class="bash"><code>mkdir -p ~/jdu-lab/p1/practice01/config
+cp inbox/config/training.conf practice01/config/training.conf
+mv old-name.txt new-name.txt
+rm unwanted.tmp</code></pre>
+<ul>
+<li><code>mkdir -p</code> <code>path</code>da yetishmayotgan yuqori <code>directory</code>larni ham yaratadi. Belgilangan <code>directory</code> oldindan bor bo‘lsa ham xato bermaydi.</li>
+<li><code>cp SOURCE DESTINATION</code> <code>file</code> yoki <code>directory</code>dan nusxa oladi. Manba (<code>SOURCE</code>) va manzil (<code>DESTINATION</code>) tartibini adashtirmang.</li>
+<li><code>mv</code> <code>file</code>ni ko‘chirish yoki nomini o‘zgartirish uchun ishlatiladi.</li>
+<li><code>rm</code> <code>file</code>ni o‘chiradi. Oddiy GUI dagi “savatcha” orqali o‘tmaydi; odatda darhol o‘chadi. Ishlatishdan oldin <code>pwd</code> va <code>ls</code> bilan manzilni tekshiring.</li>
+</ul>
+<p>Boshlang‘ich amaliyotda ogohlantirishsiz butun <code>directory</code>ni o‘chirishi mumkin bo‘lgan xavfli <code>rm -rf</code>dan foydalanilmaydi. Masalan, ortiqcha <code>.tmp</code> <code>file</code>larni o‘chirishdan oldin <code>find</code> bilan ro‘yxatni ko‘ring.</p>
+<pre class="bash"><code>find ~/jdu-lab/p1/practice01 -type f -name '*.tmp' -print</code></pre>
+<p>Yakka qo‘shtirnoq ichidagi <code>'*.tmp'</code> <code>shell</code>ning <code>wildcard</code>ni oldindan kengaytirishiga yo‘l qo‘ymaydi. Natijada qidiruv namunasi <code>find</code>ga o‘z holicha yetadi. Topilgan <code>file</code>larni ko‘zdan kechiring, keyin ularni bittadan yoki aniq ko‘rsatilgan xavfsiz doirada o‘chiring.</p>
+<h2>4.6 Boshqa tekshirish commandlari</h2>
+<pre class="bash"><code>ls -la
+ls -ld /srv/jdu-share
+tree ~/jdu-lab/m1/case01
+stat -c '%U:%G %a %n' /srv/jdu-share/README.txt</code></pre>
+<ul>
+<li><code>ls -la</code> hozirgi <code>directory</code>dagi barcha obyektlarni, jumladan nomi <code>.</code> bilan boshlanadigan yashirin <code>file</code>larni batafsil ro‘yxatda ko‘rsatadi.</li>
+<li><code>ls -ld DIR</code> ichidagi <code>file</code>larni emas, ko‘rsatilgan <code>directory</code>ning o‘z <code>metadata</code>sini ko‘rsatadi.</li>
+<li><code>tree</code> <code>directory</code> iyerarxiyasini daraxt ko‘rinishida ko‘rsatadi. U amaliy muhitni tayyorlash paytida oldindan o‘rnatiladi.</li>
+<li><code>stat -c</code> kerakli maydonlarni belgilangan formatda chiqaradi. <code>%U</code> — egasi bo‘lgan <code>user</code> nomi, <code>%G</code> — egasi bo‘lgan <code>group</code> nomi, <code>%a</code> — sakkizlik sanoq tizimidagi <code>permission mode</code>, <code>%n</code> — <code>file</code> nomi yoki <code>path</code>.</li>
+</ul>
+<p>Hammasini bitta <code>command</code> orqali bilishga urinmang. Iyerarxiya kerakmi (<code>tree</code>), ichidagi obyektlar ro‘yxatimi (<code>ls</code>), yoki atribut va <code>metadata</code> tafsilotlarimi (<code>stat</code>) — maqsadga mos vositani tanlang.</p>
+<h2>4.7 Nano bilan tahrirlash</h2>
+<p><code>nano FILE</code> <code>terminal</code> ichida matnli <code>file</code>ni tahrirlash uchun sodda editordir. Ushbu kitobda tahrirlashdan oldin kerakli <code>directory</code>ga o‘ting, <code>pwd</code> va <code>ls</code> orqali joy hamda <code>file</code>ni tekshiring.</p>
+<pre class="bash"><code>cd ~/jdu-lab/m0
+pwd
+nano observation.env</code></pre>
+<p><a href="assets/figures/uz/fig07-nano-workflow.svg"><img src="assets/figures/uz/fig07-nano-workflow.svg" alt="Nano yordamida ochish, tahrirlash, saqlash va chiqish ketma-ketligi" loading="lazy"></a></p>
+<p><strong>4-2-rasm. Nanonning asosiy amallari. Oynaning pastki qismidagi ^ belgisi Ctrl tugmasini bildiradi.</strong></p>
+<ol type="1">
+<li>Yo‘nalish tugmalari bilan kursorni kerakli joyga olib boring va oddiy klaviatura bilan matnni tahrirlang.</li>
+<li><code>Ctrl+O</code>ni bosib, <code>file</code>ni yozish (saqlashga tayyorlash) amalini boshlang.</li>
+<li>Eng pastki satrda <code>file</code> nomi chiqqanda, <code>path</code> to‘g‘riligini tekshirib <code>Enter</code>ni bosing.</li>
+<li><code>Ctrl+X</code>ni bosib, nano editoridan chiqing.</li>
+<li><code>cat observation.env</code> kabi <code>command</code> bilan natijani qayta o‘qing va saqlanganini tekshiring.</li>
+</ol>
+<p>Saqlanmagan o‘zgarish bo‘lsa, chiqishda saqlash yoki rad etish haqida savol beriladi. Inglizcha oynada <code>Y</code> (Yes) saqlash, <code>N</code> (No) saqlamasdan chiqish, <code>Ctrl+C</code> esa so‘rovni bekor qilishni bildiradi. Ekrandagi xabarni o‘qimasdan tugmalarni ketma-ket bosmang.</p>
+<h2>4.8 Yuqori directory permissioni ham muhim</h2>
+<p><code>file</code> o‘qilayotganda <code>OS</code> <code>path</code>ni boshidan oxirigacha kuzatadi. Yo‘ldagi <strong>har bir <code>directory</code></strong> uchun hozirgi <code>user</code>ning undan o‘tish <code>permission</code>i borligini tekshiradi. Birgina <code>directory</code>dan o‘tish mumkin bo‘lmasa, <code>file</code>ning o‘zida o‘qish <code>permission</code>i <code>r</code> bo‘lsa ham uni o‘qib bo‘lmaydi. <code>namei -l</code> <code>path</code>dagi har bir yuqori <code>directory</code> va oxirgi <code>file</code>ni alohida ko‘rsatadi; ularning egasi va <code>permission</code>ini tekshirish mumkin.</p>
+<pre class="bash"><code>namei -l /srv/jdu-web/index.txt</code></pre>
+<p><code>directory</code> uchun bajarish <code>permission</code>i <code>x</code> <code>program file</code>ni ishga tushirishdan boshqa ma’noga ega. Bu <code>directory</code>dan o‘tib, uning ichidagi nomga murojaat qilish huquqidir. Tafsilotlar 7-bobda tushuntiriladi.</p>
+<h2>Bob yakunidagi savollar</h2>
+<h3>1-savol. Root directory va home directory o‘rtasidagi farq nima?</h3>
+<h3>2-savol. <code>ls -l DIR</code> va <code>ls -ld DIR</code> nimalarni ko‘rsatadi?</h3>
+<h3>3-savol. Filening o‘zida o‘qish permissioni <code>r</code> bo‘lsa ham o‘qib bo‘lmasa, <code>namei -l</code>da nimani tekshirasiz?</h3>
+<details class="answers"><summary>Bob yakunidagi javoblar</summary><h3>1-savol</h3>
+<p><strong>Javob:</strong> <code>root directory</code> <code>/</code> butun tizimdagi <code>directory tree</code>ning boshlanishi. <code>home directory</code> har bir <code>user</code>ning ish joyi; masalan, <code>ssm-user</code> uchun <code>/home/ssm-user</code>. <code>~</code> hozirgi <code>user</code>ning <code>home directory</code>sini bildiradi.</p>
+<h3>2-savol</h3>
+<p><strong>Javob:</strong> <code>ls -l DIR</code> <code>DIR</code> ichidagi obyektlarni batafsil ko‘rsatadi. <code>ls -ld DIR</code> esa <code>DIR</code>ning o‘zi haqidagi ma’lumotni chiqaradi.</p>
+<h3>3-savol</h3>
+<p><strong>Javob:</strong> <code>path</code> boshidan oxirgi <code>file</code>gacha bo‘lgan har bir yuqori <code>directory</code>da hozirgi <code>user</code> uchun o‘tish <code>permission</code>i <code>x</code> borligini tekshiring. Oraliqdagi bittasidan ham o‘tib bo‘lmasa, oxirgi <code>file</code>da <code>r</code> bo‘lishi yetarli emas.</p>
+</details><h2>Foydalanilgan manbalar</h2>
+<ul>
+<li>Linux man-pages, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" rel="noreferrer" target="_blank">path_resolution(7)</a> (2026-09-18 kuni tekshirilgan)</li>
+<li>Ubuntu 24.04 amaliy muhitidagi <code>man hier</code>, <code>man find</code>, <code>man stat</code> va nano oynasi (nashrdan oldin amalda tekshiriladi)</li>
+</ul>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-p0.html"><small>← Oldingi sahifa</small>P0 Environment and OS</a><a class="button primary" rel="next" href="uz-c05.html"><small>Keyingi sahifa →</small>C5 Matn va kirish-chiqishni birlashtirish</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

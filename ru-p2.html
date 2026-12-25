@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>P2. Пользователи, группы, права и setgid · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-p2.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-p2.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-p2.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details open><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html" aria-current="page"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>P2 · Практика</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/practice.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>P2. Пользователи, группы, права и setgid</h1>
+<h3>Что изучаем</h3>
+<ul>
+<li>Проверка основной и дополнительных групп.</li>
+<li>Настройка групповых прав на общий каталог.</li>
+<li>Наследование группы новым файлом с помощью setgid.</li>
+</ul>
+<h3>Задание</h3>
+<p>Разделите возможности автора и читателя в общем каталоге <code>/srv/jdu-practice-share</code>. Сначала <code>jdupracticeviewer</code> ошибочно входит в дополнительную группу <code>practiceops</code>, а <code>jdupracticewriter</code> в неё не входит. Владелец, группа и права каталога и <code>GUIDE.txt</code> ещё не соответствуют требуемым.</p>
+<ol type="1">
+<li>Добавьте <code>jdupracticewriter</code> в дополнительную группу <code>practiceops</code>, а <code>jdupracticeviewer</code> удалите из неё.</li>
+<li>Установите для <code>/srv/jdu-practice-share</code> владельца и группу <code>root:practiceops</code>, режим <code>2775</code>, чтобы новые файлы наследовали группу каталога.</li>
+<li>Установите для <code>GUIDE.txt</code> владельца и группу <code>root:practiceops</code>, режим <code>664</code>.</li>
+<li>Переключитесь из <code>ssm-user</code> в <code>jdupracticewriter</code> и создайте <code>writer-created.txt</code> в общем каталоге. Убедитесь, что группа нового файла — <code>practiceops</code>.</li>
+<li>Вернитесь к <code>ssm-user</code> и переключитесь в <code>jdupracticeviewer</code>. Проверьте, что <code>GUIDE.txt</code> можно читать, но создать новый файл в общем каталоге нельзя.</li>
+</ol>
+<p>После действий под другими пользователями вернитесь к <code>ssm-user</code> и выполните <code>jdu-check P2</code>. Шесть проверок охватывают членство в группе, каталог, файл, наследование группы и доступ читателя.</p>
+<p>Проверяется итоговое состояние. Файл <code>writer-created.txt</code> из пункта 4 нужен для наблюдения; его имя не сверяется как ответ. Во время проверки <code>jdu-check</code> создаёт временный файл от имени автора и проверяет, что его группа — <code>practiceops</code>. Проверка прав читателя получает <code>PASS</code> только после успешной проверки создания файла. Поэтому, если создание не удалось, последние два пункта покажут <code>FAIL</code>, даже когда права читателя настроены правильно.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID проверки</th>
+<th>Требуемое итоговое состояние</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>P2-ID-01</code></td>
+<td><code>jdupracticewriter</code> входит в <code>practiceops</code>, а <code>jdupracticeviewer</code> не входит.</td>
+</tr>
+<tr class="even">
+<td><code>P2-PERM-01</code></td>
+<td>Владелец и группа общего каталога — <code>root:practiceops</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>P2-PERM-02</code></td>
+<td>Режим общего каталога — <code>2775</code>, включая <code>setgid</code>.</td>
+</tr>
+<tr class="even">
+<td><code>P2-PERM-03</code></td>
+<td>Владелец, группа и режим <code>GUIDE.txt</code> — <code>root:practiceops</code>, <code>664</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>P2-PERM-04</code></td>
+<td>Автор может создать новый файл; его группа — <code>practiceops</code>.</td>
+</tr>
+<tr class="even">
+<td><code>P2-PERM-05</code></td>
+<td>Предыдущая проверка создания успешна; читатель может прочитать <code>GUIDE.txt</code>, но не может создать новый файл.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Если первый пункт показывает <code>FAIL</code>, проверьте вывод <code>id jdupracticewriter</code> и <code>id jdupracticeviewer</code> после шага 3. Если <code>FAIL</code> показывают последние два пункта, сначала выясните причину <code>P2-PERM-04</code>. Запускайте <code>jdu-check</code> только от имени <code>ssm-user</code>. Если настройки верны, но <code>FAIL</code> остаётся, не выполняйте <code>reset</code>: сообщите преподавателю ID непройденных проверок.</p>
+<h3>Пример решения (пошаговые действия)</h3>
+<h4>Шаг 1. Проверьте управляющего пользователя</h4>
+<pre class="bash"><code># Перейдите в домашний каталог.
+cd ~
+# Покажите имя текущего пользователя.
+id -un
+# Покажите ID текущего пользователя и его группы.
+id</code></pre>
+<h4>Шаг 2. Проверьте начальное членство в группе</h4>
+<pre class="bash"><code># Покажите запись общей группы.
+getent group practiceops
+# Проверьте группы пользователя записи.
+id jdupracticewriter
+# Проверьте группы пользователя просмотра.
+id jdupracticeviewer</code></pre>
+<p>Изначально <code>jdupracticeviewer</code> входит в <code>practiceops</code>, а <code>jdupracticewriter</code> — нет.</p>
+<h4>Шаг 3. Исправьте членство</h4>
+<pre class="bash"><code># Перейдите в домашний каталог.
+cd ~
+# Добавьте пользователя записи в общую группу.
+sudo usermod -aG practiceops jdupracticewriter
+# Удалите пользователя просмотра из общей группы.
+sudo gpasswd -d jdupracticeviewer practiceops
+# Покажите общую группу после изменений.
+getent group practiceops
+# Проверьте членство пользователя записи в группах.
+id jdupracticewriter
+# Проверьте членство пользователя просмотра в группах.
+id jdupracticeviewer</code></pre>
+<h4>Шаг 4. Настройте общий каталог</h4>
+<pre class="bash"><code># Перейдите в /srv.
+cd /srv
+# Покажите текущий каталог.
+pwd
+# Покажите исходные права самого общего каталога.
+ls -ld jdu-practice-share</code></pre>
+<p>Посмотрите начальные права, владельца и группу каталога. В <code>ls -ld</code> опция <code>-d</code> показывает сам каталог, а не его содержимое. Сначала указаны права, затем после числа ссылок — владелец и группа.</p>
+<pre class="bash"><code># Измените владельца и группу общего каталога.
+sudo chown root:practiceops jdu-practice-share
+# Проверьте изменение владельца и группы.
+ls -ld jdu-practice-share
+# Установите права 2775 с наследованием группы.
+sudo chmod 2775 jdu-practice-share
+# Проверьте символ s для setgid и права доступа.
+ls -ld jdu-practice-share</code></pre>
+<p>После <code>chown</code> владелец и группа должны быть <code>root practiceops</code>; после <code>chmod</code> права должны выглядеть как <code>drwxrwsr-x</code>. Буква <code>s</code> в позиции исполнения группы означает setgid: новый файл наследует группу каталога.</p>
+<h4>Шаг 5. Настройте GUIDE.txt</h4>
+<p>Перейдите в каталог файла:</p>
+<pre class="bash"><code># Перейдите в общий каталог.
+cd /srv/jdu-practice-share
+# Покажите текущий каталог.
+pwd
+# Покажите исходные права GUIDE.txt.
+ls -l GUIDE.txt</code></pre>
+<p>Перед изменением посмотрите начальные права, владельца и группу файла:</p>
+<pre class="bash"><code># Измените владельца и группу GUIDE.txt.
+sudo chown root:practiceops GUIDE.txt
+# Проверьте владельца и группу.
+ls -l GUIDE.txt
+# Разрешите владельцу и группе чтение и запись.
+sudo chmod 664 GUIDE.txt
+# Проверьте окончательные права файла.
+ls -l GUIDE.txt</code></pre>
+<p>Итог: <code>root practiceops</code> и <code>-rw-rw-r--</code>. Владелец и группа могут читать и записывать, остальные — только читать.</p>
+<h4>Шаг 6. Переключитесь на writer и создайте файл</h4>
+<pre class="bash"><code># Вернитесь в домашний каталог.
+cd ~
+# Переключитесь в оболочку пользователя записи.
+sudo su - jdupracticewriter
+# Проверьте имя пользователя после переключения.
+id -un
+# Проверьте группы после переключения.
+id
+# Перейдите в общий каталог.
+cd /srv/jdu-practice-share
+# Проверьте текущий каталог.
+pwd
+# Создайте файл от имени пользователя записи.
+printf '%s\n' 'guided writer file' &gt; writer-created.txt
+# Проверьте группу-владельца созданного файла.
+ls -l writer-created.txt
+# Выйдите из оболочки пользователя записи.
+exit
+# Убедитесь, что вернулись к управляющему пользователю.
+id -un</code></pre>
+<p>В конце должно появиться <code>ssm-user</code>.</p>
+<h4>Шаг 7. Проверьте чтение и запись под viewer</h4>
+<pre class="bash"><code># Вернитесь в домашний каталог.
+cd ~
+# Переключитесь в оболочку пользователя просмотра.
+sudo su - jdupracticeviewer
+# Проверьте имя пользователя после переключения.
+id -un
+# Проверьте группы пользователя просмотра.
+id
+# Перейдите в общий каталог.
+cd /srv/jdu-practice-share
+# Проверьте текущий каталог.
+pwd
+# Прочитайте GUIDE.txt от имени пользователя просмотра.
+cat GUIDE.txt
+# Убедитесь, что запись отклонена.
+touch viewer-created.txt
+# Выйдите из оболочки пользователя просмотра.
+exit
+# Убедитесь, что вернулись к управляющему пользователю.
+id -un</code></pre>
+<p><code>cat</code> должен сработать, а <code>touch</code> — завершиться сообщением <code>Permission denied</code>. Это ожидаемый отказ.</p>
+<p><code>jdupracticeviewer</code> не является владельцем <code>root</code> и уже удалён из <code>practiceops</code>, поэтому для него действуют права «остальные». У <code>GUIDE.txt</code> они включают чтение (<code>r--</code>), а у каталога — <code>r-x</code> без записи. Для создания файла в каталоге нужны право записи и право прохода (<code>x</code>), поэтому <code>touch</code> получает отказ.</p>
+<h4>Шаг 8. Запустите проверку</h4>
+<pre class="bash"><code># Вернитесь в домашний каталог.
+cd ~
+# Проверьте имя пользователя перед оценкой.
+id -un
+# Проверьте готовность P2.
+jdu-check P2</code></pre>
+<p>Когда все шесть пунктов покажут PASS, переходите к M2.</p>
+<section class="course-navigation"><h2>Оценивание</h2><p><a class="button primary" href="ru-scores.html">Как проверить задание</a></p><p class="course-note"><a href="ru-practice.html">Общие правила</a></p><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-c07.html"><small>← Предыдущая страница</small>C7 Права доступа и общий каталог</a><a class="button primary" rel="next" href="ru-m2.html"><small>Следующая страница →</small>M2 Пользователь, группа, права и sudo</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

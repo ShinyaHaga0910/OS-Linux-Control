@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第5章 テキストと入出力を組み合わせる · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c05.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c05.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c05.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details open><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html" aria-current="page"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C5 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/05-text-and-streams.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第5章 テキストと入出力を組み合わせる</h1>
+<blockquote>
+<p>直近のエラーを2件だけ取り出す。「最後の2行を調べる」と「エラーのうち最後の2行を調べる」は同じ結果になるだろうか。</p>
+</blockquote>
+<h2>5.1 何度でも試せる小さなログを作る</h2>
+<p>ログは、処理中に起きた出来事の記録だ。テキストなら一行ずつ表示し、必要な行だけを集められる。新しい一時ディレクトリに移動し、<code>pwd</code> で場所を確認してから次の例を試す。この章は同じ端末で続ける。</p>
+<pre class="bash"><code>work=$(mktemp -d) &amp;&amp; cd "$work" &amp;&amp; pwd
+printf '%s\n' 'INFO start' 'ERROR A' 'ERROR B' 'INFO end' &gt; incident.log
+cat incident.log</code></pre>
+<p><code>printf</code> はここでは引数を一つずつ改行して出力する。<code>&gt;</code> は結果をファイルに書く記号だ。<code>cat</code> で4行に分かれていれば準備完了。</p>
+<h2>5.2 プログラムには三つの入出力がある</h2>
+<p><a href="assets/figures/fig08-standard-streams.svg"><img src="assets/figures/fig08-standard-streams.svg" alt="左から右へ流れる通常の出力と、エラーが表示される経路を分けて読む。" loading="lazy"></a></p>
+<p><strong>図5-1　左から右へ流れる通常の出力と、エラーが表示される経路を分けて読む。</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>番号</th>
+<th>名前</th>
+<th>通常の役割</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>標準入力（stdin）</td>
+<td>端末や前のコマンドから読む</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>標準出力（stdout）</td>
+<td>処理した結果を渡す</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>標準エラー出力（stderr）</td>
+<td>診断メッセージを伝える</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>cat missing.txt &gt; result.txt</code> を試そう。存在しないファイルについてのエラーは画面に出る。<code>&gt;</code> だけで行き先を変えたのは1番の出力だからだ。</p>
+<h2>5.3 grepで条件に合う行を選ぶ</h2>
+<pre class="bash"><code>grep -n 'ERROR' incident.log
+grep -F 'ERROR A' incident.log</code></pre>
+<p>最初は <code>2:ERROR A</code> と <code>3:ERROR B</code> が出る。<code>-n</code> が元の行番号を付けた。通常のgrepはパターンを正規表現として扱う。<code>-F</code> は記号も文字どおりに探したいときに使う。</p>
+<h2>5.4 tailで末尾を読む</h2>
+<p><code>tail -n 2 incident.log</code> は末尾の2行を返す。最後の行は <code>INFO end</code> だ。ここでは行の中身を条件にしていない。</p>
+<h2>5.5 出力先はシェルが先に開く</h2>
+<pre class="bash"><code>grep 'ERROR' incident.log &gt; errors.txt
+printf '%s\n' 'checked' &gt;&gt; errors.txt
+cat errors.txt</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>動作</th>
+<th>向いている場面</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&gt;</code></td>
+<td>新規作成、または内容を空にして書く</td>
+<td>集計結果を作り直す</td>
+</tr>
+<tr class="even">
+<td><code>&gt;&gt;</code></td>
+<td>新規作成、または末尾に追加する</td>
+<td>履歴を残す</td>
+</tr>
+<tr class="odd">
+<td><code>2&gt;</code></td>
+<td>エラー出力を別のファイルへ送る</td>
+<td>結果と診断を分ける</td>
+</tr>
+</tbody>
+</table>
+</div><blockquote>
+<p>入力元と <code>&gt;</code> の保存先を同じ名前にすると、プログラムが読む前に元の内容が消える。出力には別の名前を指定する。</p>
+</blockquote>
+<h2>5.6 パイプで順番を変えてみる</h2>
+<pre class="bash"><code>grep ERROR incident.log | tail -n 2
+tail -n 2 incident.log | grep ERROR</code></pre>
+<p>上はエラーを集めてから2件選ぶのでAとB。下は最後の2行から選ぶのでBだけだ。<code>|</code> は左の標準出力を右の標準入力につなぐ。</p>
+<h2>5.7 引用符の違いを出力で見分ける</h2>
+<pre class="bash"><code>name='incident.log'
+printf '%s\n' '$name'
+printf '%s\n' "$name"
+current_user="$(id -un)"
+printf 'USER=%s\n' "$current_user"</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>書き方</th>
+<th>この例での結果</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>'$name'</code></td>
+<td><code>$name</code></td>
+<td>一重引用符の中は文字のまま渡す</td>
+</tr>
+<tr class="even">
+<td><code>"$name"</code></td>
+<td><code>incident.log</code></td>
+<td>二重引用符の中で変数の値に置き換える</td>
+</tr>
+<tr class="odd">
+<td><code>"$(id -un)"</code></td>
+<td>現在のユーザー名</td>
+<td>コマンドの標準出力を値として使う</td>
+</tr>
+</tbody>
+</table>
+</div><p>変数は値に名前を付けたもの。代入の <code>=</code> の前後に空白は置かない。二重引用符で囲むと、値に空白が入っても一つの引数として渡せる。第12章では、どちらのホストのシェルが変数を展開するかにも注目する。</p>
+<h2>5.8 成功した場合だけ次へ進む</h2>
+<pre class="bash"><code>grep -q ERROR incident.log &amp;&amp; printf '%s\n' 'found'
+grep -q WARN incident.log &amp;&amp; printf '%s\n' 'found'</code></pre>
+<p>一行目だけが <code>found</code> を表示する。<code>&amp;&amp;</code> は左の終了ステータスが0のときだけ右を実行する。<code>cd</code> に失敗したまま別の場所で作業を続けるのを防ぐときにも使える。</p>
+<h2>章末問題</h2>
+<h3>問1　<code>grep ERROR incident.log &gt; errors.txt</code>で、<code>errors.txt</code>を開くのは<code>grep</code>かシェルか。</h3>
+<h3>問2　<code>&gt;</code>と<code>&gt;&gt;</code>の動作はどう違うか。取り違えると何が起こるか。</h3>
+<h3>実践問題　エラーを2行保存する練習を二度行ったところ、同じ2行が重複した。どの記号を確認するか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>シェルである。シェルが<code>errors.txt</code>を開いて<code>grep</code>の標準出力先へ接続してから、<code>grep</code>を実行する。</p>
+<h3>問2</h3>
+<p><code>&gt;</code>はファイルを上書きし、<code>&gt;&gt;</code>は末尾へ追記する。<code>&gt;</code>を誤って使うと既存の内容が失われる。<code>&gt;&gt;</code>を誤って繰り返すと同じ内容が重複する。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　保存先の前が <code>&gt;&gt;</code> なら、前回の2行に今回の2行が追加される。毎回作り直す目的なら、入力元と異なる出力ファイルを <code>&gt;</code> で指定する。</p>
+</details><h2>読み取り練習　どちらに何が入ったか</h2>
+<p>5.1の場所で、存在するファイルと存在しないファイルを同時に指定する。</p>
+<pre class="bash"><code>cat incident.log missing.txt &gt; lines.txt 2&gt; problem.txt
+echo $?
+cat lines.txt
+cat problem.txt</code></pre>
+<p><code>lines.txt</code> に4行、<code>problem.txt</code> に読めなかった理由が入る。最初の <code>cat</code> には成功した処理と失敗した処理が混在し、終了ステータスは0以外になる。結果が何行か得られても、全体が成功したとは限らない。</p>
+<h2>参考資料</h2>
+<ul>
+<li>Ubuntu 24.04で調べるには <code>man grep</code>、<code>man tail</code>、<code>man bash</code></li>
+<li><a href="https://www.gnu.org/software/bash/manual/bash.html" rel="noreferrer" target="_blank">GNU Bash Reference Manual</a></li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-c04.html"><small>← 前のページ</small>C4 ファイル、ディレクトリ、パス、編集</a><a class="button primary" rel="next" href="ja-p1.html"><small>次のページ →</small>P1 ファイルを整理し、ログを抽出する</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

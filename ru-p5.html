@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>P5. Порт, сокет, HTTP и журнал · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-p5.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-p5.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-p5.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details open><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html" aria-current="page"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>P5 · Практика</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/practice.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>P5. Порт, сокет, HTTP и журнал</h1>
+<h3>Что изучаем</h3>
+<ul>
+<li>Связь службы, процесса и ожидающего сокета.</li>
+<li>Чтение IP-адреса и порта.</li>
+<li>Проверка записи HTTP-запроса в журнале.</li>
+</ul>
+<h3>Задание</h3>
+<p><code>jdu-practice-web.service</code> остановлена. Не меняйте файл юнита. Постройте и проверьте всю цепочку:</p>
+<ol type="1">
+<li>Узнайте из файла юнита пользователя службы, путь публикуемого файла, IP-адрес и порт. Запустите службу.</li>
+<li>Найдите сокет, ожидающий на <code>127.0.0.1:8181</code>. Сравните его PID с Main PID службы. Не меняйте адрес на прослушивание всех интерфейсов.</li>
+<li>Отправьте запрос на <code>http://127.0.0.1:8181/</code> и проверьте HTTP 200 и текст ответа. Проверьте также, что пользователь службы может читать <code>/srv/jdu-practice-web/index.txt</code>.</li>
+<li>Самостоятельно отправьте запрос на <code>http://127.0.0.1:8181/p5-check</code> и добейтесь записи <code>REQUEST path=/p5-check</code> в журнале текущего запуска службы.</li>
+<li>Убедитесь, что порт <code>18181</code> не прослушивается, и сравните результат с работающим <code>8181</code>.</li>
+</ol>
+<p><code>jdu-check P5</code> оценивает четыре пункта: сокет, HTTP и доступ к файлу, запись запроса и сравнение открытого и закрытого портов.</p>
+<h3>Пример решения (пошаговые действия)</h3>
+<h4>Шаг 1. Прочитайте юнит</h4>
+<pre class="bash"><code># Перейдите в домашний каталог.
+cd ~
+# Покажите настройки юнита веб-службы.
+systemctl cat jdu-practice-web.service</code></pre>
+<p>Найдите <code>127.0.0.1</code>, <code>8181</code>, <code>jdupracticeweb</code> и путь к файлу содержимого.</p>
+<h4>Шаг 2. Запустите службу</h4>
+<pre class="bash"><code># Запустите веб-службу сейчас.
+sudo systemctl start jdu-practice-web.service
+# Проверьте, работает ли служба.
+systemctl is-active jdu-practice-web.service</code></pre>
+<h4>Шаг 3. Проверьте ожидающий сокет</h4>
+<pre class="bash"><code># Покажите адрес прослушивания и PID для порта 8181.
+sudo ss -lntp | grep ':8181'</code></pre>
+<p>Найдите <code>127.0.0.1:8181</code>. Убедитесь, что нет ожидания на <code>0.0.0.0:8181</code> или <code>[::]:8181</code>. Первый адрес принимает соединения лишь внутри данного хоста, два последних обозначали бы ожидание на всех адресах.</p>
+<h4>Шаг 4. Сравните PID сокета и Main PID</h4>
+<pre class="bash"><code># Покажите состояние службы и прочитайте число Main PID.
+systemctl status jdu-practice-web.service --no-pager
+# Найдите pid= процесса, прослушивающего порт 8181.
+sudo ss -lntp | grep ':8181'</code></pre>
+<p>Сравните число после <code>Main PID:</code> в <code>systemctl status</code> с <code>pid=</code> в поле <code>users:</code> вывода <code>ss</code>. Совпадение означает, что основной процесс службы ожидает подключения на порту 8181.</p>
+<h4>Шаг 5. Проверьте HTTP-ответ</h4>
+<pre class="bash"><code># Покажите заголовки и тело HTTP-ответа.
+curl -i http://127.0.0.1:8181/</code></pre>
+<h4>Шаг 6. Проверьте чтение от имени пользователя службы</h4>
+<p>Перейдите в каталог содержимого:</p>
+<pre class="bash"><code># Перейдите в каталог публикуемого файла.
+cd /srv/jdu-practice-web
+# Покажите текущий каталог.
+pwd
+# Покажите права каждого каталога на пути к файлу.
+ls -ld /srv /srv/jdu-practice-web
+# Покажите владельца, группу и права публикуемого файла.
+ls -l index.txt
+# Покажите группы пользователя службы.
+id jdupracticeweb
+# Покажите оболочку входа пользователя службы.
+getent passwd jdupracticeweb
+# Один раз прочитайте файл от имени пользователя службы.
+sudo -u jdupracticeweb -- cat index.txt</code></pre>
+<p><code>ls -ld</code> показывает права каждого каталога, <code>ls -l</code> — владельца, группу и права <code>index.txt</code>. Для чтения нужны права на файл и право прохода (<code>x</code>) через каждый родительский каталог. <code>id</code> показывает группы пользователя службы, <code>getent passwd</code> — его оболочку входа.</p>
+<p><code>sudo -u jdupracticeweb -- cat index.txt</code> выполняет <code>cat</code> от имени <code>jdupracticeweb</code> только один раз. <code>--</code> завершает разбор опций <code>sudo</code>. Если текст появился, доступ на чтение есть. Оболочка этой служебной учётной записи — <code>/usr/sbin/nologin</code>, поэтому не используйте интерактивный <code>su -</code>.</p>
+<h4>Шаг 7. Отправьте запрос для студента</h4>
+<pre class="bash"><code># Отправьте HTTP-запрос по указанному пути.
+curl -i http://127.0.0.1:8181/p5-check
+# Покажите последние записи журнала службы.
+sudo journalctl -u jdu-practice-web.service --no-pager -n 20</code></pre>
+<p>Найдите <code>REQUEST path=/p5-check</code>.</p>
+<h4>Шаг 8. Сравните с закрытым портом</h4>
+<pre class="bash"><code># Попробуйте подключиться к порту 18181 без слушателя.
+curl --max-time 2 http://127.0.0.1:18181/
+# Убедитесь, что порт 18181 не прослушивается.
+sudo ss -lnt | grep ':18181'</code></pre>
+<p>Ни одна команда не покажет успешное соединение или ожидающий сокет: TCP-порт 18181 закрыт.</p>
+<h4>Шаг 9. Запустите проверку</h4>
+<pre class="bash"><code># Перейдите в домашний каталог.
+cd ~
+# Проверьте готовность P5.
+jdu-check P5</code></pre>
+<p>Когда все четыре пункта покажут PASS, переходите к M5.</p>
+<section class="course-navigation"><h2>Оценивание</h2><p><a class="button primary" href="ru-scores.html">Как проверить задание</a></p><p class="course-note"><a href="ru-practice.html">Общие правила</a></p><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-c11.html"><small>← Предыдущая страница</small>C11 Наблюдаем службу через сокеты, HTTP и журнал</a><a class="button primary" rel="next" href="ru-m5.html"><small>Следующая страница →</small>M5 Порт, сокет и журнал</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

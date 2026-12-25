@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第1章 コンピューターとオペレーティングシステム · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c01.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c01.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c01.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details open><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html" aria-current="page"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C1 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/01-os-and-system.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第1章 コンピューターとオペレーティングシステム</h1>
+<blockquote>
+<p>画面には同じような端末が二つある。いま操作しているのはどちらのコンピューターで、誰の権限で動いているだろう。</p>
+</blockquote>
+<h2>1.1 自分の現在地を確かめる</h2>
+<p>授業では、手元のPCのブラウザーからクラウド上の作業環境 <strong>CloudShell</strong> を開く。そこから別のコンピューターである <strong>Ubuntu Server</strong> に接続する。接続の前後で同じ三つの命令を一行ずつ手入力してみよう。初回の接続手順は練習帳の冒頭にある。</p>
+<pre class="bash"><code>hostname
+id -un
+pwd</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>何を調べたか</th>
+<th>Ubuntuでの表示例</th>
+<th>読み取れること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hostname</code></td>
+<td><code>ip-10-0-1-23</code></td>
+<td>ホスト名。操作対象のコンピューターを見分ける手がかり</td>
+</tr>
+<tr class="even">
+<td><code>id -un</code></td>
+<td><code>ssm-user</code></td>
+<td>今の操作に使うユーザー名</td>
+</tr>
+<tr class="odd">
+<td><code>pwd</code></td>
+<td><code>/home/ssm-user</code></td>
+<td>ファイルを探すときの出発点</td>
+</tr>
+</tbody>
+</table>
+</div><p>ホスト名は環境ごとに変わる。例の文字列を入力する必要はない。同じ名前のファイルがあっても、別のホストなら内容は独立している。</p>
+<p><a href="assets/figures/fig02c-host-user-identity.svg"><img src="assets/figures/fig02c-host-user-identity.svg" alt="端末を開いたPCと命令が実行される場所を分けて考える。" loading="lazy"></a></p>
+<p><strong>図1-1　端末を開いたPCと命令が実行される場所を分けて考える。</strong></p>
+<h2>1.2 PCもサーバーも、同じ部品を使う</h2>
+<p>キーボードで文を入力すると、CPUがプログラムの命令を実行し、編集中の文をメモリに置く。画面はその結果を表示する。保存するとSSDなどのストレージに書き込まれ、電源を切っても文が残る。ネットワーク装置は、別のコンピューターとデータをやり取りする。</p>
+<h2>1.3 何を提供するかで役割が変わる</h2>
+<p>Webページを要求する側をクライアント、要求を受けてページを返す側をサーバーと呼ぶ。同じPCで両方の役割を試すこともできる。授業ではAWSの設備上に用意した仮想コンピューター（EC2インスタンス）をサーバーとして使う。</p>
+<p><a href="assets/figures/fig01-os-resource-map.svg"><img src="assets/figures/fig01-os-resource-map.svg" alt="画面の前で使うPCにも、離れた場所で応答するサーバーにも、OSがある。" loading="lazy"></a></p>
+<p><strong>図1-2　画面の前で使うPCにも、離れた場所で応答するサーバーにも、OSがある。</strong></p>
+<h2>1.4 OSは何を引き受けるか</h2>
+<p>二人が同じサーバーで作業しているとしよう。一人の処理がほかの人のメモリを書き換えたり、許可のない文書を読んだりできては困る。<strong>オペレーティングシステム（OS）</strong> は、プログラムに共通の使い方を提供し、資源を分け、許される操作を判断する。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>プログラムからの依頼</th>
+<th>OSの仕事</th>
+<th>このあと観察するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>この処理を実行したい</td>
+<td>CPUを使う機会を配り、実行中の処理を区別する</td>
+<td>第8章のPID</td>
+</tr>
+<tr class="even">
+<td>データを使いたい</td>
+<td>メモリを割り当て、保存先をファイルとして扱えるようにする</td>
+<td>第4章のパス</td>
+</tr>
+<tr class="odd">
+<td>共有文書を開きたい</td>
+<td>実行者とファイルの権限を照合する</td>
+<td>第7章の読み取り権限</td>
+</tr>
+<tr class="even">
+<td>通信したい</td>
+<td>通信の窓口を用意する</td>
+<td>第11章のソケット</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>観察</strong>　Ubuntuで次を実行する。<code>cat</code> は指定したファイルの内容を表示する。<code>ID</code> と <code>VERSION_ID</code> の行を見つけよう。</p>
+<pre class="bash"><code>cat /etc/os-release</code></pre>
+<h2>1.5 一行のコマンドが画面に戻るまで</h2>
+<p>ボタンやアイコンを使う方法をGUI、文字で命令する方法をCLIという。CLIで入力する命令がコマンドだ。先ほどの一行では、入力を解釈するシェルが <code>cat</code> を起動し、<code>/etc/os-release</code> を読むように伝えた。</p>
+<p><a href="assets/figures/fig02-user-kernel-boundary.svg"><img src="assets/figures/fig02-user-kernel-boundary.svg" alt="ファイルを開く依頼と、内容が戻ってくる向きに注目する。" loading="lazy"></a></p>
+<p><strong>図1-3　ファイルを開く依頼と、内容が戻ってくる向きに注目する。</strong></p>
+<p>通常のアプリケーションが動く領域を<strong>ユーザー空間</strong>と呼ぶ。OSの中核である<strong>カーネル</strong>は保護されたカーネル空間で動く。プログラムがカーネルに仕事を頼む窓口がシステムコールだ。ファイルを開くとき、カーネルは経路や権限を調べる。許可がなければプログラムは内容を受け取れず、エラーを表示する。</p>
+<h2>1.6 LinuxとUbuntuを別々に確認する</h2>
+<p>Linuxはカーネルの名前だ。Ubuntuは、Linuxに基本コマンドや各種の管理ツールを組み合わせたディストリビューションである。</p>
+<pre class="bash"><code>grep -E '^(ID|VERSION_ID)=' /etc/os-release
+uname -r
+cat /proc/1/comm</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>出力例</th>
+<th>見ている対象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ID=ubuntu</code> と <code>VERSION_ID="24.04"</code></td>
+<td>一つ目は、指定した2行を抜き出している</td>
+</tr>
+<tr class="even">
+<td><code>6.8.0-…-aws</code></td>
+<td>二つ目は、今動いているカーネルのリリース。実際の値は変わる</td>
+</tr>
+<tr class="odd">
+<td><code>systemd</code></td>
+<td>三つ目は、プロセス番号1の名前</td>
+</tr>
+</tbody>
+</table>
+</div><h2>1.7 電源を入れてからサービスが動くまで</h2>
+<p>保存された命令の集まりがプログラムで、実行を始めた一つひとつの実体が<strong>プロセス</strong>だ。OSはそれぞれに識別番号（PID）を付ける。入力を待っている間もプロセスは存在する。</p>
+<p><a href="assets/figures/fig02b-linux-boot-sequence.svg"><img src="assets/figures/fig02b-linux-boot-sequence.svg" alt="Ubuntu Serverでの起動の概略。最後の段階では複数のサービスが並行して起動することもある。" loading="lazy"></a></p>
+<p><strong>図1-4　Ubuntu Serverでの起動の概略。最後の段階では複数のサービスが並行して起動することもある。</strong></p>
+<p>ファームウェアが機器を初期化し、ブートローダーがカーネルを読み込む。カーネルが機器やファイルを使う準備を進め、最初のユーザー空間のプロセスを起動する。授業のUbuntuではこれがPID 1の <code>systemd</code> だ。</p>
+<p>Webページを返す機能などを、起動や停止の単位として管理したものを<strong>サービス</strong>と呼ぶ。systemdは必要な順序でサービスを起動する。実際にページを返すのはWebサーバーのプロセスだ。</p>
+<h2>1.8 同じホストを複数人で使う</h2>
+<p><code>id</code> を実行してみよう。<code>uid</code> はユーザーの番号、<code>gid</code> は主グループの番号、<code>groups</code> は所属グループの一覧だ。同じホストで別のユーザーに切り替えると、この値は変わり得る。</p>
+<blockquote>
+<p>P0の準備　ホスト名、ユーザー名、OS名、OSの版、カーネルの版、PID 1の名前を、自分の画面で区別できればよい。保存方法は第4章で扱う。</p>
+</blockquote>
+<h2>章末問題</h2>
+<h3>問1　パソコンとサーバーは、何が同じで何が異なるか。</h3>
+<h3>問2　GUI、CLI、ユーザー空間、カーネル空間はどのような関係にあるか。</h3>
+<h3>問3　プログラム、プロセス、サービスの違いは何か。</h3>
+<h3>問4　PID 1のsystemdは何をするか。</h3>
+<h3>問5　ホスト名とユーザー名は何が違うか。</h3>
+<h3>実践問題　同じUbuntu 24.04なのに、二人の <code>uname -r</code> が違った。観察の誤りだろうか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>どちらもCPU、メモリ、ストレージ、ネットワーク、OS、アプリケーションを持つコンピューターである。パソコンは目の前の利用者による対話操作を主な用途とし、サーバーはネットワークを通じてほかのコンピューターへ機能やデータを提供することを主な役割とする。</p>
+<h3>問2</h3>
+<p>GUIとCLIは利用者が操作を伝える方法であり、それを実現するプログラムは通常ユーザー空間で動く。ユーザー空間のプログラムは、システムコールを通じてカーネル空間の機能を利用する。カーネルはハードウェアとOS資源を管理する。</p>
+<h3>問3</h3>
+<p>プログラムはストレージに保存された命令群である。プロセスは、そのプログラムがメモリへ読み込まれて実行されている存在である。サービスは、継続的な機能を提供するようsystemdなどによって管理される単位であり、その実体として一つ以上のプロセスが動く。</p>
+<h3>問4</h3>
+<p>Ubuntu Server 24.04では、カーネルが最初に起動するユーザー空間の管理プロセスがsystemdであり、PID 1を持つ。systemdは設定と依存関係に従って各種サービスを起動、停止、監視する。</p>
+<h3>問5</h3>
+<p>ホスト名はOSが動いているコンピューターまたは仮想マシンを識別する名前である。ユーザー名は、そのホスト上で操作権限を持つアカウントを識別する名前である。一つのホストに複数のユーザーを登録できる。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　それだけでは誤りといえない。Ubuntuの版が同じでも、更新時期や起動したカーネルによってリリースは変わる。記録欄ごとに情報源を確かめる。</p>
+</details><h2>参考資料</h2>
+<ul>
+<li>Linux Kernel Organization, <a href="https://docs.kernel.org/" rel="noreferrer" target="_blank">The Linux Kernel documentation</a>（2026-09-21確認）</li>
+<li>Linux man-pages, <a href="https://man7.org/linux/man-pages/man2/intro.2.html" rel="noreferrer" target="_blank">intro(2) - introduction to system calls</a>（2026-09-21確認）</li>
+<li>Ubuntu Manpages, <a href="https://manpages.ubuntu.com/manpages/jammy/man7/boot.7.html" rel="noreferrer" target="_blank">boot(7) - system bootup process</a>（2026-09-21確認）</li>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/" rel="noreferrer" target="_blank">Ubuntu Server documentation</a>（2026-09-21確認）</li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-setup.html"><small>← 前のページ</small>初回環境構築</a><a class="button primary" rel="next" href="ja-c02.html"><small>次のページ →</small>C2 Unixから現在のOSへ</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

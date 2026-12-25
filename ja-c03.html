@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第3章 GUI・CLI・ターミナル・シェル · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c03.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c03.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c03.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details open><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html" aria-current="page"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C3 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/03-interfaces-and-shell.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第3章 GUI・CLI・ターミナル・シェル</h1>
+<blockquote>
+<p>ターミナルで <code>cd /tmp</code> と入力した。次の命令でも場所が変わったままなのは、誰が現在地を覚えているからだろう。</p>
+</blockquote>
+<h2>3.1 入力した文字はどこへ行くか</h2>
+<p>ターミナルは文字を入力して結果を見る場所。シェルは文字列を読み、命令として解釈するプログラムだ。ここではBashを使う。</p>
+<p><a href="assets/figures/fig05-gui-cli-shell.svg"><img src="assets/figures/fig05-gui-cli-shell.svg" alt="GUIの操作とCLIの入力は、それぞれのプログラムからOSの機能を利用する。" loading="lazy"></a></p>
+<p><strong>図3-1　GUIの操作とCLIの入力は、それぞれのプログラムからOSの機能を利用する。</strong></p>
+<h2>3.2 入力と出力を見分ける</h2>
+<pre class="text"><code>$ pwd
+/home/ssm-user</code></pre>
+<p>先頭の <code>$</code> はシェルが入力を待っている目印（プロンプト）。この例で入力するのは <code>pwd</code> だけだ。次の行は実行結果で、環境によって変わる。以下、入力欄ではプロンプトを省く。</p>
+<h2>3.3 一行を三つに分けて読む</h2>
+<pre class="bash"><code>ls -l /srv</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th><code>ls</code></th>
+<th><code>-l</code></th>
+<th><code>/srv</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>コマンド名。並べて表示する</td>
+<td>オプション。詳しく表示する</td>
+<td>対象を指す引数。この場所を見る</td>
+</tr>
+</tbody>
+</table>
+</div><p>空白は区切りになる。<code>printf '%s\n' 'JDU SSH transfer test'</code> のように引用符で囲めば、空白を含む文字列を一つの引数として渡せる。</p>
+<h2>3.4 なぜ <code>cd</code> はシェルの中にあるのか</h2>
+<pre class="bash"><code>type cd
+type mkdir
+type ls
+pwd
+cd /tmp
+pwd
+cd -</code></pre>
+<p><code>cd</code> はBashに組み込まれている。別のプログラムを起動して、そのプログラムだけが移動しても、もとのBashの現在地は変わらないからだ。最後の <code>cd -</code> は直前の場所に戻り、その場所を表示する。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th><code>type</code> の表示例</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cd is a shell builtin</code></td>
+<td>Bash自身が処理する</td>
+</tr>
+<tr class="even">
+<td><code>mkdir is /usr/bin/mkdir</code></td>
+<td>外部の実行ファイルを起動する</td>
+</tr>
+<tr class="odd">
+<td><code>ls is aliased to …</code></td>
+<td>あらかじめ付けた別名に置き換える</td>
+</tr>
+</tbody>
+</table>
+</div><h2>3.5 コマンドが見つからないとき</h2>
+<p>シェルは入力を単語に分け、引用符や変数、ファイル名のパターンを解釈する。外部コマンドの名前を探すときは、環境変数 <code>PATH</code> に並ぶディレクトリを使う。出力先などを準備し、実行後には成否を示す数値を受け取る。</p>
+<pre class="bash"><code>printf '%s\n' "$PATH"
+type python3</code></pre>
+<p><code>not found</code> なら、まず綴りを確認する。導入済みでも、実行ファイルのある場所が探索範囲に入っていない場合がある。第9章で導入状態との違いを確かめる。</p>
+<h2>3.6 端末で迷ったとき</h2>
+<p><code>pwd</code> で現在地を、<code>ls</code> で中身を確かめる。実行中の処理を中断したいときは通常 <code>Ctrl+C</code> を押す。<code>exit</code> は今のシェルを終了するので、SSHの接続先で使うと接続元に戻る。</p>
+<h2>3.7 コマンドごとに調べ方を選ぶ</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>目的</th>
+<th>操作</th>
+<th>読む場所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bashの組み込みを調べる</td>
+<td><code>help cd</code></td>
+<td>引数を省いたときの動き</td>
+</tr>
+<tr class="even">
+<td>外部コマンドの説明を開く</td>
+<td><code>man ls</code></td>
+<td><code>OPTIONS</code> の <code>-l</code>。閉じるには <code>q</code></td>
+</tr>
+<tr class="odd">
+<td>短い使い方を表示する</td>
+<td><code>grep --help</code></td>
+<td>行番号を付ける <code>-n</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>同じ <code>-n</code> でも <code>tail -n 5</code> なら行数を指定する。マニュアルの書式にある角括弧は多くの場合「省略できる」という意味で、角括弧そのものは入力しない。</p>
+<h2>3.8 画面が空でも結果はある</h2>
+<pre class="bash"><code>test -e /etc/os-release
+echo $?
+grep -q '^NO_SUCH_KEY=' /etc/os-release
+echo $?</code></pre>
+<p><code>test -e</code> はファイルなどが存在するかを調べる。<code>grep -q</code> は一致する行があるかを表示なしで調べる。どちらも直後の <code>echo $?</code> で終了ステータスを読める。Ubuntuでは通常、上から <code>0</code>（存在する）、<code>1</code>（一致なし）だ。</p>
+<blockquote>
+<p><code>$?</code> は次の命令を実行すると更新される。GNU grepでは <code>1</code> は一致なし、<code>2</code> は読み込み失敗などのエラーを表す。</p>
+</blockquote>
+<h2>章末問題</h2>
+<h3>問1　ターミナルとシェルの違いを、それぞれの役割に着目して説明しよう。</h3>
+<h3>問2　<code>cd</code> をBash自身が処理する理由を説明しよう。</h3>
+<h3>問3　「最初から使えるコマンド」と「シェル組み込みコマンド」が同じ意味ではない理由を説明しよう。</h3>
+<h3>問4　コマンドの種類を調べる方法を答えよう。</h3>
+<h3>実践問題　<code>grep -q</code> のあとに <code>pwd</code> を実行し、それから <code>echo $?</code> を見た。何の成否か。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>ターミナルは文字を入力し結果を表示する場所・接続環境である。シェルは入力された文字列を解釈し、組み込み機能を処理したり外部プログラムを起動したりするプログラムである。</p>
+<h3>問2</h3>
+<p><code>cd</code>は、現在動作しているシェル自身の作業ディレクトリを変更する必要があるためである。別の外部プロセスだけが移動しても、元のシェルの現在位置は変わらない。</p>
+<h3>問3</h3>
+<p>最初から使える外部プログラムも存在するためである。たとえば<code>mkdir</code>はUbuntuで最初から使えることが多いが、Bashの組み込みではなく外部コマンドである。一方、<code>cd</code>はBashの組み込みコマンドである。</p>
+<h3>問4</h3>
+<p><code>type コマンド名</code>を使用する。組み込みコマンド、外部コマンド、エイリアスのどれとして認識されているかを確認できる。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　直前の <code>pwd</code> の成否だ。grepの結果が必要なら、その直後に調べる。</p>
+</details><h2>読み取り練習　引数はいくつあるか</h2>
+<pre class="bash"><code>printf '&lt;%s&gt;\n' JDU Linux
+printf '&lt;%s&gt;\n' 'JDU Linux'</code></pre>
+<p>最初は <code>&lt;JDU&gt;</code> と <code>&lt;Linux&gt;</code> の2行、次は <code>&lt;JDU Linux&gt;</code> の1行になる。書式の後ろで渡す値が二つから一つに変わったためだ。空白のあるファイル名を扱うときにも同じ考え方を使う。</p>
+<h2>参考資料</h2>
+<ul>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/bash.html" rel="noreferrer" target="_blank">Bash Reference Manual</a></li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-c02.html"><small>← 前のページ</small>C2 Unixから現在のOSへ</a><a class="button primary" rel="next" href="ja-p0.html"><small>次のページ →</small>P0 環境とOSを見分ける</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

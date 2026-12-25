@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>M6 SSH and remote operation · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-m6.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-m6.html" lang="ru" hreflang="ru">Русский</a><a href="ja-m6.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details open><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html" aria-current="page"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>M6 · Topshiriq</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/missions.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>M6 SSH and remote operation</h1>
+<h3>Maqsad</h3>
+<p>CloudShellni <code>local</code>, Ubuntuni <code>remote</code> deb farqlash; SSH <code>remote command</code>i va <code>scp</code> bilan <code>upload</code>/<code>download</code> qilish.</p>
+<h3>Boshlang‘ich holat</h3>
+<p>SSH kaliti, <code>jdu-ubuntu</code> aliasi va Session Manager <code>tunnel</code>i tayyor. Ular topshiriq balliga kirmaydi. CloudShell va Ubuntuda Mission <code>file</code>lari hali yo‘q.</p>
+<h3>Topshiriq</h3>
+<ol type="1">
+<li>CloudShellda <code>id -un</code>, <code>hostname</code>, <code>pwd</code>ni tekshiring.</li>
+<li><code>ssh jdu-ubuntu</code> yoki SSH <code>remote command</code> orqali Ubuntudagi shu uch qiymatni tekshiring.</li>
+<li>CloudShelldagi <code>~/jdu-lab/m6/local-source.txt</code>ga faqat quyidagi bitta satrni yozing:</li>
+</ol>
+<pre class="text"><code>JDU SSH transfer test</code></pre>
+<ol start="4" type="1">
+<li><code>scp</code> bilan Ubuntudagi <code>~/jdu-lab/m6/upload.txt</code>ga <code>upload</code> qiling.</li>
+<li>SSH <code>remote command</code> bilan Ubuntuda <code>~/jdu-lab/m6/remote-result.txt</code> yarating. Qiymatlarni qo‘lda yozmang.</li>
+</ol>
+<pre class="text"><code>REMOTE_USER=&lt;Ubuntuda aniqlangan user&gt;
+REMOTE_HOST=&lt;Ubuntuda aniqlangan hostname&gt;
+REMOTE_PATH=&lt;Ubuntuda aniqlangan home directory&gt;</code></pre>
+<ol start="6" type="1">
+<li><code>scp</code> bilan Ubuntudagi <code>remote-result.txt</code>ni CloudShelldagi <code>~/jdu-lab/m6/downloaded-result.txt</code>ga <code>download</code> qiling.</li>
+<li><code>upload</code> manbasi va manzili, <code>download</code> manbasi va manzilini <code>sha256sum</code> bilan solishtiring.</li>
+</ol>
+<h3>Tekshiruv</h3>
+<p>Ubuntu tomonida ikki topshiriq baholanadi. SSH orqali Ubuntuga kirib bajaring. Natija Dashboarddagi <code>M6 Ubuntu</code>ga yuboriladi.</p>
+<pre class="bash"><code>jdu-check M6</code></pre>
+<p>CloudShell tomonida to‘rt topshiriq baholanadi. <code>exit</code> bilan Ubuntudan CloudShellga qaytgach bajaring. Natija Dashboarddagi <code>M6 CloudShell</code>ga yuboriladi.</p>
+<pre class="bash"><code>jdu-check M6</code></pre>
+<p>Dashboard M6 qatorida Ubuntu <code>2/2</code>, CloudShell <code>4/4</code>, jami <code>6/6</code>ni alohida ko‘rsatadi. Ikkala tomonda ham hammasi <code>PASS</code> bo‘lgandagina M6 tugaydi. Bir tomonni qayta tekshirish boshqa tomondagi oxirgi natijani o‘chirmaydi.</p>
+<p>Ikkala tomonni to‘liq <code>PASS</code> qiling. <code>private key</code>ni ko‘rsatmang, topshirmang, ko‘chirmang. SSH <code>service</code>i, SSH sozlamasi va <code>authorized_keys</code>ni o‘zgartirmang.</p>
+<p>Foydali: <code>ssh</code>, <code>scp</code>, <code>sha256sum</code>, <code>id</code>, <code>hostname</code>, <code>pwd</code>, <code>printf</code>.</p>
+<section class="course-navigation"><h2>Baholash</h2><p><a class="button primary" href="uz-scores.html">Baholash tartibi</a></p><p class="course-note"><a href="uz-missions.html">Umumiy qoidalar</a></p><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-p6.html"><small>← Oldingi sahifa</small>P6 SSH, remote command, scp</a><a class="button primary" rel="next" href="uz-m7.html"><small>Keyingi sahifa →</small>M7 Integrated Ubuntu check</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

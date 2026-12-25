@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第6章 ユーザー、グループ、ログイン · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c06.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c06.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c06.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details open><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html" aria-current="page"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C6 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/06-users-groups-sessions.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第6章 ユーザー、グループ、ログイン</h1>
+<blockquote>
+<p>グループへ追加したはずの人が、まだ書き込めない。登録が変わったことと、いま使っている端末に反映されたことをどう見分けるか。</p>
+</blockquote>
+<h2>6.1 誰の権限で動くか</h2>
+<p>ユーザーアカウントはOSが操作の主体を見分けるための登録だ。人が使うものも、プログラム専用のものもある。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>種類</th>
+<th>この授業の例</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一般ユーザー</td>
+<td><code>ssm-user</code></td>
+<td>ログインして実習する</td>
+</tr>
+<tr class="even">
+<td>管理ユーザー</td>
+<td><code>root</code>（UID 0）</td>
+<td>システム全体の管理を行う</td>
+</tr>
+<tr class="odd">
+<td>サービス用</td>
+<td><code>jdupracticeweb</code></td>
+<td>Webの処理に必要な範囲でファイルを読む</td>
+</tr>
+</tbody>
+</table>
+</div><h2>6.2 主グループと補助グループ</h2>
+<p>一人ずつに権限を設定すると、担当者が変わる度に多くのファイルを直す必要がある。そこで、共有する人をグループにまとめる。主グループは通常の作成時などに使われる。補助グループには、担当に応じて複数所属できる。</p>
+<p><a href="assets/figures/fig09-user-group-membership.svg"><img src="assets/figures/fig09-user-group-membership.svg" alt="P2の完成後の例。二人のうち共有グループに所属するのは書き込み担当だけだ。" loading="lazy"></a></p>
+<p><strong>図6-1　P2の完成後の例。二人のうち共有グループに所属するのは書き込み担当だけだ。</strong></p>
+<pre class="bash"><code>id
+id jdupracticewriter
+getent group practiceops</code></pre>
+<p><code>id</code> の <code>gid</code> が主グループ、<code>groups</code> が主グループを含む一覧だ。<code>getent group</code> はグループの登録を調べる。主グループとして所属する人がメンバー欄に並ばないこともある。</p>
+<h2>6.3 登録を変えても、既存のシェルは古い情報を持つ</h2>
+<p>ログイン時にシェルはUID、GID、所属グループなどの資格情報を受け取る。そこから起動するコマンドは通常、この情報を受け継ぐ。登録を書き換えても、すでに動いているシェルの情報はそのままだ。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>確かめたいこと</th>
+<th>調べ方</th>
+<th>読む対象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>登録は更新されたか</td>
+<td><code>id jdupracticewriter</code></td>
+<td>名前で指定したアカウントの所属</td>
+</tr>
+<tr class="even">
+<td>現在の操作に使えるか</td>
+<td>その人のシェルで <code>id</code></td>
+<td>今のプロセスが持つ所属</td>
+</tr>
+<tr class="odd">
+<td>どんなシェルで入るか</td>
+<td><code>getent passwd jdupracticewriter</code></td>
+<td>アカウント情報の最後の欄</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>P2で登録を変更するとき</strong>　<code>usermod -aG</code> は既存の補助グループを残して所属を追加する。<code>-a</code> を忘れると他の所属を失うことがある。<code>gpasswd -d</code> は指定したグループから一人を外す。変更は練習帳の対象だけに行う。</p>
+<h2>6.4 suで別のユーザーのシェルを開く</h2>
+<p><code>su - ユーザー名</code> はその人のログインに近い環境でシェルを開く。通常は切り替え先のパスワードを求められる。授業では次のように、許可された <code>sudo</code> を通して切り替える。P2の登録変更後に試そう。</p>
+<pre class="bash"><code>id -un
+sudo su - jdupracticewriter
+id
+pwd
+exit
+id -un</code></pre>
+<p><code>exit</code> はここで開いたシェルを一つ閉じる。最後に <code>ssm-user</code> と表示されたら元のシェルに戻っている。新しい所属が見えないときは、切り替え直してから登録と比較する。</p>
+<h2>6.5 sudoで一つの命令だけを実行する</h2>
+<p><code>sudo</code> は設定で許された範囲で、別のユーザーとしてコマンドを実行する。実行先を省くと通常はrootになる。次の三行で中央だけ出力が変わることを確かめよう。</p>
+<pre class="bash"><code>id -un
+sudo id -un
+id -un</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>やりたいこと</th>
+<th>選ぶ操作</th>
+<th>終わったあと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一回だけ別の人として調べる</td>
+<td><code>sudo -u ユーザー名 -- コマンド</code></td>
+<td>そのまま元のシェルに戻る</td>
+</tr>
+<tr class="even">
+<td>その人の環境で作業を続ける</td>
+<td><code>sudo su - ユーザー名</code></td>
+<td><code>exit</code> で戻る</td>
+</tr>
+</tbody>
+</table>
+</div><h2>6.6 ログインできないユーザーも働く</h2>
+<pre class="bash"><code>getent passwd jdupracticeweb
+sudo -u jdupracticeweb -- id -un</code></pre>
+<p>一行目の末尾が <code>/usr/sbin/nologin</code> でも、二行目で名前を表示できる。通常の対話ログインを制限したまま、systemdはそのアカウントでサービスを動かせる。<code>--</code> はsudoへのオプションが終わる位置を示す。</p>
+<h2>6.7 本人の確認と操作の許可</h2>
+<p><strong>認証</strong>は誰かを確かめること。<strong>認可</strong>はその人にどこまで許すかを決めること。SSHでログインに成功しても、すべてのファイルが読めるとは限らない。次の章では、操作ごとにアクセスの可否を予測する。</p>
+<h2>章末問題</h2>
+<h3>問1　主グループと補助グループはどう違うか。共有ディレクトリの例で説明しよう。</h3>
+<h3>問2　グループ登録を変更しても、開いたままのシェルに反映されないのはなぜか。何を開始し直すか。</h3>
+<h3>問3　<code>sudo -u jdupracticeweb -- test -r FILE</code>を、rootによる<code>cat FILE</code>で代用できないのはなぜか。</h3>
+<h3>実践問題　<code>sudo id -un</code> の直後に <code>id -un</code> を実行した。両方ともrootになるか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>主グループはユーザーに必ず一つ設定される基本のグループである。補助グループは追加で所属できるグループである。複数のユーザーが共有ディレクトリを利用するときは、共通の補助グループを作って対象ユーザーを追加できる。</p>
+<h3>問2</h3>
+<p>動作中のシェルは、開始時に得たUIDとグループの資格情報を保持しているためである。新しくログインするか、新しいセッションを開始して、最新のグループ情報を持つシェルを起動する。</p>
+<h3>問3</h3>
+<p>rootが読めても、<code>jdupracticeweb</code>のプロセスに読み取り権限があるとは限らないためである。<code>sudo -u jdupracticeweb</code>は<code>jdupracticeweb</code>の権限で読み取り可否を判定する。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　一般ユーザーから試すと、最初だけが通常rootになる。二つ目は元のシェルで実行するので、元のユーザー名が出る。</p>
+</details><h2>参考資料</h2>
+<ul>
+<li><p>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/security/user-management/" rel="noreferrer" target="_blank">User management</a>（2026-09-24確認。rootと一般・システム用ユーザー、アカウント管理）</p></li>
+<li><p>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" rel="noreferrer" target="_blank">OpenSSH server</a>（2026-09-24確認。公開鍵認証と<code>authorized_keys</code>）</p></li>
+<li><p>Ubuntu 24.04 man pages, <a href="https://manpages.ubuntu.com/manpages/noble/man8/adduser.8.html" rel="noreferrer" target="_blank">adduser(8)</a>、<a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noreferrer" target="_blank">systemd.exec(5)</a>（2026-09-24確認。サービス用ユーザーとプロセスの実行ユーザー）</p></li>
+<li><p>Linux man-pages, <a href="https://man7.org/linux/man-pages/man5/passwd.5.html" rel="noreferrer" target="_blank">passwd(5)</a>、<a href="https://man7.org/linux/man-pages/man7/credentials.7.html" rel="noreferrer" target="_blank">credentials(7)</a>（2026-09-24確認。UID/GID、ログインシェル、プロセスの資格情報）</p></li>
+<li><p>Ubuntu 24.04で調べるには <code>man id</code>、<code>man getent</code>、<code>man usermod</code>、<code>man gpasswd</code>、<code>man su</code>、<code>man sudo</code></p></li>
+<li><p>util-linux公式 <a href="https://github.com/util-linux/util-linux/blob/master/login-utils/su.1.adoc" rel="noreferrer" target="_blank">su(1)</a>（2026-10-13確認。substitute user、ログインシェル、認証）</p></li>
+<li><p>Ubuntu Server公式 <a href="https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/" rel="noreferrer" target="_blank">Welcome to the terminal</a>（2026-10-13確認。sudoをsuperuser doと説明）</p></li>
+<li><p>Sudo公式 <a href="https://github.com/sudo-project/sudo/blob/main/docs/sudo.man.in" rel="noreferrer" target="_blank">sudoマニュアル</a>（2026-10-13確認。許可、対象ユーザー、パスワードと設定）</p></li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-m1.html"><small>← 前のページ</small>M1 ファイルを整理し、ログを抽出する</a><a class="button primary" rel="next" href="ja-c07.html"><small>次のページ →</small>C7 アクセス権と共有ディレクトリ</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

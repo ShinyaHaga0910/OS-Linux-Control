@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>P1 Shell, path, file, text · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-p1.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-p1.html" lang="ru" hreflang="ru">Русский</a><a href="ja-p1.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details open><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html" aria-current="page"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>P1 · Mashq</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/practice.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>P1 Shell, path, file, text</h1>
+<h3>O‘rganiladigan ko‘nikmalar</h3>
+<ul>
+<li><code>home directory</code> va ish <code>directory</code>sini ajratish.</li>
+<li><code>directory</code> yaratish.</li>
+<li><code>file</code>dan nusxa olish.</li>
+<li><code>log</code>dan kerakli satrlarni saqlash.</li>
+</ul>
+<h3>Topshiriq</h3>
+<p><code>~/jdu-lab/p1/inbox</code>da sozlama <code>file</code>i va <code>log</code> bor. <code>~/jdu-lab/p1/practice01</code> hali tayyor emas, unda keraksiz <code>.tmp</code> <code>file</code>lar qolgan. Quyidagi holatga keltiring:</p>
+<ol type="1">
+<li><code>practice01</code> ichida <code>config</code>, <code>logs</code>, <code>notes</code> <code>directory</code>larini yarating.</li>
+<li><code>inbox/config/training.conf</code>ni <code>practice01/config/training.conf</code>ga, <code>inbox/logs/practice.log</code>ni <code>practice01/logs/practice.log</code>ga ko‘chiring. Manba va nusxa mazmunini o‘zgartirmang.</li>
+<li><code>practice01</code> ostidagi barcha <code>.tmp</code> <code>file</code>larni o‘chiring. Boshqa <code>file</code>larni o‘chirmang.</li>
+<li>Tayyor <code>practice01</code> ichidagi <code>directory</code> va <code>file</code>larning egasi Ubuntu boshqaruv <code>user</code>i <code>ssm-user</code> bo‘lsin.</li>
+<li>Nusxa olingan <code>log</code>dagi <code>WARN</code> bor satrlarnigina satr raqamisiz <code>practice01/notes/warnings.txt</code>ga yozing.</li>
+<li>Shu <code>log</code>ning oxirgi to‘rt satrini asl tartibda <code>practice01/notes/recent.txt</code>ga yozing.</li>
+</ol>
+<p>Tayyor holatni <code>jdu-check P1</code> bilan tekshiring. Olti bandning hammasi <code>PASS</code> bo‘lsa, mashq tugaydi.</p>
+<h3>Yechim namunasi (qadamma-qadam)</h3>
+<h4>1-bosqich: Home directoryga o‘tish</h4>
+<pre class="bash"><code># Home directoryga o‘ting.
+cd ~
+# Joriy directoryni ko‘rsating.
+pwd</code></pre>
+<p>Natija <code>/home/ssm-user</code> bo‘lsin.</p>
+<h4>2-bosqich: P1 directorysiga o‘tish</h4>
+<pre class="bash"><code># P1 ish directorysiga o‘ting.
+cd ~/jdu-lab/p1
+# Joriy directoryni ko‘rsating.
+pwd
+# Asl filelar va tugallanmagan topshirish joyini daraxt shaklida ko‘rsating.
+tree</code></pre>
+<p><code>inbox</code> va hali tugallanmagan <code>practice01</code>ni toping.</p>
+<h4>3-bosqich: Kerakli directorylarni yaratish</h4>
+<pre class="bash"><code># P1 ish directorysiga o‘ting.
+cd ~/jdu-lab/p1
+# Config file uchun directory yarating.
+mkdir -p practice01/config
+# Log uchun directory yarating.
+mkdir -p practice01/logs
+# Natija filei uchun directory yarating.
+mkdir -p practice01/notes
+# Yaratilgan tuzilishni ko‘rsating.
+tree practice01</code></pre>
+<h4>4-bosqich: Config filedan nusxa olish</h4>
+<p>Nusxa joylashtiriladigan <code>directory</code>ga o‘ting.</p>
+<pre class="bash"><code># Config nusxasi joylashgan directoryga o‘ting.
+cd ~/jdu-lab/p1/practice01/config
+# Joriy directoryni tekshiring.
+pwd
+# Asl config fileni joriy directoryga nusxalang.
+cp ../../inbox/config/training.conf .
+# Nusxalangan fileni ko‘rsating.
+ls -l</code></pre>
+<p><code>.</code> hozirgi <code>directory</code>ni anglatadi.</p>
+<h4>5-bosqich: Log filedan nusxa olish</h4>
+<pre class="bash"><code># Log nusxasi joylashgan directoryga o‘ting.
+cd ~/jdu-lab/p1/practice01/logs
+# Joriy directoryni tekshiring.
+pwd
+# Asl logni joriy directoryga nusxalang.
+cp ../../inbox/logs/practice.log .
+# Nusxalangan fileni ko‘rsating.
+ls -l</code></pre>
+<h4>6-bosqich: Vaqtinchalik filelarni topib o‘chirish</h4>
+<p><code>practice01</code>ga o‘ting va o‘chirishdan oldin tuzilmani ko‘ring:</p>
+<pre class="bash"><code># Yakunlash kerak bo‘lgan directoryga o‘ting.
+cd ~/jdu-lab/p1/practice01
+# Joriy directoryni tekshiring.
+pwd
+# O‘chirishdan oldingi file tuzilishini ko‘rsating.
+tree</code></pre>
+<p><code>staging</code> ichidan <code>training.conf.tmp</code> va <code>practice.log.tmp</code>ni toping. So‘ng shu ikki <code>file</code>ni shart bilan qidiring:</p>
+<pre class="bash"><code># Joriy directory va uning ichidagi faqat .tmp filelarni qidiring.
+find . -type f -name '*.tmp' -print</code></pre>
+<p><code>.</code> — qidirish boshlanadigan joy; <code>-type f</code> faqat oddiy <code>file</code>larni, <code>-name '*.tmp'</code> nomi <code>.tmp</code> bilan tugaydiganlarni tanlaydi; <code>-print</code> topilgan <code>path</code>larni ko‘rsatadi. Qo‘shtirnoq <code>*.tmp</code>ni <code>shell</code> oldindan kengaytirib yubormasligi uchun kerak. Natijani <code>tree</code> bilan solishtiring. Faqat ikki keraksiz <code>file</code> ekanini aniqlagach, aynan ularning <code>path</code>ini ko‘rsatib o‘chiring:</p>
+<pre class="bash"><code># Tekshirilgan ikkita keraksiz vaqtinchalik fileni o‘chiring.
+rm staging/training.conf.tmp staging/practice.log.tmp
+# O‘chirishdan keyingi tuzilishni tekshiring.
+tree</code></pre>
+<p>Ikki <code>.tmp</code> ko‘rinmaydi, lekin <code>config/training.conf</code> va <code>logs/practice.log</code> saqlanadi.</p>
+<h4>7-bosqich: WARN bor satrlarni saqlash</h4>
+<p>Natija yoziladigan <code>notes</code>ga o‘ting:</p>
+<pre class="bash"><code># Natija filei directorysiga o‘ting.
+cd ~/jdu-lab/p1/practice01/notes
+# Joriy directoryni tekshiring.
+pwd
+# Logdagi WARN bor satrlarni ekranda ko‘rsating.
+grep 'WARN' ../logs/practice.log</code></pre>
+<p>Faqat <code>WARN</code> bor satrlar ko‘ringanini tekshiring. Endi <code>&gt;</code> qo‘shib, shu natijani <code>file</code>ga yozing. <code>&gt;</code> natijani ekrandan <code>file</code>ga yo‘naltiradi; mavjud mazmunni qayta yozadi:</p>
+<pre class="bash"><code># WARN satrlarini warnings.txt fileiga saqlang.
+grep 'WARN' ../logs/practice.log &gt; warnings.txt
+# Saqlangan natijani ko‘rsating.
+cat warnings.txt</code></pre>
+<p>Saqlangan satrlarni oldin ekranda ko‘ringan satrlar bilan solishtiring.</p>
+<h4>8-bosqich: Oxirgi to‘rt satrni saqlash</h4>
+<pre class="bash"><code># Natija filei directorysiga o‘ting.
+cd ~/jdu-lab/p1/practice01/notes
+# Logning oxirgi to‘rt satrini ekranda ko‘rsating.
+tail -n 4 ../logs/practice.log</code></pre>
+<p>Oxirgi to‘rt satr asl tartibda ko‘ringanini tekshiring. So‘ng aynan shu natijani saqlang:</p>
+<pre class="bash"><code># Oxirgi to‘rt satrni recent.txt fileiga saqlang.
+tail -n 4 ../logs/practice.log &gt; recent.txt
+# Saqlangan natijani ko‘rsating.
+cat recent.txt</code></pre>
+<p>Saqlangan to‘rt satrni <code>cat</code> bilan tekshiring.</p>
+<h4>9-bosqich: Barcha natijani tekshirish</h4>
+<pre class="bash"><code># P1 ish directorysiga qayting.
+cd ~/jdu-lab/p1
+# Tayyor directory tuzilishini ko‘rsating.
+tree practice01
+# P1 bajarilganini baholang.
+jdu-check P1</code></pre>
+<p>Barcha 6 band <code>PASS</code> bo‘lsa, M1ga o‘ting.</p>
+<section class="course-navigation"><h2>Baholash</h2><p><a class="button primary" href="uz-scores.html">Baholash tartibi</a></p><p class="course-note"><a href="uz-practice.html">Umumiy qoidalar</a></p><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-c05.html"><small>← Oldingi sahifa</small>C5 Matn va kirish-chiqishni birlashtirish</a><a class="button primary" rel="next" href="uz-m1.html"><small>Keyingi sahifa →</small>M1 Shell, path, file, and text</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

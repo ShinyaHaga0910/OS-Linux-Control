@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第12章 SSHによる遠隔操作とファイル転送 · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c12.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c12.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c12.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details open><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html" aria-current="page"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C12 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/12-ssh-and-file-transfer.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第12章 SSHによる遠隔操作とファイル転送</h1>
+<blockquote>
+<p>CloudShellで一行入力し、Ubuntuの情報をファイルに保存する。どちらのホストにファイルができるだろう。</p>
+</blockquote>
+<h2>12.1 操作の基準点を決める</h2>
+<p>この章の入力場所は、特に断らない限り <strong>CloudShell</strong> だ。Ubuntuの対話シェルにいる場合は、作業を終えてから <code>exit</code> で戻る。ここでSSHを始める側をローカル、接続先のUbuntuをリモートと呼ぶ。</p>
+<pre class="bash"><code>hostname
+ssh jdu-ubuntu 'hostname'
+hostname</code></pre>
+<p>中央の行だけが接続先のホスト名を返す。SSH（Secure Shell）は離れたコンピューターへ暗号化した経路でコマンドや結果をやり取りする。</p>
+<h2>12.2 二種類の確認を区別する</h2>
+<p><a href="assets/figures/fig17-ssh-ssm-path.svg"><img src="assets/figures/fig17-ssh-ssm-path.svg" alt="どちらが相手を確認しているかに注目する。秘密鍵そのものは相手へ送らない。" loading="lazy"></a></p>
+<p><strong>図12-1　どちらが相手を確認しているかに注目する。秘密鍵そのものは相手へ送らない。</strong></p>
+<h2>12.3 鍵や信頼した記録はどこにあるか</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>確かめる対象</th>
+<th>秘密鍵のある側</th>
+<th>相手側が照合する情報</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>接続先のホスト</td>
+<td>Ubuntu</td>
+<td>接続元の <code>~/.ssh/known_hosts</code> など</td>
+</tr>
+<tr class="even">
+<td>利用者</td>
+<td>CloudShell</td>
+<td>接続先の <code>~/.ssh/authorized_keys</code> など</td>
+</tr>
+</tbody>
+</table>
+</div><p>初回接続時の指紋は信頼できる情報と照合する。予期しない変更の警告が出たら接続を止め、教員に確認する。秘密鍵を提出物やGitに入れない。授業では設定済みの鍵を使う。</p>
+<h2>12.4 名前、経路、ログインを分ける</h2>
+<p><code>jdu-ubuntu</code> は接続元のSSH設定にある別名だ。SSHは <code>Host</code> に合う設定から、宛先（<code>HostName</code>）、利用者（<code>User</code>）、鍵（<code>IdentityFile</code>）などを選ぶ。DNSに登録された名前とは限らない。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>何を確かめるか</th>
+<th>この演習での例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>宛先をどう選ぶか</td>
+<td>SSH設定の別名 <code>jdu-ubuntu</code></td>
+</tr>
+<tr class="even">
+<td>どこを通るか</td>
+<td>AWSのSession Managerを介した経路</td>
+</tr>
+<tr class="odd">
+<td>誰が入れるか</td>
+<td>Ubuntu側のアカウントとSSH公開鍵認証</td>
+</tr>
+</tbody>
+</table>
+</div><p>AWS側で中継経路を使う許可と、SSHでUbuntuにログインする許可は別に確認される。正しい鍵があっても、接続経路が使えなければ届かない。</p>
+<h2>12.5 引用符の内側と外側を比べる</h2>
+<p><code>ssh jdu-ubuntu</code> だけなら、接続先のシェルで作業を続ける。後ろに命令を付けると、その処理を実行して戻る。次の二行は保存先を読み分ける例だ。実行すると同名ファイルを上書きするので、ここでは目で追う。</p>
+<pre class="text"><code>ssh jdu-ubuntu 'printf "%s\n" "$HOME" &gt; home-path.txt'
+ssh jdu-ubuntu 'printf "%s\n" "$HOME"' &gt; local-result.txt</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>注目する記号</th>
+<th>一行目</th>
+<th>二行目</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$HOME</code></td>
+<td>Ubuntuで展開</td>
+<td>Ubuntuで展開</td>
+</tr>
+<tr class="even">
+<td><code>&gt;</code></td>
+<td>一重引用符の内側</td>
+<td>一重引用符の外側</td>
+</tr>
+<tr class="odd">
+<td>保存するシェル</td>
+<td>Ubuntu</td>
+<td>CloudShell</td>
+</tr>
+</tbody>
+</table>
+</div><p>第5章で見たように、<code>&gt;</code> を解釈したシェルがファイルを開く。二行目では、UbuntuのホームのパスがCloudShellのファイルに残る。</p>
+<h2>12.6 SCPでファイルを送る・受け取る</h2>
+<p><code>scp</code> はコピー元、コピー先の順に書く。<code>jdu-ubuntu:</code> の付いたパスだけが接続先だ。両方に <code>~</code> があっても、別々のホームを指す。</p>
+<p><a href="assets/figures/fig18-scp-directions.svg"><img src="assets/figures/fig18-scp-directions.svg" alt="どちらのコマンドもCloudShellから実行する。先に書いた側がコピー元になる。" loading="lazy"></a></p>
+<p><strong>図12-2　どちらのコマンドもCloudShellから実行する。先に書いた側がコピー元になる。</strong></p>
+<p>次の二行は読み方の例だ。実際の練習ではP6で指定した名前と場所を使う。</p>
+<pre class="text"><code>scp notes.txt jdu-ubuntu:~/notes.txt
+scp jdu-ubuntu:~/notes.txt returned.txt</code></pre>
+<h2>12.7 内容の一致と属性の一致を分ける</h2>
+<p><code>sha256sum</code> はファイルの内容から比較用の値を計算する。転送前後で先頭の長い値を見比べる。ファイル名が違っても内容が同じなら同じ値になる。所有者と権限は <code>stat</code> で別に調べる。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>P6の確認場所</th>
+<th>確認する内容</th>
+<th>判定数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ubuntu</td>
+<td>受信ファイルの内容・属性と、接続先で調べた値</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>CloudShell</td>
+<td>送信元、送信結果、リモートの値、受信結果</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>jdu-check P6</code> は両方の環境で実行する。片側だけ終わった場合は、もう片方の実行場所を確かめる。練習帳には、それぞれに移る手順がある。</p>
+<h2>例題　どちらのファイルを見ているか</h2>
+<p>CloudShellで <code>pwd</code> を実行したあと、<code>ssh jdu-ubuntu 'pwd'</code> を試す。二つの出力はそれぞれのシェルの作業場所だ。同じ文字列が出た場合でも、ホストが違えば別の場所である。</p>
+<blockquote>
+<p>結果を説明するときは、「どこから実行したか」「どこで値を調べたか」「どこに残したか」を一つずつ答えよう。</p>
+</blockquote>
+<h2>章末問題</h2>
+<h3>問1　ブラウザで開いたクラウド上のターミナルから別のサーバーへSSH接続する。このとき、ローカルとリモートはそれぞれどの環境か。</h3>
+<h3>問2　SSHのユーザー鍵とホスト鍵は、それぞれ何を確認するために使うか。また、ユーザー秘密鍵はどちらに置くか。</h3>
+<h3>問3　SSH設定のホストエイリアスとDNSホスト名はどう違うか。正しい鍵を持っていても接続できない場合がある理由も述べよう。</h3>
+<h3>問4　次の二つのコマンドでは、<code>$HOME</code> の展開と結果の保存はそれぞれどちらの環境で行われるか。</h3>
+<pre class="text"><code>ssh jdu-ubuntu 'printf "%s\n" "$HOME" &gt; "$HOME/home-path.txt"'
+ssh jdu-ubuntu 'printf "%s\n" "$HOME"' &gt; local-result.txt</code></pre>
+<h3>問5　<code>scp</code> で転送した二つのファイルのSHA-256ハッシュ値が一致した。所有者とアクセス権モードも同じだと言えるか。</h3>
+<h3>実践問題　CloudShellから <code>scp jdu-ubuntu:~/report.txt copy.txt</code> を実行した。新しいコピーはどこにあるか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>SSHコマンドを実行するクラウド上のターミナル環境がローカルで、接続先のサーバーがリモートである。ブラウザを表示する物理PCが必ずローカルになるわけではない。</p>
+<h3>問2</h3>
+<p>ユーザー鍵は接続する利用者を認証し、ホスト鍵は接続先サーバーを確認する。ユーザー秘密鍵は接続元に保管し、接続先へ渡さない。</p>
+<h3>問3</h3>
+<p>ホストエイリアスは接続元のSSH設定で使う別名であり、DNSホスト名とは限らない。鍵が正しくても、接続先まで通信できる経路がなければSSH接続は成立しない。</p>
+<h3>問4</h3>
+<p>どちらも <code>$HOME</code> は接続先で展開される。一行目の <code>&gt;</code> は引用符の内側にあるため接続先で保存する。二行目の <code>&gt;</code> は引用符の外側にあるため接続元で保存する。</p>
+<h3>問5</h3>
+<p>言えない。ハッシュ値はファイルの内容を比較するものであり、所有者とアクセス権モードは含まない。これらは転送先で <code>stat</code> などを使って別に確認する。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　CloudShellの現在のディレクトリに <code>copy.txt</code> として残る。<code>jdu-ubuntu:</code> が付いているのはコピー元だけだ。</p>
+</details><h2>参考資料</h2>
+<ul>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" rel="noreferrer" target="_blank">OpenSSH server</a>（2026-09-24確認）</li>
+<li>OpenBSD manual pages, <a href="https://man.openbsd.org/ssh" rel="noreferrer" target="_blank">ssh(1)</a>、<a href="https://man.openbsd.org/ssh_config" rel="noreferrer" target="_blank">ssh_config(5)</a>、<a href="https://man.openbsd.org/scp" rel="noreferrer" target="_blank">scp(1)</a>（2026-09-24確認）</li>
+<li>GNU Coreutils, <a href="https://man7.org/linux/man-pages/man1/sha256sum.1.html" rel="noreferrer" target="_blank">sha256sum(1)</a>（2026-09-24確認）</li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-m5.html"><small>← 前のページ</small>M5 待受・応答・ログを照合する</a><a class="button primary" rel="next" href="ja-p6.html"><small>次のページ →</small>P6 二つのホスト間でファイルを渡す</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

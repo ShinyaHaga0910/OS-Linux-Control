@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>P1. Оболочка, путь, файл и текст · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-p1.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-p1.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-p1.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details open><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html" aria-current="page"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>P1 · Практика</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/practice.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>P1. Оболочка, путь, файл и текст</h1>
+<h3>Что изучаем</h3>
+<ul>
+<li>Различие между домашним и рабочим каталогами.</li>
+<li>Создание каталогов.</li>
+<li>Копирование файлов.</li>
+<li>Сохранение нужных строк из журнала.</li>
+</ul>
+<h3>Задание</h3>
+<p>В <code>~/jdu-lab/p1/inbox</code> находятся файл настройки и журнал. Каталог <code>~/jdu-lab/p1/practice01</code> ещё не готов; в нём остались ненужные файлы <code>.tmp</code>. Приведите его к следующему состоянию:</p>
+<ol type="1">
+<li>Создайте внутри <code>practice01</code> каталоги <code>config</code>, <code>logs</code> и <code>notes</code>.</li>
+<li>Скопируйте <code>inbox/config/training.conf</code> в <code>practice01/config/training.conf</code>, а <code>inbox/logs/practice.log</code> в <code>practice01/logs/practice.log</code>. Не меняйте содержимое оригиналов и копий.</li>
+<li>Удалите все файлы <code>.tmp</code> внутри <code>practice01</code>, не удаляя другие файлы.</li>
+<li>Владельцем каталогов и файлов внутри готового <code>practice01</code> должен быть управляющий пользователь Ubuntu <code>ssm-user</code>.</li>
+<li>Сохраните в <code>practice01/notes/warnings.txt</code> только строки скопированного журнала, содержащие <code>WARN</code>, без номеров строк.</li>
+<li>Сохраните в <code>practice01/notes/recent.txt</code> последние четыре строки того же журнала в исходном порядке.</li>
+</ol>
+<p>Проверьте готовое состояние через <code>jdu-check P1</code>. После шести PASS упражнение завершено.</p>
+<h3>Пример решения (пошаговые действия)</h3>
+<h4>Шаг 1. Перейдите в домашний каталог</h4>
+<pre class="bash"><code># Перейдите в домашний каталог.
+cd ~
+# Покажите текущий каталог.
+pwd</code></pre>
+<p>Убедитесь, что показано <code>/home/ssm-user</code>.</p>
+<h4>Шаг 2. Перейдите в каталог P1</h4>
+<pre class="bash"><code># Перейдите в рабочий каталог P1.
+cd ~/jdu-lab/p1
+# Покажите текущий каталог.
+pwd
+# Покажите исходные файлы и незавершённый результат деревом.
+tree</code></pre>
+<p>Найдите <code>inbox</code> и незавершённый <code>practice01</code>.</p>
+<h4>Шаг 3. Создайте нужные каталоги</h4>
+<pre class="bash"><code># Перейдите в рабочий каталог P1.
+cd ~/jdu-lab/p1
+# Создайте каталог для файла настроек.
+mkdir -p practice01/config
+# Создайте каталог для журнала.
+mkdir -p practice01/logs
+# Создайте каталог для файла результата.
+mkdir -p practice01/notes
+# Покажите созданную структуру.
+tree practice01</code></pre>
+<h4>Шаг 4. Скопируйте файл настройки</h4>
+<p>Сначала перейдите в каталог назначения:</p>
+<pre class="bash"><code># Перейдите в каталог назначения настроек.
+cd ~/jdu-lab/p1/practice01/config
+# Проверьте текущий каталог.
+pwd
+# Скопируйте исходный файл настроек в текущий каталог.
+cp ../../inbox/config/training.conf .
+# Покажите скопированный файл.
+ls -l</code></pre>
+<p><code>.</code> означает текущий каталог.</p>
+<h4>Шаг 5. Скопируйте файл журнала</h4>
+<pre class="bash"><code># Перейдите в каталог назначения журнала.
+cd ~/jdu-lab/p1/practice01/logs
+# Проверьте текущий каталог.
+pwd
+# Скопируйте исходный журнал в текущий каталог.
+cp ../../inbox/logs/practice.log .
+# Покажите скопированный файл.
+ls -l</code></pre>
+<h4>Шаг 6. Найдите и удалите временные файлы</h4>
+<p>Перейдите в <code>practice01</code> и осмотрите каталог до удаления:</p>
+<pre class="bash"><code># Перейдите в каталог, который нужно завершить.
+cd ~/jdu-lab/p1/practice01
+# Проверьте текущий каталог.
+pwd
+# Покажите структуру файлов до удаления.
+tree</code></pre>
+<p>Найдите в <code>staging</code> файлы <code>training.conf.tmp</code> и <code>practice.log.tmp</code>. Теперь выполните поиск по тому же условию:</p>
+<pre class="bash"><code># Найдите только файлы .tmp в текущем каталоге и ниже.
+find . -type f -name '*.tmp' -print</code></pre>
+<p><code>.</code> — начальный каталог поиска, <code>-type f</code> выбирает обычные файлы, <code>-name '*.tmp'</code> — имена с окончанием <code>.tmp</code>, <code>-print</code> показывает пути. Кавычки не дают оболочке заранее раскрыть <code>*.tmp</code>. Сверьте найденные пути с выводом <code>tree</code>. Убедившись, что это именно два ненужных файла, удалите их по точным путям:</p>
+<pre class="bash"><code># Удалите два проверенных ненужных временных файла.
+rm staging/training.conf.tmp staging/practice.log.tmp
+# Проверьте структуру после удаления.
+tree</code></pre>
+<p>Два файла <code>.tmp</code> исчезли, а <code>config/training.conf</code> и <code>logs/practice.log</code> остались.</p>
+<h4>Шаг 7. Сохраните строки WARN</h4>
+<p>Перейдите в каталог результата <code>notes</code>:</p>
+<pre class="bash"><code># Перейдите в каталог для файла результата.
+cd ~/jdu-lab/p1/practice01/notes
+# Проверьте текущий каталог.
+pwd
+# Покажите строки журнала с WARN на экране.
+grep 'WARN' ../logs/practice.log</code></pre>
+<p>Убедитесь, что показаны только строки с <code>WARN</code>. Добавьте <code>&gt;</code> к той же команде, чтобы сохранить результат. <code>&gt;</code> перенаправляет вывод с экрана в файл и перезаписывает уже существующий файл с тем же именем:</p>
+<pre class="bash"><code># Сохраните строки WARN в warnings.txt.
+grep 'WARN' ../logs/practice.log &gt; warnings.txt
+# Покажите сохранённый результат.
+cat warnings.txt</code></pre>
+<p>Сравните сохранённые строки с теми, которые были показаны на экране.</p>
+<h4>Шаг 8. Сохраните последние четыре строки</h4>
+<pre class="bash"><code># Перейдите в каталог для файла результата.
+cd ~/jdu-lab/p1/practice01/notes
+# Покажите последние четыре строки журнала на экране.
+tail -n 4 ../logs/practice.log</code></pre>
+<p>Убедитесь, что показаны четыре последние строки в исходном порядке. Затем сохраните тот же результат:</p>
+<pre class="bash"><code># Сохраните последние четыре строки в recent.txt.
+tail -n 4 ../logs/practice.log &gt; recent.txt
+# Покажите сохранённый результат.
+cat recent.txt</code></pre>
+<p>Проверьте сохранённые четыре строки через <code>cat</code>.</p>
+<h4>Шаг 9. Проверьте результат целиком</h4>
+<pre class="bash"><code># Вернитесь в рабочий каталог P1.
+cd ~/jdu-lab/p1
+# Покажите готовую структуру каталогов.
+tree practice01
+# Проверьте готовность P1.
+jdu-check P1</code></pre>
+<p>Когда все шесть пунктов покажут PASS, переходите к M1.</p>
+<section class="course-navigation"><h2>Оценивание</h2><p><a class="button primary" href="ru-scores.html">Как проверить задание</a></p><p class="course-note"><a href="ru-practice.html">Общие правила</a></p><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-c05.html"><small>← Предыдущая страница</small>C5 Работа с текстом и потоками ввода-вывода</a><a class="button primary" rel="next" href="ru-m1.html"><small>Следующая страница →</small>M1 Оболочка, путь, файл и текст</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

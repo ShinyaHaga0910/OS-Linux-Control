@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第4章 ファイル、ディレクトリ、パス、編集 · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c04.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c04.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c04.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details open><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html" aria-current="page"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C4 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/04-files-paths-editor.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第4章 ファイル、ディレクトリ、パス、編集</h1>
+<blockquote>
+<p>さっき保存したはずのファイルが見つからない。もう一度作る前に、どの場所を探しているか確かめよう。</p>
+</blockquote>
+<h2>4.1 名前、内容、属性を見分ける</h2>
+<pre class="bash"><code>ls -l /etc/passwd
+stat /etc/passwd</code></pre>
+<p><code>ls -l</code> は権限、所有者、グループ、サイズ、更新日時、名前を並べる。<code>stat</code> は対象の詳しい情報を表示する。こうした属性をメタデータと呼ぶ。内容が同じファイルでも、所有者や権限が違えば、編集できる人は変わる。</p>
+<h2>4.2 パスを左からたどる</h2>
+<p>ディレクトリは名前と対象を対応付ける。最上位の <code>/</code> がルートディレクトリだ。ここから途中の名前を順にたどって目的のファイルを指定する文字列が<strong>パス</strong>である。</p>
+<p><a href="assets/figures/fig06-path-tree.svg"><img src="assets/figures/fig06-path-tree.svg" alt="P0の保存先をたどる。ホームを示すチルダは、今のユーザーによって指す場所が変わる。" loading="lazy"></a></p>
+<p><strong>図4-1　P0の保存先をたどる。ホームを示すチルダは、今のユーザーによって指す場所が変わる。</strong></p>
+<h2>4.3 同じファイルを二通りで指定する</h2>
+<pre class="bash"><code>cd /etc
+pwd
+head -n 1 os-release
+head -n 1 /etc/os-release
+cd -</code></pre>
+<p><code>/</code> で始まる絶対パスは常にルートからたどる。相対パスは現在地からたどる。<code>.</code> は現在地、<code>..</code> は親。Bashでは <code>~/jdu-lab</code> の先頭の <code>~</code> は自分のホームに展開される。</p>
+<h2>4.4 目的から場所を選ぶ</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>場所</th>
+<th>探すもの</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/home</code></td>
+<td>個人の作業場所</td>
+<td><code>/home/ssm-user</code></td>
+</tr>
+<tr class="even">
+<td><code>/etc</code></td>
+<td>システムの設定</td>
+<td><code>/etc/passwd</code></td>
+</tr>
+<tr class="odd">
+<td><code>/var/log</code></td>
+<td>ログファイル</td>
+<td>サービスが残した記録</td>
+</tr>
+<tr class="even">
+<td><code>/srv</code></td>
+<td>サービス用データなど</td>
+<td>このLabの共有ファイル</td>
+</tr>
+<tr class="odd">
+<td><code>/tmp</code></td>
+<td>一時的な作業用ファイル</td>
+<td>長期保存には使わない</td>
+</tr>
+<tr class="even">
+<td><code>/usr/bin</code></td>
+<td>多くの外部コマンド</td>
+<td><code>/usr/bin/grep</code></td>
+</tr>
+<tr class="odd">
+<td><code>/proc</code>、<code>/dev</code></td>
+<td>実行中の情報や機器への窓口</td>
+<td><code>/proc/1/comm</code>、<code>/dev/null</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>別のディスクなどをツリーの途中に接続することを<strong>マウント</strong>という。<code>/proc</code> のように、カーネルが現在の情報をファイルの形で見せる仕組みもこのツリーに加わる。</p>
+<h2>4.5 練習用の場所で作成・複製・移動・削除を試す</h2>
+<p><code>mktemp -d</code> は毎回新しい一時ディレクトリを作る。最初の行が成功してから続けよう。<code>"$work"</code> は作成した場所のパスだ。<code>&gt;</code> で文字を保存する。</p>
+<pre class="bash"><code>work=$(mktemp -d)
+mkdir -p "$work/notes"
+printf '%s\n' hello &gt; "$work/a.txt"
+cp "$work/a.txt" "$work/notes/b.txt"
+mv "$work/notes/b.txt" "$work/notes/c.txt"
+find "$work" -type f -name '*.txt' -print</code></pre>
+<p>結果に <code>a.txt</code> と <code>notes/c.txt</code> があることを確かめる。<code>cp</code> は元を残し、<code>mv</code> は名前や場所を変える。次の <code>rm</code> は作ったコピーだけを削除する。通常はごみ箱に入らない。</p>
+<pre class="bash"><code>rm "$work/notes/c.txt"
+ls -la "$work/notes"</code></pre>
+<h2>4.6 一覧とディレクトリ自身を見分ける</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>入力</th>
+<th>見る対象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ls -l /srv</code></td>
+<td>配下の各項目</td>
+</tr>
+<tr class="even">
+<td><code>ls -ld /srv</code></td>
+<td><code>/srv</code> 自身の所有者や権限</td>
+</tr>
+<tr class="odd">
+<td><code>ls -la</code></td>
+<td>現在地の隠しファイルを含む一覧</td>
+</tr>
+<tr class="even">
+<td><code>tree ~/jdu-lab</code></td>
+<td>配下の階層。導入済みのときに使える</td>
+</tr>
+</tbody>
+</table>
+</div><h2>4.7 nanoで保存し、開き直して確かめる</h2>
+<p>練習P0で記録する6項目を用意してから進める。<code>mkdir -p</code> は途中のディレクトリも作る。<code>pwd</code> の末尾が <code>jdu-lab/p0</code> であることを確認しよう。</p>
+<pre class="bash"><code>mkdir -p ~/jdu-lab/p0
+cd ~/jdu-lab/p0
+pwd
+nano observation.env</code></pre>
+<p><a href="assets/figures/fig07-nano-workflow.svg"><img src="assets/figures/fig07-nano-workflow.svg" alt="nanoの画面下に出る「^」はCtrlキーを表す。保存時にはファイル名も確認する。" loading="lazy"></a></p>
+<p><strong>図4-2　nanoの画面下に出る「^」はCtrlキーを表す。保存時にはファイル名も確認する。</strong></p>
+<p>閉じたら <code>cat observation.env</code> で保存内容を確認する。</p>
+<h2>4.8 読み取れないときは途中の経路も見る</h2>
+<p><code>namei -l /srv/jdu-practice-web/index.txt</code> で、経路を一段ずつ表示できる。ファイルを開くには途中の各ディレクトリを通過できる必要がある。第7章で <code>x</code> の意味を確かめる。</p>
+<h2>章末問題</h2>
+<h3>問1　ルートディレクトリとホームディレクトリは何が違うか。</h3>
+<h3>問2　<code>ls -l DIR</code> と <code>ls -ld DIR</code> では、何を表示するか。</h3>
+<h3>問3　ファイル自身に読み取り権限 <code>r</code> があるのに読めない場合、<code>namei -l</code> の何を確認するか。</h3>
+<h3>実践問題　<code>cd /tmp</code> の後に <code>cat observation.env</code> が失敗した。ホームの下に保存したP0のファイルをどう確認するか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>ルートディレクトリ <code>/</code> はシステム全体のディレクトリツリーの出発点である。ホームディレクトリはユーザーごとの作業場所であり、たとえば <code>ssm-user</code> なら <code>/home/ssm-user</code> である。<code>~</code> は現在のユーザーのホームディレクトリを表す。</p>
+<h3>問2</h3>
+<p><code>ls -l DIR</code> は <code>DIR</code> の中にある項目を詳細に表示する。<code>ls -ld DIR</code> は <code>DIR</code> というディレクトリ自身の情報を表示する。</p>
+<h3>問3</h3>
+<p>パスの先頭から対象ファイルまでの各親ディレクトリについて、操作中のユーザーが通り抜ける権限 <code>x</code> を持つかを確認する。途中の一つでも通過できなければ、ファイルに <code>r</code> があっても読めない。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　<code>pwd</code> で現在地を確認し、<code>cat ~/jdu-lab/p0/observation.env</code> を試す。相対パスで指定した <code>observation.env</code> は <code>/tmp</code> の下で探されていた。</p>
+</details><h2>もう一歩　ファイル名を変えたらリンクはどうなるか</h2>
+<p>新しい一時ディレクトリで試す。最初の行が成功してから続けよう。<code>ln</code> は同じファイルに別の名前を付け、<code>ln -s</code> はパスを記録するシンボリックリンクを作る。</p>
+<pre class="bash"><code>work=$(mktemp -d) &amp;&amp; cd "$work" &amp;&amp; pwd
+printf '%s\n' hello &gt; original
+ln original hard
+ln -s original soft
+ls -li
+mv original renamed
+cat hard
+cat soft</code></pre>
+<p><code>ls -li</code> の左端はファイルシステム内で実体を識別するinode番号だ。<code>original</code> と <code>hard</code> は同じ番号なので、改名後も <code>hard</code> から読める。<code>soft</code> は以前の名前を探すため、最後の行は意図どおり失敗する。</p>
+<h2>参考資料</h2>
+<ul>
+<li>Linux man-pages, <a href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" rel="noreferrer" target="_blank">path_resolution(7)</a>（2026-09-18確認）</li>
+<li>Ubuntu 24.04で調べるには <code>man hier</code>、<code>man find</code>、<code>man stat</code>、nanoの画面</li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-p0.html"><small>← 前のページ</small>P0 環境とOSを見分ける</a><a class="button primary" rel="next" href="ja-c05.html"><small>次のページ →</small>C5 テキストと入出力を組み合わせる</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

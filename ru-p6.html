@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>P6. SSH, удалённая команда и scp · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-p6.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-p6.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-p6.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details open><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html" aria-current="page"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>P6 · Практика</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/practice.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>P6. SSH, удалённая команда и scp</h1>
+<h3>Что изучаем</h3>
+<ul>
+<li>Различие между CloudShell и Ubuntu.</li>
+<li>Загрузка и скачивание файлов через <code>scp</code>.</li>
+<li>Выполнение удалённой команды SSH.</li>
+</ul>
+<h3>Задание</h3>
+<p>Работайте из CloudShell (источник подключения) с Ubuntu (удалённый сервер). Настройка SSH и имя подключения <code>jdu-ubuntu</code> уже готовы. Файлы для P6 пока отсутствуют.</p>
+<p>Результат, который создаётся на удалённом сервере, должен содержать три строки ниже. Вместо текста справа от <code>=</code> подставьте реальные результаты команд, а не значения, набранные по догадке:</p>
+<pre class="text"><code>REMOTE_USER=фактическое имя пользователя
+REMOTE_HOST=фактическое имя хоста
+REMOTE_PATH=фактический домашний каталог</code></pre>
+<ol type="1">
+<li>Запишите в <code>~/jdu-lab/p6/practice-source.txt</code> в CloudShell ровно строку <code>JDU SSH guided transfer</code>.</li>
+<li>Передайте файл через <code>scp</code> в Ubuntu как <code>~/jdu-lab/p6/practice-upload.txt</code>. Сравните SHA-256 до и после передачи.</li>
+<li>Из CloudShell выполните удалённую команду SSH и запишите реальные данные Ubuntu в <code>~/jdu-lab/p6/practice-remote-result.txt</code> в указанном формате.</li>
+<li>Подключитесь к Ubuntu и выполните <code>jdu-check P6</code>. Два пункта Ubuntu должны дать PASS.</li>
+<li>Верните файл результата через <code>scp</code> в CloudShell как <code>~/jdu-lab/p6/practice-downloaded-result.txt</code>. Сравните SHA-256 на обеих сторонах.</li>
+<li>Выполните <code>jdu-check P6</code> в CloudShell. Четыре пункта CloudShell должны дать PASS.</li>
+</ol>
+<p>P6 завершается, когда готовы обе стороны: Ubuntu <code>2/2</code> и CloudShell <code>4/4</code>. Экран прогресса преподавателя тоже показывает их отдельно.</p>
+<h3>Пример решения (пошаговые действия)</h3>
+<h4>Шаг 1. Вернитесь из Ubuntu в CloudShell</h4>
+<p>В приглашении Ubuntu выполните:</p>
+<pre class="bash"><code># Завершите SSH-сеанс Ubuntu и вернитесь в CloudShell.
+exit</code></pre>
+<p>Затем в CloudShell проверьте среду:</p>
+<pre class="bash"><code># Перейдите в домашний каталог CloudShell.
+cd ~
+# Покажите текущий каталог в CloudShell.
+pwd
+# Покажите имя пользователя CloudShell.
+id -un
+# Покажите имя хоста CloudShell.
+hostname</code></pre>
+<h4>Шаг 2. Создайте рабочий каталог в CloudShell</h4>
+<pre class="bash"><code># Создайте рабочий каталог P6 в CloudShell.
+mkdir -p ~/jdu-lab/p6
+# Перейдите в каталог P6 в CloudShell.
+cd ~/jdu-lab/p6
+# Проверьте текущий каталог.
+pwd</code></pre>
+<h4>Шаг 3. Создайте файл для отправки</h4>
+<pre class="bash"><code># Запишите указанную строку в исходный файл.
+printf '%s\n' 'JDU SSH guided transfer' &gt; practice-source.txt
+# Покажите содержимое исходного файла.
+cat practice-source.txt
+# Покажите SHA-256 до передачи.
+sha256sum practice-source.txt</code></pre>
+<h4>Шаг 4. Создайте каталог в Ubuntu</h4>
+<p>Выполните из CloudShell:</p>
+<pre class="bash"><code># Создайте каталог P6 в Ubuntu через SSH.
+ssh jdu-ubuntu 'mkdir -p ~/jdu-lab/p6'</code></pre>
+<h4>Шаг 5. Загрузите файл в Ubuntu</h4>
+<p>Выполните из каталога P6 в CloudShell:</p>
+<pre class="bash"><code># Перейдите в каталог P6 в CloudShell.
+cd ~/jdu-lab/p6
+# Отправьте файл из CloudShell в Ubuntu через scp.
+scp practice-source.txt jdu-ubuntu:~/jdu-lab/p6/practice-upload.txt
+# Покажите SHA-256 полученного файла в Ubuntu.
+ssh jdu-ubuntu 'sha256sum ~/jdu-lab/p6/practice-upload.txt'
+# Покажите SHA-256 исходного файла в CloudShell.
+sha256sum practice-source.txt</code></pre>
+<p>Убедитесь, что два значения SHA-256 совпадают.</p>
+<h4>Шаг 6. Создайте файл результата удалённой командой</h4>
+<p>Из CloudShell выполните следующую одну команду без изменений:</p>
+<pre class="bash"><code># Сохраните три фактических значения Ubuntu в файл результата.
+ssh jdu-ubuntu 'cd ~/jdu-lab/p6 &amp;&amp; printf "REMOTE_USER=%s\nREMOTE_HOST=%s\nREMOTE_PATH=%s\n" "$(id -un)" "$(hostname)" "$HOME" &gt; practice-remote-result.txt'</code></pre>
+<p>Посмотрите содержимое на удалённой стороне:</p>
+<pre class="bash"><code># Покажите файл результата в Ubuntu через SSH.
+ssh jdu-ubuntu 'cat ~/jdu-lab/p6/practice-remote-result.txt'</code></pre>
+<h4>Шаг 7. Проверьте сторону Ubuntu</h4>
+<p>Подключитесь к Ubuntu:</p>
+<pre class="bash"><code># Подключитесь к Ubuntu из CloudShell.
+ssh jdu-ubuntu
+# Перейдите в каталог P6 в Ubuntu.
+cd ~/jdu-lab/p6
+# Покажите текущий каталог в Ubuntu.
+pwd
+# Проверьте переданный файл и файл результата.
+ls -l
+# Проверьте P6 со стороны Ubuntu.
+jdu-check P6
+# Завершите SSH-сеанс Ubuntu и вернитесь в CloudShell.
+exit</code></pre>
+<p>Два пункта Ubuntu должны показать PASS.</p>
+<h4>Шаг 8. Скачайте файл результата</h4>
+<p>Выполните в CloudShell:</p>
+<pre class="bash"><code># Перейдите в каталог P6 в CloudShell.
+cd ~/jdu-lab/p6
+# Верните файл результата из Ubuntu в CloudShell через scp.
+scp jdu-ubuntu:~/jdu-lab/p6/practice-remote-result.txt practice-downloaded-result.txt
+# Покажите содержимое скачанного файла.
+cat practice-downloaded-result.txt
+# Покажите SHA-256 скачанного файла в CloudShell.
+sha256sum practice-downloaded-result.txt
+# Покажите SHA-256 исходного файла в Ubuntu.
+ssh jdu-ubuntu 'sha256sum ~/jdu-lab/p6/practice-remote-result.txt'</code></pre>
+<p>Проверьте совпадение двух значений SHA-256.</p>
+<h4>Шаг 9. Проверьте сторону CloudShell</h4>
+<pre class="bash"><code># Перейдите в каталог P6 в CloudShell.
+cd ~/jdu-lab/p6
+# Проверьте P6 со стороны CloudShell.
+jdu-check P6</code></pre>
+<p>После PASS всех четырёх пунктов CloudShell переходите к M6.</p>
+<section class="course-navigation"><h2>Оценивание</h2><p><a class="button primary" href="ru-scores.html">Как проверить задание</a></p><p class="course-note"><a href="ru-practice.html">Общие правила</a></p><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-c12.html"><small>← Предыдущая страница</small>C12 Удалённая работа и передача файлов через SSH</a><a class="button primary" rel="next" href="ru-m6.html"><small>Следующая страница →</small>M6 SSH и удалённая работа</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

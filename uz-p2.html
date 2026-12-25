@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>P2 User, group, permission, setgid · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-p2.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-p2.html" lang="ru" hreflang="ru">Русский</a><a href="ja-p2.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details open><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html" aria-current="page"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>P2 · Mashq</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/practice.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>P2 User, group, permission, setgid</h1>
+<h3>O‘rganiladigan ko‘nikmalar</h3>
+<ul>
+<li><code>primary group</code> va <code>supplementary group</code>ni tekshirish.</li>
+<li>Umumiy <code>directory</code>ga <code>group permission</code> qo‘yish.</li>
+<li><code>setgid</code> yordamida yangi <code>file</code>ning <code>group</code>ini meros qildirish.</li>
+</ul>
+<h3>Topshiriq</h3>
+<p><code>/srv/jdu-practice-share</code> umumiy <code>directory</code>sida yozuvchi va o‘quvchi huquqlarini ajrating. Dastlab <code>jdupracticeviewer</code> noto‘g‘ri ravishda <code>practiceops</code> <code>supplementary group</code>iga kirgan, <code>jdupracticewriter</code> esa kirmagan. <code>Directory</code> va <code>GUIDE.txt</code>ning egasi, <code>group</code>i va <code>permission</code>i ham tayyor emas.</p>
+<ol type="1">
+<li><code>jdupracticewriter</code>ni <code>practiceops</code> <code>supplementary group</code>iga qo‘shing, <code>jdupracticeviewer</code>ni undan chiqaring.</li>
+<li><code>/srv/jdu-practice-share</code> egasi va <code>group</code>ini <code>root:practiceops</code>, <code>mode</code>ini <code>2775</code> qiling. Yangi <code>file</code>lar <code>directory group</code>ini meros qilsin.</li>
+<li><code>GUIDE.txt</code> egasi va <code>group</code>ini <code>root:practiceops</code>, <code>mode</code>ini <code>664</code> qiling.</li>
+<li><code>ssm-user</code>dan <code>jdupracticewriter</code>ga o‘tib, umumiy <code>directory</code>da <code>writer-created.txt</code> yarating. Yangi <code>file</code> <code>group</code>i <code>practiceops</code> ekanini tekshiring.</li>
+<li><code>ssm-user</code>ga qaytib, <code>jdupracticeviewer</code>ga o‘ting. <code>GUIDE.txt</code>ni o‘qish mumkin, lekin umumiy <code>directory</code>da yangi <code>file</code> yaratish mumkin emasligini tekshiring.</li>
+</ol>
+<p>Boshqa <code>user</code> bilan amallar tugagach, <code>ssm-user</code>ga qayting va <code>jdu-check P2</code>ni bajaring. Oltita baho <code>group</code> a’zoligi, <code>directory</code>, <code>file</code>, <code>group</code> merosi va o‘quvchi huquqiga tegishli.</p>
+<p>Baholash yakuniy holatni tekshiradi. 4-bandda yaratilgan <code>writer-created.txt</code> kuzatish uchun kerak; uning nomi topshiriladigan javob sifatida tekshirilmaydi. <code>jdu-check</code> baholash vaqtida writer nomidan vaqtinchalik <code>file</code> yaratib, uning <code>group</code>i <code>practiceops</code> ekanini tekshiradi. Viewer huquqi faqat shu yaratish tekshiruvi muvaffaqiyatli bo‘lgandan keyin <code>PASS</code> bo‘ladi. Shu sabab yaratish tekshiruvi muvaffaqiyatsiz bo‘lsa, viewer huquqi to‘g‘ri bo‘lsa ham oxirgi ikkita band <code>FAIL</code> bo‘ladi.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Tekshiruv ID</th>
+<th>Talab qilinadigan yakuniy holat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>P2-ID-01</code></td>
+<td><code>jdupracticewriter</code> <code>practiceops</code> a’zosi, <code>jdupracticeviewer</code> esa a’zo emas.</td>
+</tr>
+<tr class="even">
+<td><code>P2-PERM-01</code></td>
+<td>Umumiy <code>directory</code> egasi va <code>group</code>i <code>root:practiceops</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>P2-PERM-02</code></td>
+<td>Umumiy <code>directory</code> <code>mode</code>i <code>2775</code>, shu jumladan <code>setgid</code>.</td>
+</tr>
+<tr class="even">
+<td><code>P2-PERM-03</code></td>
+<td><code>GUIDE.txt</code> egasi, <code>group</code>i va <code>mode</code>i <code>root:practiceops</code>, <code>664</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>P2-PERM-04</code></td>
+<td>Writer yangi <code>file</code> yarata oladi; uning <code>group</code>i <code>practiceops</code>.</td>
+</tr>
+<tr class="even">
+<td><code>P2-PERM-05</code></td>
+<td>Yuqoridagi yaratish tekshiruvi muvaffaqiyatli; viewer <code>GUIDE.txt</code>ni o‘qiy oladi, ammo yangi <code>file</code> yarata olmaydi.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Birinchi band <code>FAIL</code> bo‘lsa, 3-bosqichdan keyingi <code>id jdupracticewriter</code> va <code>id jdupracticeviewer</code> natijalarini tekshiring. Oxirgi ikki band <code>FAIL</code> bo‘lsa, avval <code>P2-PERM-04</code> sababini aniqlang. <code>jdu-check</code>ni albatta <code>ssm-user</code> sifatida bajaring. Sozlamalar to‘g‘ri bo‘lsa ham <code>FAIL</code> qolsa, <code>reset</code> qilmang; <code>FAIL</code> bo‘lgan tekshiruv IDlarini o‘qituvchiga ayting.</p>
+<h3>Yechim namunasi (qadamma-qadam)</h3>
+<h4>1-bosqich: Boshqaruv userini tekshirish</h4>
+<pre class="bash"><code># Home directoryga o‘ting.
+cd ~
+# Joriy user nomini ko‘rsating.
+id -un
+# Joriy user ID va tegishli grouplarni ko‘rsating.
+id</code></pre>
+<h4>2-bosqich: Boshlang‘ich groupni tekshirish</h4>
+<pre class="bash"><code># Umumiy group yozuvini ko‘rsating.
+getent group practiceops
+# Writer user tegishli grouplarni tekshiring.
+id jdupracticewriter
+# Viewer user tegishli grouplarni tekshiring.
+id jdupracticeviewer</code></pre>
+<p>Dastlab <code>jdupracticeviewer</code> <code>practiceops</code> a’zosi, <code>jdupracticewriter</code> esa a’zo emas.</p>
+<h4>3-bosqich: Group a’zoligini to‘g‘rilash</h4>
+<pre class="bash"><code># Home directoryga o‘ting.
+cd ~
+# Writer userni umumiy groupga qo‘shing.
+sudo usermod -aG practiceops jdupracticewriter
+# Viewer userni umumiy groupdan chiqaring.
+sudo gpasswd -d jdupracticeviewer practiceops
+# O‘zgarishdan keyingi umumiy groupni ko‘rsating.
+getent group practiceops
+# Writer userning group a’zoligini tekshiring.
+id jdupracticewriter
+# Viewer userning group a’zoligini tekshiring.
+id jdupracticeviewer</code></pre>
+<h4>4-bosqich: Umumiy directoryni sozlash</h4>
+<pre class="bash"><code># /srv directorysiga o‘ting.
+cd /srv
+# Joriy directoryni ko‘rsating.
+pwd
+# Umumiy directoryning boshlang‘ich permissionini ko‘rsating.
+ls -ld jdu-practice-share</code></pre>
+<p>O‘zgartirishdan oldin <code>directory</code>ning <code>permission</code>i, egasi va <code>group</code>ini ko‘ring. <code>ls -ld</code>dagi <code>-d</code> <code>directory</code>ning ichidagilarni emas, aynan o‘zini ko‘rsatadi. Avval <code>permission</code>, havola sonidan keyin esa ega va <code>group</code> chiqadi.</p>
+<pre class="bash"><code># Umumiy directory owner va group qiymatini o‘zgartiring.
+sudo chown root:practiceops jdu-practice-share
+# Owner va group o‘zgarganini tekshiring.
+ls -ld jdu-practice-share
+# Group merosini o‘z ichiga olgan 2775 permissionni o‘rnating.
+sudo chmod 2775 jdu-practice-share
+# setgid uchun s belgisi va permission qiymatini tekshiring.
+ls -ld jdu-practice-share</code></pre>
+<p><code>chown</code>dan keyin ega va <code>group</code> <code>root practiceops</code>, <code>chmod</code>dan keyin <code>permission</code> <code>drwxrwsr-x</code> bo‘lsin. <code>Group</code>ning bajarish joyidagi <code>s</code> — setgid; shu <code>directory</code>da yaratilgan yangi <code>file</code> uning <code>group</code>ini oladi.</p>
+<h4>5-bosqich: GUIDE.txtni sozlash</h4>
+<p>Kerakli <code>directory</code>ga o‘ting:</p>
+<pre class="bash"><code># Umumiy directoryga o‘ting.
+cd /srv/jdu-practice-share
+# Joriy directoryni ko‘rsating.
+pwd
+# GUIDE.txtning boshlang‘ich permission qiymatini ko‘rsating.
+ls -l GUIDE.txt</code></pre>
+<p>Avval <code>file</code>ning boshlang‘ich <code>permission</code>i, egasi va <code>group</code>ini ko‘ring:</p>
+<pre class="bash"><code># GUIDE.txt owner va group qiymatlarini o‘zgartiring.
+sudo chown root:practiceops GUIDE.txt
+# Owner va groupni tekshiring.
+ls -l GUIDE.txt
+# Owner va groupga o‘qish hamda yozish huquqini bering.
+sudo chmod 664 GUIDE.txt
+# Filening yakuniy permissionini tekshiring.
+ls -l GUIDE.txt</code></pre>
+<p>Yakuniy natija <code>root practiceops</code> va <code>-rw-rw-r--</code>. Ega va <code>group</code> o‘qib-yozadi, boshqa <code>user</code>lar faqat o‘qiydi.</p>
+<h4>6-bosqich: Writerga o‘tib file yaratish</h4>
+<pre class="bash"><code># Home directoryga qayting.
+cd ~
+# Writer user shelliga o‘ting.
+sudo su - jdupracticewriter
+# Almashgandan keyingi user nomini tekshiring.
+id -un
+# Almashgandan keyingi grouplarni tekshiring.
+id
+# Umumiy directoryga o‘ting.
+cd /srv/jdu-practice-share
+# Joriy directoryni tekshiring.
+pwd
+# Writer user sifatida file yarating.
+printf '%s\n' 'guided writer file' &gt; writer-created.txt
+# Yaratilgan filening owner groupini tekshiring.
+ls -l writer-created.txt
+# Writer user shellidan chiqing.
+exit
+# Boshqaruvchi userga qaytganingizni tekshiring.
+id -un</code></pre>
+<p>Oxirgi natija <code>ssm-user</code> bo‘lsin.</p>
+<h4>7-bosqich: Viewerning o‘qish va yozishini tekshirish</h4>
+<pre class="bash"><code># Home directoryga qayting.
+cd ~
+# Viewer user shelliga o‘ting.
+sudo su - jdupracticeviewer
+# Almashgandan keyingi user nomini tekshiring.
+id -un
+# Viewer user tegishli grouplarni tekshiring.
+id
+# Umumiy directoryga o‘ting.
+cd /srv/jdu-practice-share
+# Joriy directoryni tekshiring.
+pwd
+# GUIDE.txtni viewer user sifatida o‘qing.
+cat GUIDE.txt
+# Yozish rad etilishini tekshiring.
+touch viewer-created.txt
+# Viewer user shellidan chiqing.
+exit
+# Boshqaruvchi userga qaytganingizni tekshiring.
+id -un</code></pre>
+<p><code>cat</code> muvaffaqiyatli ishlaydi. <code>touch</code> <code>Permission denied</code> beradi. Bu kutilgan rad etish.</p>
+<p><code>jdupracticeviewer</code> <code>root</code> egasi emas va <code>practiceops</code>dan chiqarilgan, shuning uchun unga «boshqalar» <code>permission</code>i qo‘llanadi. <code>GUIDE.txt</code>da bu o‘qishga (<code>r--</code>) ruxsat beradi. <code>Directory</code>da esa <code>r-x</code> bor, lekin yozish (<code>w</code>) yo‘q. Yangi <code>file</code> yaratish uchun <code>directory</code>da yozish va o‘tish (<code>x</code>) huquqi kerak; shu sabab <code>touch</code> rad etiladi.</p>
+<h4>8-bosqich: Baholash</h4>
+<pre class="bash"><code># Home directoryga qayting.
+cd ~
+# Baholashdan oldin user nomini tekshiring.
+id -un
+# P2 bajarilganini baholang.
+jdu-check P2</code></pre>
+<p>Barcha 6 band <code>PASS</code> bo‘lsa, M2ga o‘ting.</p>
+<section class="course-navigation"><h2>Baholash</h2><p><a class="button primary" href="uz-scores.html">Baholash tartibi</a></p><p class="course-note"><a href="uz-practice.html">Umumiy qoidalar</a></p><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-c07.html"><small>← Oldingi sahifa</small>C7 Permission va umumiy directory</a><a class="button primary" rel="next" href="uz-m2.html"><small>Keyingi sahifa →</small>M2 User, group, permission, and sudo</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

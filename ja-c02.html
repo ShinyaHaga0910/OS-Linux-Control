@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第2章 Unixから現在のOSへ · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c02.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c02.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c02.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details open><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html" aria-current="page"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C2 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/02-unix-linux-os-history.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第2章 Unixから現在のOSへ</h1>
+<blockquote>
+<p>macOSでもUbuntuでも <code>ls</code> が使えた。二つのOSは同じカーネルを使っているのだろうか。</p>
+</blockquote>
+<h2>2.1 Unixから続く操作の考え方</h2>
+<p>1969年、ベル研究所でUnixの開発が始まった。現在のLinuxを使うときにも、当時から発展してきた考え方に出会う。ファイルを階層で整理し、複数のユーザーを区別し、小さな道具を組み合わせるという考え方だ。</p>
+<p><a href="assets/historical/dec-pdp-7-computergeek7066-cc-by-sa-4.0.jpg"><img src="assets/historical/dec-pdp-7-computergeek7066-cc-by-sa-4.0.jpg" alt="初期Unixの開発に使われた機種DEC PDP-7の保存機" loading="lazy"></a></p>
+<p><strong>写真2-1　初期Unixの開発に使われた機種DEC PDP-7の保存機。2018年、米国の博物館で撮影。撮影: ComputerGeek7066、<a href="https://commons.wikimedia.org/wiki/File:DEC_PDP-7.jpg" rel="noreferrer" target="_blank">Wikimedia Commons</a>、<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer" target="_blank">CC BY-SA 4.0</a>（無加工）。</strong></p>
+<p>写真は同じ機種の保存機で、ベル研究所で実際に使われた個体とは異なる。</p>
+<p><strong>試す</strong>　次の二行を比べる。最初は全文を表示し、次は <code>|</code> で出力を別の道具に渡す。<code>head -n 2</code> は受け取った先頭2行を表示する。</p>
+<pre class="bash"><code>cat /etc/os-release
+cat /etc/os-release | head -n 2</code></pre>
+<h2>2.2 GNUの道具とLinuxカーネル</h2>
+<p>1983年に発表されたGNUプロジェクトは、自由に利用できるUnix互換の環境を目指した。入力を解釈するBashや、<code>ls</code>、<code>cp</code> などを含むGNU coreutilsは、この取り組みから生まれた。Linuxカーネルは1991年に独立して開発が始まった。由来の違う道具を一つの環境で使っている。</p>
+<h2>2.3 似た操作と、同じ由来を区別する</h2>
+<p><a href="assets/figures/fig03-os-history-map.svg"><img src="assets/figures/fig03-os-history-map.svg" alt="LinuxはUnixの設計から影響を受けた。矢印ごとに何が伝わったかを読む。" loading="lazy"></a></p>
+<p><strong>図2-1　LinuxはUnixの設計から影響を受けた。矢印ごとに何が伝わったかを読む。</strong></p>
+<p>Unixのような操作や設計を持つ環境を広くUnix系と呼ぶ。歴史上のソースコードの継承や、製品が受けるUNIX商標の認証は、それぞれ別に確認する必要がある。</p>
+<h2>2.4 Ubuntuを構成するもの</h2>
+<p><a href="assets/figures/fig04-linux-distribution-stack.svg"><img src="assets/figures/fig04-linux-distribution-stack.svg" alt="Ubuntuに含まれる道具の例。どの道具を採用し、どう更新するかは配布元が決める。" loading="lazy"></a></p>
+<p><strong>図2-2　Ubuntuに含まれる道具の例。どの道具を採用し、どう更新するかは配布元が決める。</strong></p>
+<p>同じLinuxカーネルを使うUbuntu、Debian、Fedoraでも、ソフトウェアの導入方法や初期設定は異なる。検索で見つけた手順を試す前に、対象のディストリビューションと版を確認しよう。</p>
+<h2>2.5 macOSとWindowsにも共通する仕事</h2>
+<p>macOSの基盤DarwinにはMachやBSD由来の技術がある。現在のWindowsはWindows NT系であり、初期のMS-DOSを土台にした系列と区別する。どのOSでもファイルや実行中の処理を管理する必要がある。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>比べる点</th>
+<th>Ubuntu</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ホームの例</td>
+<td><code>/home/aki</code></td>
+<td><code>/Users/aki</code></td>
+<td><code>C:\Users\aki</code></td>
+</tr>
+<tr class="even">
+<td>シェルの例</td>
+<td>Bash</td>
+<td>zsh</td>
+<td>PowerShell</td>
+</tr>
+<tr class="odd">
+<td>基盤</td>
+<td>Linux</td>
+<td>Darwin</td>
+<td>Windows NT</td>
+</tr>
+</tbody>
+</table>
+</div><h2>2.6 同じ目的を、違う環境で達成する</h2>
+<p>別のOSへ移ったときは、まず目的を言葉にしよう。例えば「ホームにある文書を一覧にしたい」。そこから、そのOSでのホームの位置、今のシェル、一覧を表示するコマンドを順に調べる。WindowsでWSLを使ってLinuxのコマンドが動いても、Windows全体のカーネルを判定する根拠にはならない。</p>
+<h2>2.7 手元の環境で三つの名前を集める</h2>
+<pre class="bash"><code>uname -s
+grep '^NAME=' /etc/os-release
+printf '%s\n' "$BASH_VERSION"</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>結果の例</th>
+<th>分かったこと</th>
+<th>この行だけでは分からないこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Linux</code></td>
+<td>カーネルの種類</td>
+<td>UbuntuかFedoraか</td>
+</tr>
+<tr class="even">
+<td><code>NAME="Ubuntu"</code></td>
+<td>配布元が付けたOS名</td>
+<td>実行中のシェル</td>
+</tr>
+<tr class="odd">
+<td><code>5.2.…</code></td>
+<td>Bashが持つ版情報</td>
+<td>カーネルの版</td>
+</tr>
+</tbody>
+</table>
+</div><p>最後の行はBashの変数を表示する。別のシェルで空欄になったら、Bash用の変数が設定されているかを考えよう。変数と引用符は第5章で試す。</p>
+<h2>章末問題</h2>
+<h3>問1　LinuxとUbuntuの違いを、「カーネル」と「ディストリビューション」という用語を用いて説明しよう。</h3>
+<h3>問2　シェルとは何か。Bashを例に説明しよう。</h3>
+<h3>問3　macOSをLinuxディストリビューションと呼べない理由を説明しよう。</h3>
+<h3>問4　Windowsにもプロセスやアクセス権が存在することは、WindowsがUnixから直接派生した証拠になるか。理由とともに答えよう。</h3>
+<h3>実践問題　別のPCで <code>uname -s</code> が <code>Linux</code> だった。Ubuntu用のパッケージ導入手順をすぐ使えるか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p>Linuxはプロセス、メモリ、デバイスなどを管理するカーネルである。UbuntuはLinuxカーネルに、GNUツール群、シェル、ライブラリ、パッケージ管理、設定などを組み合わせたLinuxディストリビューションである。</p>
+<h3>問2</h3>
+<p>シェルは、利用者が入力した文字列をコマンドとして解釈し、プログラムの起動、引数の受け渡し、リダイレクト、パイプ、変数展開、スクリプト実行などを行うユーザー空間のプログラムである。BashはGNUプロジェクトが開発するシェルの一つであり、Linuxカーネルそのものではない。</p>
+<h3>問3</h3>
+<p>macOSはDarwinを基盤とし、その中核にはMachやBSD由来の技術が使われている。Linuxカーネルを中核としていないため、Linuxディストリビューションではない。</p>
+<h3>問4</h3>
+<p>証拠にはならない。プロセスやアクセス権は、現代のOSが共通して必要とする機能である。Windows NT系はUnix系とは別の系統であり、<code>cmd.exe</code>やPowerShellの構文、コマンド、パス、管理方法もBashを中心とするUnix系環境とは異なる。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　まだ判断できない。<code>/etc/os-release</code> でディストリビューションと版を調べ、使えるパッケージ管理ツールを確認する。</p>
+</details><h2>参考資料</h2>
+<ul>
+<li>Dennis M. Ritchie, <a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html" rel="noreferrer" target="_blank">The Evolution of the Unix Time-sharing System</a>（2026-09-18確認）</li>
+<li>Bell Labs, <a href="https://archive.computerhistory.org/resources/access/text/2022/08/102804421-05-01-acc.pdf" rel="noreferrer" target="_blank">A history of computing at Bell Research Laboratories (1937-1975)</a>（2026-09-24確認。初期UnixとPDP-7の関係）</li>
+<li>Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:DEC_PDP-7.jpg" rel="noreferrer" target="_blank">DEC PDP-7.jpg</a>（2026-09-24確認。ComputerGeek7066撮影、CC BY-SA 4.0。2018年に保存機を撮影）</li>
+<li>GNU Project, <a href="https://www.gnu.org/gnu/initial-announcement.en.html" rel="noreferrer" target="_blank">Initial Announcement</a>（2026-09-18確認）</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html" rel="noreferrer" target="_blank">What is a shell?</a>（2026-09-21確認）</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html" rel="noreferrer" target="_blank">What is Bash?</a>（2026-09-21確認）</li>
+<li>Linux Kernel Documentation, <a href="https://cdn.kernel.org/doc/html/latest/process/1.Intro.html" rel="noreferrer" target="_blank">Introduction</a>（2026-09-18確認）</li>
+<li>Apple, <a href="https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html" rel="noreferrer" target="_blank">Kernel Architecture Overview</a>（2026-09-18確認。旧archiveであるため歴史・構成の確認に限定）</li>
+<li>Microsoft, <a href="https://learn.microsoft.com/en-us/sysinternals/resources/archive/v02n03" rel="noreferrer" target="_blank">Windows NT Build History</a>（2026-09-18確認。歴史資料）</li>
+<li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" rel="noreferrer" target="_blank">Windows commands</a>（2026-09-21確認）</li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-c01.html"><small>← 前のページ</small>C1 コンピューターとオペレーティングシステム</a><a class="button primary" rel="next" href="ja-c03.html"><small>次のページ →</small>C3 GUI・CLI・ターミナル・シェル</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

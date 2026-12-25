@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 8. Программа, процесс, PID и сигналы · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c08.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c08.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c08.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details open><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html" aria-current="page"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C8 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/08-processes-and-signals.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 8. Программа, процесс, PID и сигналы</h1>
+<h2>8.1 Программа и процесс — не одно и то же</h2>
+<p><strong>Программа</strong> — сохранённые на накопителе инструкции и связанные данные. <strong>Процесс</strong> — работающий экземпляр программы, загруженной в память и выполняемой под управлением ОС. Одну программу можно запустить несколько раз; каждый процесс получит собственный <strong>PID (идентификатор процесса)</strong>.</p>
+<p>Пакет — единица распространения и установки программы и её настроек. Служба — единица управления длительно работающей фоновой функцией. Не смешивайте эти отношения.</p>
+<pre class="text"><code>Установка пакета          → на диске появляются файлы программы.
+Запуск программы          → создаётся процесс.
+Управление юнитом systemd → можно запускать и отслеживать процесс службы.</code></pre>
+<p><a href="assets/figures/ru/fig12-program-process-service.svg"><img src="assets/figures/ru/fig12-program-process-service.svg" alt="Связь программы, процесса, службы и пакета" loading="lazy"></a></p>
+<p><strong>Рисунок 8-1. Различаем хранимую программу, работающий процесс, управляемую службу и распространяемый пакет.</strong></p>
+<h2>8.2 PID и родительский процесс</h2>
+<p>Ядро назначает каждому запущенному процессу уникальное в данный момент положительное целое число — <strong>PID</strong>. Процесс может запустить дочерний процесс. По <strong>PPID (PID родителя)</strong> видно, какой процесс его создал.</p>
+<pre class="bash"><code>ps -e -o pid,ppid,user,stat,comm,args
+ps -p 1234 -o pid,ppid,user,stat,comm,args</code></pre>
+<p><code>1234</code> здесь только пример: реальный PID меняется при запуске, а после завершения число может достаться другому процессу. Перед отправкой сигнала сверяйте не только PID, но и пользователя (<code>user</code>), имя команды (<code>comm</code>) и аргументы (<code>args</code>).</p>
+<p>PID 1 принадлежит особому управляющему процессу, работающему с начала загрузки. В Ubuntu это обычно <code>systemd</code>.</p>
+<h2>8.3 Как найти процесс службы</h2>
+<p>В Ubuntu запуском служб и их состоянием управляет <code>systemd</code>. Настройка управляемого объекта называется <strong>юнитом (unit)</strong>; имя юнита службы обычно заканчивается на <code>.service</code>. При запуске указанной в настройке программы появляется процесс службы. Юнит как объект управления и работающий сейчас процесс — не одно и то же.</p>
+<p>Команда <code>systemctl</code> показывает состояние юнитов <code>systemd</code>. В примере перечисляются службы, затем проверяются состояние и главный процесс одной из них.</p>
+<pre class="bash"><code>systemctl list-units --type=service
+systemctl status systemd-journald.service --no-pager</code></pre>
+<p><strong>Main PID</strong> в <code>status</code> — идентификатор главного процесса службы. Запишите показанный номер и подставьте его вместо <code>PID</code> в <code>ps -fp PID</code>. Так сведения об управляемой службе связываются с реальным процессом. <code>ps</code> показывает процессы, <code>systemctl</code> — управляемое состояние службы. Для остановки службы под управлением systemd используйте <code>systemctl stop ИМЯ_СЛУЖБЫ</code>, а не прямой сигнал её PID: остановкой будет управлять systemd. Автозапуск рассматривается в главе 10.</p>
+<h2>8.4 Работа на переднем и заднем плане</h2>
+<p>Когда команда запускается в терминале обычным способом, оболочка ждёт её завершения на <strong>переднем плане (foreground)</strong>. Ввод с клавиатуры в это время в основном поступает этому процессу. <code>Ctrl+C</code> отправляет сигнал прерывания группе процессов переднего плана.</p>
+<p>Символ <code>&amp;</code> в конце команды запускает её в <strong>фоновом режиме (background)</strong>, после чего оболочка принимает следующий ввод.</p>
+<h2>8.5 Сигнал — уведомление процессу</h2>
+<p><strong>Сигнал (signal)</strong> — механизм асинхронного сообщения процессу о событии или управляющем запросе.</p>
+<ul>
+<li><strong>TERM (SIGTERM)</strong> просит процесс завершиться штатно, оставляя возможность сохранить данные и освободить ресурсы. Обычно это первый сигнал при остановке.</li>
+<li><strong>KILL (SIGKILL)</strong> заставляет ядро немедленно завершить процесс. Процесс не может перехватить сигнал и выполнить очистку. Это последняя мера, если обычный сигнал не помогает.</li>
+<li><strong>INT (SIGINT)</strong> — сигнал прерывания, например от <code>Ctrl+C</code> в терминале.</li>
+</ul>
+<pre class="bash"><code>kill -TERM PID</code></pre>
+<p>Несмотря на название, <code>kill</code> отправляет указанный сигнал процессу. В записи <code>pkill 1956</code> число <code>1956</code> воспринимается как шаблон имени процесса, а не как PID. Для конкретного PID используйте <code>kill</code>, для поиска по шаблону имени — <code>pkill</code>.</p>
+<h2>8.6 Остановка процесса не удаляет файлы</h2>
+<p>После завершения процесса сохранённые файлы программы, юнита и данных остаются на накопителе. И наоборот: удаление исполняемого файла не обязательно немедленно остановит уже загруженный в память процесс.</p>
+<p>После завершения процесса <code>systemd</code> иногда перезапускает управляемую службу. Условия задаёт, например, <code>Restart=</code> в файле юнита. Поэтому «процесс завершился» и «служба останется остановленной» — разные утверждения.</p>
+<h2>8.7 Наблюдение через <code>/proc/PID</code></h2>
+<pre class="bash"><code>printf 'PID=%s\n' "$$"
+cat "/proc/$$/cmdline" | tr '\0' ' '
+printf '\n'
+readlink -f "/proc/$$/cwd"</code></pre>
+<p><code>$$</code> — PID текущей оболочки Bash. Аргументы в <code>/proc/PID/cmdline</code> разделены нулевыми байтами (<code>\0</code>), поэтому <code>tr</code> заменяет их пробелами при выводе. <code>/proc/PID/cwd</code> — символическая ссылка на рабочий каталог процесса. Когда процесс завершается, его <code>/proc/PID</code> исчезает.</p>
+<p>Так <code>/proc/PID</code> позволяет наблюдать не сохранённый файл программы, а сведения о работающем в данный момент процессе.</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1. Чем различаются пакет, программа, процесс и служба?</h3>
+<h3>Вопрос 2. Почему перед отправкой сигнала нужно сверять PID через <code>ps</code>?</h3>
+<h3>Вопрос 3. Если после TERM служба заработала снова, что проверить в файле юнита?</h3>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> пакет распространяет и устанавливает файлы программы и настроек. Программа — сохранённые инструкции. Процесс — работающий экземпляр программы. Служба — управляемая <code>systemd</code> или другой системой единица, предоставляющая длительную функцию.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> PID меняется между запусками и может повторно использоваться другим процессом. Нужно сверить также пользователя, команду и аргументы, чтобы не воздействовать на неправильный процесс.</p>
+<h3>Вопрос 3</h3>
+<p><strong>Ответ:</strong> настройку перезапуска, например <code>Restart=</code>. После завершения процесса <code>systemd</code> может запустить его заново.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Linux man-pages и Ubuntu 24.04: <code>man ps</code>, <code>man kill</code>, <code>man proc</code> (проверяются в рабочей системе).</li>
+<li>GNU Bash Reference Manual, <a href="https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html" rel="noreferrer" target="_blank">Special Parameters</a> (проверено 2026-09-24; <code>$$</code> — PID оболочки).</li>
+<li>Ubuntu 24.04 man page, <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.service.5.html" rel="noreferrer" target="_blank">systemd.service(5)</a> (проверено 2026-09-24; <code>Restart=</code>).</li>
+<li>Ubuntu 24.04 man page, <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html" rel="noreferrer" target="_blank">systemctl(1)</a> (проверено 2026-09-24; <code>status</code> и <code>show</code>).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-m2.html"><small>← Предыдущая страница</small>M2 Пользователь, группа, права и sudo</a><a class="button primary" rel="next" href="ru-c09.html"><small>Следующая страница →</small>C9 Пакеты и установка программ</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

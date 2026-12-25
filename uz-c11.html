@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>11-bob. Service holatini socket, HTTP va log orqali kuzatish · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c11.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-c11.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c11.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details open><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html" aria-current="page"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C11 · Darslik</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/textbook/11-sockets-http-and-logs.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>11-bob. Service holatini socket, HTTP va log orqali kuzatish</h1>
+<h2>11.1 Service, process va socket munosabati</h2>
+<p><code>systemd</code> <code>unit</code> sozlamasiga binoan <code>service process</code>ini ishga tushiradi. Agar <code>program</code>ga tarmoq aloqasi kerak bo‘lsa, <code>system call</code> orqali <code>kernel</code>dan <strong><code>socket</code></strong> yaratishni so‘raydi. <code>kernel</code> IP manzil, aloqa <code>protocol</code>i va <code>port</code> raqamiga qarab kelgan ma’lumotni tegishli <code>process</code>ga yetkazadi.</p>
+<p>“<code>service</code> o‘zi <code>socket</code> yaratadi” degandan ko‘ra, “<code>service</code> sifatida ishlayotgan <code>program</code> <code>kernel</code> bergan <code>socket</code> funksiyasidan foydalanib aloqa qiladi” deyish aniqroq. <code>systemd</code> <code>process</code>ni boshqaradi va kuzatadi; tarmoqdagi barcha ma’lumotni uning o‘zi yuborib-qabul qilmaydi.</p>
+<p><a href="assets/figures/uz/fig15-service-process-socket.svg"><img src="assets/figures/uz/fig15-service-process-socket.svg" alt="Systemd, process, socket va client munosabati" loading="lazy"></a></p>
+<p><strong>11-1-rasm. Boshqaruv (systemd), bajarish (process), aloqa (kernel va socket) hamda client requesti alohida vazifalardir.</strong> Bir <code>service</code> bir nechta <code>socket</code>ga ega bo‘lishi yoki umuman tarmoqdan foydalanmasligi mumkin.</p>
+<h2>11.2 Protocol, IP address va port</h2>
+<p>Veb-aloqada keng ishlatiladigan transport <code>protocol</code>laridan biri <strong>TCP (Transmission Control Protocol)</strong>. TCP ma’lumot yetganini tasdiqlash va uni tartib bilan yetkazish imkonini beradi. Ulanishni boshlash va qayta yuborishning tafsilotlari keyingi tarmoq bo‘limida o‘rganiladi.</p>
+<p><strong>IP address</strong> tarmoq <code>interface</code>ini (aloqa qilinadigan <code>host</code>ni) aniqlaydi. <strong><code>port</code></strong> raqami esa ayni <code>host</code> ichidagi qaysi aloqa nuqtasiga, ya’ni qaysi <code>process</code>ga ma’lumot yetkazilishini farqlaydi. <code>port</code> raqamining o‘zi <code>program</code> emas. <code>kernel</code> <code>socket</code>ning kutish ma’lumotini <code>port</code> bilan solishtirib, ma’lumotni tegishli <code>process</code>ga beradi.</p>
+<ul>
+<li><code>127.0.0.1</code>: IPv4dagi <strong><code>loopback address</code></strong>. Unga tashqi tarmoqdan bevosita yetib bo‘lmaydi; odatda faqat shu <code>host</code> ichidan ulanish mumkin.</li>
+<li><code>0.0.0.0</code>: shu <code>host</code>ning barcha mahalliy IPv4 manzillarida (barcha tarmoq <code>interface</code>larida) kutishni bildiradigan maxsus yozuv.</li>
+<li><code>[::]</code>: barcha mahalliy IPv6 manzillarida kutishni bildiradi. <code>OS</code> sozlamasiga qarab IPv4 ulanishlarini ham qabul qilishi mumkin.</li>
+</ul>
+<h2>11.3 Ss bilan listening socketni o‘qish</h2>
+<p><code>ss</code> (Socket Statistics) <code>kernel</code> boshqaradigan <code>socket</code>larning batafsil holatini ko‘rsatadi.</p>
+<pre class="bash"><code>sudo ss -lntp | grep ':8081'</code></pre>
+<ul>
+<li><code>-l</code>: faqat kutish (<code>LISTEN</code>) holatidagi <code>socket</code>larni ko‘rsatadi.</li>
+<li><code>-n</code>: <code>port</code>ni xizmat nomiga (masalan, http) almashtirmay, raqamligicha ko‘rsatadi.</li>
+<li><code>-t</code>: faqat TCP <code>socket</code>larini ko‘rsatadi.</li>
+<li><code>-p</code>: <code>socket</code>dan foydalanadigan <code>process</code> nomi va PIDini ko‘rsatadi. Ba’zan buning uchun administrator huquqi kerak.</li>
+</ul>
+<p>Tushunchaviy chiqish namunasi:</p>
+<pre class="text"><code>State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+LISTEN 0      5      127.0.0.1:8081  0.0.0.0:*       users:(("python3",pid=2451,fd=3))</code></pre>
+<p>Natijani avval holat (<code>State: LISTEN</code>), keyin kutish manzili va <code>port</code>i (<code>Local Address:Port: 127.0.0.1:8081</code>), so‘ng <code>process</code> (<code>pid=...</code>) tartibida o‘qing. Kutish manzili <code>127.0.0.1:8081</code> ekanini va ko‘rsatilgan PID <code>systemd</code>dagi <code>service</code> Main PIDiga mosligini solishtiring. Bu yerda <code>2451</code> faqat misol; o‘z muhitingizdagi haqiqiy PIDni o‘qing.</p>
+<p><a href="assets/figures/uz/fig16-ss-output-anatomy.svg"><img src="assets/figures/uz/fig16-ss-output-anatomy.svg" alt="Ss chiqishini o‘qish" loading="lazy"></a></p>
+<p><strong>11-2-rasm. <code>ss -lntp</code> chiqishidagi satr holat, manzil, port va process ma’lumotiga ajratib o‘qiladi.</strong></p>
+<h2>11.4 Client, server va HTTP</h2>
+<p><strong><code>server process</code></strong> <code>socket</code> yaratib, <code>client</code> ulanishi va <code>request</code>ini kutadi. <strong><code>client</code></strong> <code>server socket</code>iga ulanib, <code>request</code> yuboradi. Amaliy muhitda Ubuntu <code>host</code>ining o‘zida ishlatiladigan <code>curl</code> <code>client</code>, <code>jdu-web.service</code> <code>process</code>i esa <code>server</code> vazifasini bajaradi.</p>
+<pre class="bash"><code>curl -i http://127.0.0.1:8081/</code></pre>
+<p><code>http://127.0.0.1:8081/</code> URLida <code>http</code> aloqa <code>protocol</code>i (<code>scheme</code>), <code>127.0.0.1</code> ulaniladigan <code>host</code>, <code>8081</code> <code>port</code>, <code>/</code> esa <code>request</code> qilinadigan <code>path</code>. <code>-i</code> <code>response body</code> bilan birga HTTP <code>response header</code>larini ham ko‘rsatadi.</p>
+<pre class="text"><code>HTTP/1.0 200 OK
+Content-Type: text/plain
+
+(Javob matni)</code></pre>
+<p><code>200</code> (200 OK) HTTP ilova <code>layer</code>idagi <code>status code</code>dir. “TCP darajasida ulanish bo‘ldi”, “HTTP <code>response header</code> qaytdi”, “<code>response body</code> kutilgan mazmunda” — bular turli <code>layer</code>larga tegishli uchta alohida tekshiruvdir.</p>
+<h2>11.5 Open port va closed portni solishtirish</h2>
+<pre class="bash"><code>curl --max-time 2 http://127.0.0.1:18081/
+sudo ss -lnt | grep ':18081'</code></pre>
+<p>Agar <code>127.0.0.1:18081</code>da kutayotgan <code>socket</code> bo‘lmasa, ulanish odatda rad etiladi va <code>curl</code> <code>Connection refused</code> deb ko‘rsatadi. <code>ss -lnt</code>da shu manzil va <code>port</code> ko‘rinmasligi u yerda TCP kutish <code>socket</code>i yo‘qligini bildiradi. <code>--max-time 2</code> <code>curl</code>ning butun amaliga ikki soniya chegarasi qo‘yadi.</p>
+<p>Kutish <code>socket</code>i mavjudligi HTTP <code>response</code> ham keladi degani emas. Kutish ulanishni qabul qilishga tayyorlikdir; HTTP <code>response</code> uchun <code>server program</code>i <code>request</code>ni qayta ishlashi kerak. <code>Timeout</code> esa aloqa belgilangan vaqt ichida tugamaganini bildiradi. Bu natijaning o‘zi “kutish <code>socket</code>i yo‘q” degan isbot emas.</p>
+<h2>11.6 Service userning o‘qish permissioni</h2>
+<p>Veb-<code>server process</code>i kontent <code>file</code>ini <code>client</code>ga qaytarishi uchun, uni ishlatayotgan <code>user</code>da shu <code>file</code>ni o‘qish va yuqori <code>directory</code>lardan o‘tish <code>permission</code>lari bo‘lishi kerak.</p>
+<pre class="bash"><code>id jduweb
+stat -c '%U:%G %a %n' /srv/jdu-web/index.txt
+namei -l /srv/jdu-web/index.txt
+sudo -u jduweb -- test -r /srv/jdu-web/index.txt
+echo $?</code></pre>
+<p><code>jduweb</code> nomidan <code>su -</code> bilan interaktiv login qila olmaslik muammo emas. <code>service user</code> uchun interaktiv <code>shell</code> ko‘pincha xavfsizlik sababli o‘chiriladi. 6-bobdagi <code>sudo -u</code> bilan interaktiv login ochmasdan, aynan shu <code>user</code> huquqida <code>file</code>ni o‘qib bo‘lishini sinash mumkin.</p>
+<h2>11.7 Loglar qayerdan keladi?</h2>
+<p><code>program</code> ishlayotganda turli <code>log message</code>lar chiqarishi mumkin. <code>systemd-journald</code> har xil <code>service process</code>larining <code>stdout</code>, <code>stderr</code> va tizim <code>log</code> xabarlarini yig‘ib, ikkilik formatda saqlaydi. <code>journalctl</code> shu <code>journal log</code>larni ko‘rish va qidirish uchun ishlatiladi.</p>
+<pre class="bash"><code>curl -i http://127.0.0.1:8081/
+sudo journalctl -u jdu-web.service --no-pager -n 20</code></pre>
+<p><code>-u</code> natijani belgilangan <code>unit</code> bilan cheklaydi, <code>-n 20</code> oxirgi 20 yozuvni ko‘rsatadi. <code>--no-pager</code> qo‘shimcha ko‘rish oynasini ochmaydi. Veb-<code>server</code> murojaatlarni yozadigan qilib tuzilgan bo‘lsa, <code>request</code>ga mos <code>log</code> satri qoladi. Uning mazmuni va umuman mavjudligi <code>program</code>ning tuzilishi va sozlamasiga bog‘liq.</p>
+<h2>11.8 Web service requestga qanday javob beradi?</h2>
+<p>Veb-<code>service</code> misolida sozlama, bajarish, aloqa, javob va <code>log</code> quyidagicha bog‘lanadi.</p>
+<pre class="text"><code>Unit file → systemd → service processi
+                         ↓ kernel socketidan foydalanadi
+                 Listening socket (IP address va port)
+                         ↓ client ulanadi va request yuboradi
+                 Service processi requestni qayta ishlaydi
+                    ├─ HTTP response qaytaradi
+                    └─ kerak bo‘lsa log yozadi</code></pre>
+<p><code>unit file</code> ishga tushish tartibini belgilaydi, lekin aloqa mazmunini <code>service process</code>i qayta ishlaydi. Kutish <code>socket</code>i ulanish nuqtasidir. HTTP <code>response</code> <code>program</code> <code>request</code>ni qayta ishlaganining natijasi. <code>log</code> esa amal yoki xatoni keyin bilish uchun yozuvdir. <code>systemctl</code> <code>service</code> holatini, <code>ss</code> <code>socket</code>ni, <code>curl</code> HTTP javobini, <code>journalctl</code> yig‘ilgan <code>log</code>ni ko‘rsatadi. Ular bitta hodisaning turli nomlari emas.</p>
+<h2>Bob yakunidagi savollar</h2>
+<h3>1-savol</h3>
+<p>Service active bo‘lsa ham HTTP orqali kutilgan javob kelmasligiga ikki sabab keltiring.</p>
+<h3>2-savol</h3>
+<p><code>127.0.0.1:8081</code> va <code>0.0.0.0:8081</code> kutish manzillari tashqi tarmoqdan ulanish nuqtayi nazaridan qanday farqlanadi?</p>
+<h3>3-savol</h3>
+<p>Nima uchun <code>ss</code> chiqishidagi process PIDi systemd Main PIDi bilan solishtiriladi?</p>
+<details class="answers"><summary>Bob yakunidagi javoblar</summary><h3>1-savol</h3>
+<p><strong>Javob:</strong> Masalan, <code>server program</code>i boshqa manzil yoki <code>port</code>da kutayotgan bo‘lishi mumkin. Yoki <code>service user</code> kontent <code>file</code>ini o‘qiy olmagani sababli <code>request</code>ni to‘g‘ri bajara olmaydi.</p>
+<h3>2-savol</h3>
+<p><strong>Javob:</strong> <code>127.0.0.1:8081</code> faqat shu <code>host</code> ichidagi ulanishlarni qabul qiladi. <code>0.0.0.0:8081</code> shu <code>host</code>ning barcha mahalliy IPv4 manzillarida kutadi. Lekin tashqi tarmoqdan haqiqiy yetib kelish <code>firewall</code> va tarmoq tuzilishiga ham bog‘liq.</p>
+<h3>3-savol</h3>
+<p><strong>Javob:</strong> Kutayotgan <code>socket</code>dan foydalanuvchi <code>process</code> aynan <code>systemd</code> kerakli <code>service</code> sifatida boshqarayotgan <code>process</code> ekanini tekshirish uchun. Bir nechta <code>process</code>li <code>service</code>da kutayotgan PID Main PIDdan farq qilishi ham mumkin.</p>
+</details><h2>Foydalanilgan manbalar</h2>
+<ul>
+<li>Linux man-pages, <a href="https://man7.org/linux/man-pages/man7/socket.7.html" rel="noreferrer" target="_blank">socket(7)</a> (2026-09-18 kuni tekshirilgan)</li>
+<li>Linux man-pages, <a href="https://www.man7.org/linux/man-pages/man2/connect.2.html" rel="noreferrer" target="_blank">connect(2)</a> (2026-09-24 kuni tekshirilgan)</li>
+<li>curl, <a href="https://curl.se/docs/manpage.html" rel="noreferrer" target="_blank">How to use curl</a> (2026-09-24 kuni tekshirilgan)</li>
+<li>Ubuntu 24.04 amaliy muhitidagi <code>man ss</code>, <code>man curl</code>, <code>man journalctl</code> (nashrdan oldin tekshiriladi)</li>
+<li>Ochiq Lab v1.0.0dagi P5/M5 <code>program</code>, <code>unit</code> va <code>checker</code> (Labga xos qiymatlar uchun asosiy manba)</li>
+</ul>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-m4.html"><small>← Oldingi sahifa</small>M4 systemd service</a><a class="button primary" rel="next" href="uz-p5.html"><small>Keyingi sahifa →</small>P5 Port, socket, HTTP, journal</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

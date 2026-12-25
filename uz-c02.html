@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>2-bob. Unixdan hozirgi operatsion tizimlargacha · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c02.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-c02.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c02.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details open><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html" aria-current="page"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C2 · Darslik</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/textbook/02-unix-linux-os-history.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>2-bob. Unixdan hozirgi operatsion tizimlargacha</h1>
+<h2>Nima uchun tarixni o‘rganamiz?</h2>
+<p>Maqsad sanalarni yodlash emas. Linux, macOS va Windowsda nima sababdan ayrim atamalar o‘xshash, ayrim <code>command</code>lar esa boshqacha ekanini tushunish muhim. Shuningdek, “Linux Unixning asl kodini bevosita meros qilib olgan”, “macOS Linuxning bir turi”, “Windows ham Unixdan kelib chiqqan” kabi noto‘g‘ri tasavvurlardan qochish kerak.</p>
+<h2>2.1 Unix ilgari surgan g‘oyalar</h2>
+<p>Unix ustida ishlash 1969-yilda Bell Labsda boshlandi. Keyingi rivojlanish jarayonida u iyerarxik <code>file system</code>, <code>process</code>, bir nechta <code>user</code> bilan ishlash va kichik vositalarni birlashtirish kabi g‘oyalarni ommalashtirdi. Bu g‘oyalar hozirgi <code>OS</code>larda ham uchraydi.</p>
+<p><a href="assets/historical/dec-pdp-7-computergeek7066-cc-by-sa-4.0.jpg"><img src="assets/historical/dec-pdp-7-computergeek7066-cc-by-sa-4.0.jpg" alt="Dastlabki Unix ishlab chiqilgan DEC PDP-7 rusumidagi saqlanib qolgan kompyuter" loading="lazy"></a></p>
+<p><strong>2-1-foto. Dastlabki Unix ishlab chiqilgan DEC PDP-7 rusumidagi saqlanib qolgan kompyuter. 2018-yilda AQShdagi muzeyda suratga olingan. Surat muallifi: ComputerGeek7066, <a href="https://commons.wikimedia.org/wiki/File:DEC_PDP-7.jpg" rel="noreferrer" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer" target="_blank">CC BY-SA 4.0</a> (o‘zgartirilmagan).</strong></p>
+<p>Bu surat o‘sha davrda Bell Labsda ishlatilgan aynan shu qurilmaga tegishli emas. PDP-7 1960-yillarda ishlab chiqarilgan kompyuter turi bo‘lib, dastlabki Unix shu turdagi qurilmada ishlagan.</p>
+<p>Ushbu kitobdagi amallar bilan bog‘liqlikni ko‘rish oson: <code>file</code>larni <code>directory</code>lar iyerarxiyasida saqlash; <code>program</code>ni <code>process</code> sifatida kuzatish; <code>user</code> va <code>group</code> orqali huquqlarni ajratish; <code>grep</code> natijasini boshqa <code>command</code> yoki <code>file</code>ga uzatish. Bular Unixga o‘xshash tizimlarda uzoq vaqt shakllangan ishlash usullaridir.</p>
+<p>“Unix” bitta <code>command</code> to‘plamining nomi emas. Tarixiy Unixdan ta’sirlangan barcha tizimlar bir xil manba kodiga yoki rasmiy UNIX savdo belgisi sertifikatiga ega degani ham emas. Odatda Unixga o‘xshash tuzilish va <code>interface</code>ga ega tizimlar <strong>Unix-like</strong> deb ataladi. Rasmiy sertifikatlash masalasini texnik g‘oyalarning o‘xshashligidan ajratib tushunish kerak.</p>
+<h2>2.2 GNU va erkin Unixga mos muhit</h2>
+<p>GNU Project 1983-yilda e’lon qilingan. Uning maqsadi Unix bilan mos, erkin foydalaniladigan dasturiy tizim yaratish edi. Loyiha doirasida <code>shell</code>, kompilyator va asosiy yordamchi <code>program</code>lar ishlab chiqildi. Hozirgi ko‘plab Linux <code>distribution</code>larida Linux <code>kernel</code>i bilan birga GNU vositalari va boshqa ko‘plab <code>program</code>lar ishlaydi.</p>
+<p><strong><code>shell</code></strong> — foydalanuvchi kiritgan matnni o‘qiydigan, uni <code>command</code> sifatida talqin qiladigan va kerakli <code>program</code>ni ishga tushiradigan <code>user space</code> <code>program</code>i. <code>shell</code> faqat bitta <code>command</code>ni boshlash bilan cheklanmaydi. U argumentlarni ajratadi, kirish va chiqishni qayta yo‘naltiradi, <code>pipe</code>larni ulaydi, muhit o‘zgaruvchilarini kengaytiradi va bir nechta <code>command</code>dan iborat skriptni ketma-ket bajaradi. Shunday qilib, <code>shell</code> foydalanuvchi bilan ko‘plab <code>command</code>lar o‘rtasidagi ishni tashkil qiladi.</p>
+<p><strong>Bash</strong> — GNU Project ishlab chiqadigan <code>shell</code>lardan biri. Nomi “Bourne-Again Shell” iborasidan kelib chiqqan. Bash Linux <code>kernel</code>i ham, <code>terminal</code> oynasi ham emas. Ubuntu <code>terminal</code>iga kiritilgan matnni Bash talqin qiladi va <code>ls</code> yoki <code>cp</code> kabi <code>program</code>larni ishga tushiradi. <code>cd</code> kabi <code>shell</code>ning o‘z holatini o‘zgartiradigan amal esa Bash ichiga o‘rnatilgan <code>command</code> sifatida bajariladi. <code>terminal</code>, <code>shell</code> va <code>command</code> farqi 3-bobda batafsil o‘rganiladi.</p>
+<p>Bu yerda asosiy fikr: <code>kernel</code>ning o‘zi talaba ishlata oladigan to‘liq tizim emas. Masalan, Bash <code>shell</code> vazifasini bajaradi, GNU coreutils esa <code>ls</code> va <code>cp</code> kabi asosiy <code>command</code>larni beradi. Bundan tashqari, <code>package</code> boshqaruvchisi, <code>systemd</code>, kutubxonalar, sozlama <code>file</code>lari va turli ilovalar birlashgandagina amalda foydalaniladigan tizim hosil bo‘ladi.</p>
+<h2>2.3 Linux — mustaqil yaratilgan kernel</h2>
+<p>Linux <code>kernel</code>ini yaratish 1991-yilda boshlandi. Uning maqsadi Unixga o‘xshash imkoniyat va <code>interface</code>larni taqdim etish edi. Lekin Linux tarixiy Unixning manba kodidan bevosita ajralib chiqqan tarmoq emas. Shuning uchun <code>OS</code>lar kelib chiqishi chizmasida Unixdan Linuxga “manba kodi meros bo‘lgan” degan uzluksiz chiziq tortish noto‘g‘ri. G‘oyaviy ta’sir yoki moslik maqsadini uzilgan chiziq bilan ifodalash to‘g‘riroq.</p>
+<p>Linux <code>kernel</code>i <code>process</code>, xotira, <code>file system</code>, qurilmalar va tarmoq kabi quyi <code>layer</code>larni boshqaradi. Ubuntu esa Linux <code>kernel</code>ini ko‘plab <code>user space</code> vositalari, <code>package</code>lar, boshlang‘ich sozlamalar va chiqarilish siyosati bilan birlashtirgan <code>distribution</code>dir.</p>
+<p>Windows NT oilasi esa Unixdan ajralib chiqqan <code>OS</code> emas. U Unixga o‘xshash tizimlardan boshqa yo‘nalishda ishlab chiqilgan. Windowsdagi <code>cmd.exe</code> va PowerShell ham <code>shell</code>, lekin ularning sintaksisi, ichki <code>command</code>lari, <code>path</code> yozilishi va boshqarish usuli Bashdan farq qiladi. Nomi o‘xshash <code>command</code>lar yoki bir nechta <code>OS</code>da ishlaydigan tashqi <code>program</code>lar mavjud. Shunga qaramay, Unixga o‘xshash tizimdagi har bir <code>command</code> Windowsda aynan shu tarzda ishlaydi deb hisoblamang. Bash Linuxning o‘zi emas; u Linux va macOS kabi tizimlarda foydalanish mumkin bo‘lgan <code>shell</code>lardan biridir.</p>
+<p><a href="assets/figures/uz/fig03-os-history-map.svg"><img src="assets/figures/uz/fig03-os-history-map.svg" alt="Unix, GNU, Linux distributionlari, macOS va Windows o‘rtasidagi munosabat" loading="lazy"></a></p>
+<p><strong>2-1-rasm. Unix-like va Unixga mos tizimlar Windows NT oilasidan alohida yo‘nalishdir; ularning commandlari bir-biriga to‘liq mos deb bo‘lmaydi.</strong> Linux Unixga o‘xshash <code>interface</code>larga ega mustaqil ishlanma, macOS esa Linuxdan kelib chiqmagan.</p>
+<h2>2.4 Distribution tanlaydi va birlashtiradi</h2>
+<p>Linux <code>kernel</code>idan foydalanadigan Ubuntu, Debian, Fedora va boshqa <code>distribution</code>lar bor. Har bir <code>distribution</code> qaysi dasturiy ta’minotni qo‘shish, <code>package</code> formati, yangilash siyosati, boshlang‘ich sozlamalar va qo‘llab-quvvatlash muddatini o‘zi belgilaydi.</p>
+<p>Ushbu kursda amaliy muhit Ubuntu Server 24.04 LTS bilan bir xil qilinadi. Boshqa <code>distribution</code>larda ham <code>ls</code> yoki <code>grep</code> ishlashi mumkin. Lekin <code>package</code>larni boshqarish <code>command</code>lari, sozlama <code>file</code>larining joyi, xavfsizlik funksiyalari va <code>service</code>larning boshlang‘ich sozlamalari farqlanishi mumkin. Red Hat/RHEL uchun yozilgan ko‘rsatmani tekshirmasdan Ubuntuga qo‘llamang.</p>
+<p><a href="assets/figures/uz/fig04-linux-distribution-stack.svg"><img src="assets/figures/uz/fig04-linux-distribution-stack.svg" alt="Linux kerneldan Ubuntu tizimi qanday tuzilishi" loading="lazy"></a></p>
+<p><strong>2-2-rasm. Distribution Linux kernel, kutubxonalar, asosiy commandlar, tizim boshqaruvi, packagelar va ilovalarni birlashtiradi.</strong> Bu tuzilma Ubuntu va Linuxni to‘liq sinonim deb hisoblamaslikka yordam beradi.</p>
+<h2>2.5 macOSning asosi — Darwin</h2>
+<p>Hozirgi macOSning asosida Darwin turadi. Apple rasmiy hujjatlarida Darwin Mach, BSD va Apple yaratgan texnologiyalardan tuzilgani aytiladi. BSDdan kelgan <code>process</code> modeli, <code>permission</code> tizimi va tarmoq funksiyalari tufayli <code>terminal</code>da Unixga o‘xshash <code>command</code> hamda <code>path</code>lardan foydalanish mumkin.</p>
+<p>Ammo macOS Linux <code>distribution</code>i emas. Uning markazida Linux <code>kernel</code>i ishlamaydi. macOS shuningdek o‘z GUI tizimi va Applega xos dasturiy platformalarni ham o‘z ichiga oladi; ular Darwinning o‘zidan iborat emas. Qadimgi Classic Mac OS bilan Mac OS Xdan boshlangan Darwin asosidagi tizimni ham bir-biridan farqlash kerak.</p>
+<h2>2.6 Windowsni alohida yo‘nalish sifatida tushunish</h2>
+<p>Dastlabki oddiy foydalanuvchilarga mo‘ljallangan Windows turlarida MS-DOSga asoslangan yo‘nalish bo‘lgan (masalan, Windows 95/98). Hozirgi Windowsga bevosita olib kelgan Windows NT oilasi esa ulardan alohida, yangi tizim sifatida ishlab chiqilgan. Windows 2000, XP va bugungi Windowsni Unixdan kelib chiqqan oddiy shoxcha sifatida tasvirlash noto‘g‘ri.</p>
+<p>Windowsda ham <code>kernel mode</code> va <code>user mode</code>, <code>process</code>, <code>file permission</code>, <code>service</code>, tarmoq <code>socket</code>i va CLI bor. Buning sababi — zamonaviy <code>OS</code>lar o‘xshash texnik muammolarni hal qilishi kerak. Bu Windows Unixning avlodi ekanini isbotlamaydi. PowerShelldan foydalanish yoki Windows Subsystem for Linux (WSL)ni ishga tushirish ham Windows <code>kernel</code>ining o‘zi Linuxga aylanganini anglatmaydi.</p>
+<h2>2.7 O‘xshashlik va farqlarni qanday ko‘ramiz?</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Mezoni</th>
+<th>Ubuntu/Linux oilasi</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Markaziy qism</td>
+<td>Linux <code>kernel</code>i</td>
+<td>Darwin (Mach, BSD va boshqalar)</td>
+<td>Windows NT oilasidagi <code>kernel</code></td>
+</tr>
+<tr class="even">
+<td>Odatdagi CLI</td>
+<td><code>shell</code> va Unixga o‘xshash vositalar</td>
+<td><code>shell</code> va BSD/Unix vositalari</td>
+<td>PowerShell, cmd va boshqalar</td>
+</tr>
+<tr class="odd">
+<td><code>path</code> misoli</td>
+<td><code>/home/user</code></td>
+<td><code>/Users/user</code></td>
+<td><code>C:\Users\user</code></td>
+</tr>
+<tr class="even">
+<td>Dastur o‘rnatish</td>
+<td><code>distribution</code>ning <code>package</code> boshqaruvi</td>
+<td>App Store, o‘rnatuvchi, <code>package</code> boshqaruv vositalari</td>
+<td>Microsoft Store, o‘rnatuvchi, <code>package</code> boshqaruv vositalari</td>
+</tr>
+<tr class="odd">
+<td>Ushbu kursdagi o‘rni</td>
+<td>Amaliy mashg‘ulot muhiti</td>
+<td>Taqqoslash uchun</td>
+<td>Taqqoslash uchun</td>
+</tr>
+</tbody>
+</table>
+</div><p>Bir xil maqsadga xizmat qiladigan funksiya ham turli <code>OS</code>larda boshqa <code>command</code> nomi, boshlang‘ich sozlama yoki <code>permission</code> xatti-harakatiga ega bo‘lishi mumkin. Bu kursda Ubuntu orqali <code>OS</code>ning asosiy tamoyillari o‘rganiladi. Keyin boshqa <code>OS</code>ga o‘tganda “aynan shu <code>command</code>ni qayerdan topaman?” deb emas, “shu vazifani qaysi funksiya yoki mexanizm bajaradi?” deb izlash muhim.</p>
+<h2>Bob yakunidagi savollar</h2>
+<h3>1-savol. “Kernel” va “distribution” atamalaridan foydalanib, Linux bilan Ubuntu farqini tushuntiring.</h3>
+<h3>2-savol. Shell nima? Bash misolida tushuntiring.</h3>
+<h3>3-savol. Nima uchun macOSni Linux distributioni deb bo‘lmaydi?</h3>
+<h3>4-savol. Windowsda ham process va permission borligi uning Unixdan bevosita kelib chiqqanini isbotlaydimi? Sababini ayting.</h3>
+<details class="answers"><summary>Bob yakunidagi javoblar</summary><h3>1-savol</h3>
+<p><strong>Javob:</strong> Linux — <code>process</code>, xotira va qurilmalarni boshqaradigan <code>kernel</code>. Ubuntu — Linux <code>kernel</code>ini GNU vositalari, <code>shell</code>, kutubxonalar, <code>package</code> boshqaruvi va sozlamalar bilan birlashtirgan Linux <code>distribution</code>i.</p>
+<h3>2-savol</h3>
+<p><strong>Javob:</strong> <code>shell</code> foydalanuvchi yozgan matnni <code>command</code> sifatida talqin qiladigan <code>user space</code> <code>program</code>idir. U <code>program</code>ni ishga tushiradi, argumentlarni uzatadi, kirish-chiqishni qayta yo‘naltiradi, <code>pipe</code> va o‘zgaruvchilar bilan ishlaydi, skriptlarni bajaradi. Bash GNU Project ishlab chiqadigan <code>shell</code>lardan biri; u Linux <code>kernel</code>i emas.</p>
+<h3>3-savol</h3>
+<p><strong>Javob:</strong> macOS Darwin asosida qurilgan. Uning markazida Mach va BSDdan kelgan texnologiyalar bor, Linux <code>kernel</code>i emas. Shuning uchun u Linux <code>distribution</code>i hisoblanmaydi.</p>
+<h3>4-savol</h3>
+<p><strong>Javob:</strong> Yo‘q. <code>process</code> va <code>permission</code> zamonaviy <code>OS</code>larga umumiy zarur funksiyalardir. Windows NT oilasi Unix-like tizimlardan alohida yo‘nalishda rivojlangan. <code>cmd.exe</code> va PowerShell sintaksisi, <code>command</code>lari, <code>path</code>lari va boshqarish usullari Bashga asoslangan Unix-like muhitdan farqlanadi.</p>
+</details><h2>Foydalanilgan manbalar</h2>
+<ul>
+<li>Dennis M. Ritchie, <a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html" rel="noreferrer" target="_blank">The Evolution of the Unix Time-sharing System</a> (2026-09-18 kuni tekshirilgan)</li>
+<li>Bell Labs, <a href="https://archive.computerhistory.org/resources/access/text/2022/08/102804421-05-01-acc.pdf" rel="noreferrer" target="_blank">A history of computing at Bell Research Laboratories (1937-1975)</a> (2026-09-24 kuni tekshirilgan; dastlabki Unix va PDP-7 munosabati)</li>
+<li>Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:DEC_PDP-7.jpg" rel="noreferrer" target="_blank">DEC PDP-7.jpg</a> (2026-09-24 kuni tekshirilgan; ComputerGeek7066 surati, CC BY-SA 4.0; saqlangan kompyuter 2018-yilda suratga olingan)</li>
+<li>GNU Project, <a href="https://www.gnu.org/gnu/initial-announcement.en.html" rel="noreferrer" target="_blank">Initial Announcement</a> (2026-09-18 kuni tekshirilgan)</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html" rel="noreferrer" target="_blank">What is a shell?</a> (2026-09-21 kuni tekshirilgan)</li>
+<li>GNU Project, <a href="https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html" rel="noreferrer" target="_blank">What is Bash?</a> (2026-09-21 kuni tekshirilgan)</li>
+<li>Linux Kernel Documentation, <a href="https://cdn.kernel.org/doc/html/latest/process/1.Intro.html" rel="noreferrer" target="_blank">Introduction</a> (2026-09-18 kuni tekshirilgan)</li>
+<li>Apple, <a href="https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html" rel="noreferrer" target="_blank">Kernel Architecture Overview</a> (2026-09-18 kuni tekshirilgan; eski arxiv hujjati faqat tarix va tuzilish uchun)</li>
+<li>Microsoft, <a href="https://learn.microsoft.com/en-us/sysinternals/resources/archive/v02n03" rel="noreferrer" target="_blank">Windows NT Build History</a> (2026-09-18 kuni tekshirilgan; tarixiy manba)</li>
+<li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" rel="noreferrer" target="_blank">Windows commands</a> (2026-09-21 kuni tekshirilgan)</li>
+</ul>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-c01.html"><small>← Oldingi sahifa</small>C1 Kompyuter va operatsion tizim</a><a class="button primary" rel="next" href="uz-c03.html"><small>Keyingi sahifa →</small>C3 GUI, CLI, terminal va shell</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

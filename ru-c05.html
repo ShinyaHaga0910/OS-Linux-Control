@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 5. Работа с текстом и потоками ввода-вывода · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c05.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c05.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c05.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details open><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html" aria-current="page"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C5 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/05-text-and-streams.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 5. Работа с текстом и потоками ввода-вывода</h1>
+<h2>5.1 Почему настройки и журналы часто текстовые</h2>
+<p>В Ubuntu и других системах Linux многие настройки и журналы хранятся как обычный текст. Его удобно читать, сравнивать и искать без специальной графической программы, а также передавать другим командам для обработки. Но не все настройки и журналы — простые текстовые файлы. Например, системный журнал systemd хранится в двоичном формате и просматривается специальной командой.</p>
+<h2>5.2 Стандартный ввод, вывод и поток ошибок</h2>
+<p>У каждого процесса есть три базовых <strong>потока</strong> данных: <strong>стандартный ввод (stdin)</strong>, <strong>стандартный вывод (stdout)</strong> и <strong>стандартный поток ошибок (stderr)</strong>.</p>
+<ul>
+<li><strong>stdin</strong> принимает обычные входные данные, например с клавиатуры или из вывода предыдущей команды (файловый дескриптор 0).</li>
+<li><strong>stdout</strong> передаёт обычный результат на экран терминала, в следующую команду или в файл (дескриптор 1).</li>
+<li><strong>stderr</strong> передаёт ошибки и предупреждения отдельно от обычного результата (дескриптор 2).</li>
+</ul>
+<p><a href="assets/figures/ru/fig08-standard-streams.svg"><img src="assets/figures/ru/fig08-standard-streams.svg" alt="Связь stdin, stdout, stderr, файла и конвейера" loading="lazy"></a></p>
+<p><strong>Рисунок 5-1. Три стандартных потока программы.</strong> <code>&gt;</code> обычно направляет stdout в файл, а <code>|</code> соединяет stdout команды слева со stdin команды справа.</p>
+<p>Если выполнить <code>cat incident.log</code>, файл станет источником данных, а экран терминала — местом показа stdout. Не сам файл «перелетает» в терминал: процесс <code>cat</code> читает его содержимое и записывает прочитанный текст в stdout.</p>
+<h2>5.3 <code>grep</code> выбирает нужные строки</h2>
+<pre class="bash"><code>grep 'ERROR' incident.log</code></pre>
+<p><code>grep</code> просматривает входные данные построчно и выводит в stdout целые строки, совпавшие с заданным шаблоном.</p>
+<pre class="bash"><code>grep -F 'ERROR' incident.log</code></pre>
+<p>Параметр <code>-F</code> рассматривает шаблон как буквальную строку, а не регулярное выражение. Для простого слова <code>ERROR</code> результат часто совпадает, но <code>-F</code> полезен, когда нужно найти специальные символы без экранирования.</p>
+<p><code>grep -n</code> добавляет перед найденной строкой её номер. Если в другой файл нужны только исходные строки, не добавляйте <code>-n</code>.</p>
+<p>Важен и код завершения: обычно <code>0</code> означает найденное совпадение, <code>1</code> — отсутствие совпадений, <code>2</code> — ошибку выполнения, например отсутствующий файл. Когда вывод пуст, код помогает отличить «строки нет» от «ошиблись в имени файла».</p>
+<h2>5.4 <code>tail</code> читает конец файла</h2>
+<pre class="bash"><code>tail -n 5 incident.log</code></pre>
+<p><code>tail -n 5</code> выводит последние пять строк в исходном порядке. Здесь <code>-n</code> задаёт число строк, а у <code>grep -n</code> добавляет номера строк: значение одной буквы зависит от команды. Проверяйте параметры по руководству, а не запоминайте их без контекста.</p>
+<p><code>tail -f</code> непрерывно показывает новые строки, добавляемые в файл. Остановить наблюдение можно через <code>Ctrl+C</code>.</p>
+<h2>5.5 Сохранение результата перенаправлением</h2>
+<pre class="bash"><code>grep 'ERROR' incident.log &gt; errors.txt
+tail -n 5 incident.log &gt; recent.txt</code></pre>
+<p><code>&gt;</code> — механизм оболочки, переключающий stdout команды на файл. Если файл справа уже существует, оболочка <strong>до запуска команды</strong> обнуляет его размер, после чего запись идёт поверх прежнего содержимого. Если в качестве входного и выходного файла указать один и тот же файл, данные могут исчезнуть до их чтения.</p>
+<pre class="bash"><code># Опасный пример. Не выполняйте его.
+grep 'ERROR' incident.log &gt; incident.log</code></pre>
+<p><code>&gt;&gt;</code> добавляет данные в конец файла. При повторных запусках одинаковые строки будут накапливаться. Если каждый раз нужно заново создать файл с тем же содержимым, используют <code>&gt;</code>.</p>
+<p>Поток stderr обычно не попадает в файл при простом <code>&gt;</code>. Оператор <code>2&gt;</code> направляет stderr в отдельный файл.</p>
+<h2>5.6 Конвейер передаёт данные без промежуточного файла</h2>
+<pre class="bash"><code>grep 'ERROR' incident.log | tail -n 5</code></pre>
+<p><code>|</code> соединяет stdout команды слева непосредственно со stdin команды справа. Результат можно отфильтровать без промежуточного файла на диске. Однако stderr левой команды обычно не передаётся через этот конвейер.</p>
+<p>При стандартных настройках Bash код завершения всего конвейера равен коду последней команды. Поэтому ошибка слева может остаться незаметной, если команда справа завершилась успешно. В строгих автоматических сценариях рассматривают <code>set -o pipefail</code>.</p>
+<h2>5.7 Кавычки, переменные и подстановка команд</h2>
+<p>До запуска команды оболочка обрабатывает и разворачивает введённый текст.</p>
+<pre class="bash"><code>name='incident.log'
+printf '%s\n' "$name"</code></pre>
+<ul>
+<li><strong>Одинарные кавычки <code>'...'</code></strong> сохраняют внутренний текст почти буквально; переменная <code>$HOME</code> не подставляется.</li>
+<li><strong>Двойные кавычки <code>"..."</code></strong> удерживают текст с пробелами как один аргумент, но позволяют подставлять переменные и результат <code>$(...)</code>.</li>
+<li><strong>Без кавычек</strong> содержимое переменной может неожиданно разделиться по пробелам или развернуться как шаблон имён файлов. Обычно пишите <code>"$name"</code>.</li>
+</ul>
+<p><strong>Подстановка команды</strong> <code>$(command)</code> запускает команду и вставляет текст её stdout в данную позицию.</p>
+<pre class="bash"><code>current_user="$(id -un)"
+printf 'USER=%s\n' "$current_user"</code></pre>
+<h2>5.8 <code>&amp;&amp;</code> продолжает работу только после успеха</h2>
+<pre class="bash"><code>cd /var/log &amp;&amp; pwd</code></pre>
+<p>Правая команда после <code>&amp;&amp;</code> выполняется только при коде завершения <code>0</code> у левой. Это помогает не редактировать и не удалять файлы в неправильном месте после неудачного перехода в каталог. Но слишком длинная цепочка в одной строке затрудняет поиск этапа, на котором произошла ошибка.</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1. Кто открывает <code>errors.txt</code> в команде <code>grep ERROR incident.log &gt; errors.txt</code> — <code>grep</code> или оболочка?</h3>
+<h3>Вопрос 2. Чем отличаются <code>&gt;</code> и <code>&gt;&gt;</code> и каковы последствия ошибки?</h3>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> оболочка. Она открывает <code>errors.txt</code>, соединяет файл со стандартным выводом <code>grep</code> и затем запускает <code>grep</code>.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> <code>&gt;</code> перезаписывает файл, <code>&gt;&gt;</code> дописывает в конец. Ошибочный <code>&gt;</code> уничтожает прежнее содержимое; повторный ошибочный <code>&gt;&gt;</code> создаёт дублирующиеся строки.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Руководства <code>man grep</code>, <code>man tail</code>, <code>man bash</code> в Ubuntu 24.04 (версии проверяются в рабочей системе при подготовке).</li>
+<li>GNU Bash Reference Manual (получение текста через веб 2026-09-18 завершилось по тайм-ауту; первичная проверка проводится по локальному руководству).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-c04.html"><small>← Предыдущая страница</small>C4 Файлы, каталоги, пути и редактирование</a><a class="button primary" rel="next" href="ru-p1.html"><small>Следующая страница →</small>P1 Оболочка, путь, файл и текст</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Ubuntu va OS asoslari: atamalar va commandlar jadvali · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-reference.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-reference.html" lang="ru" hreflang="ru">Русский</a><a href="ja-reference.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details open><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html" aria-current="page"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>REF · Lug‘at</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/reference.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>Ubuntu va OS asoslari: atamalar va commandlar jadvali</h1>
+<p>Qamrov: Ubuntu Server 24.04 LTS / ochiq Lab v1.0.0. Bu yodlash uchun jadval emas. Maqsadga mos <code>command</code>ni toping, kerakli <code>option</code> va tekshirish usulini kitobdan qayta o‘qing.</p>
+<h2>Atamalar</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Atama</th>
+<th>O‘zbekcha izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OS (operating system)</td>
+<td>Apparat qismlarini boshqarib, <code>process</code>, <code>file</code>, kirish nazorati va aloqa kabi umumiy imkoniyatlarni beradigan asosiy tizim.</td>
+</tr>
+<tr class="even">
+<td><code>kernel</code></td>
+<td>Ishlayotgan <code>OS</code>ning markazi; CPU, xotira, qurilma, <code>process</code>, <code>file</code> va tarmoqni boshqaradi.</td>
+</tr>
+<tr class="odd">
+<td><code>user space</code></td>
+<td><code>shell</code>, <code>command</code> va <code>service</code> kabi odatdagi <code>program</code>lar <code>kernel</code>dan ajratilgan holda ishlaydigan makon.</td>
+</tr>
+<tr class="even">
+<td><code>distribution</code></td>
+<td>Linux <code>kernel</code>i, vositalar, <code>package</code>lar, boshlang‘ich sozlamalar va yangilash siyosati birlashtirilgan tizim. Ubuntu bunga misol.</td>
+</tr>
+<tr class="odd">
+<td>CLI (command-line interface)</td>
+<td>Ko‘rsatma va natija matn orqali almashiladigan boshqarish usuli.</td>
+</tr>
+<tr class="even">
+<td><code>terminal</code></td>
+<td>Matn kiritish va natijani ko‘rsatish oynasi yoki interaktiv ulanish muhiti.</td>
+</tr>
+<tr class="odd">
+<td><code>shell</code></td>
+<td>Kiritilgan matnni talqin qilib <code>command</code>ni bajaradigan <code>program</code>. Bu muhitda asosan Bash ishlatiladi.</td>
+</tr>
+<tr class="even">
+<td><code>file</code></td>
+<td>Mazmuni va <code>metadata</code>si bo‘lgan asosiy saqlash birligi.</td>
+</tr>
+<tr class="odd">
+<td><code>directory</code></td>
+<td><code>file</code> va boshqa <code>directory</code> nomlarini obyektlarga bog‘lab, iyerarxiya hosil qiladigan maxsus <code>file</code>.</td>
+</tr>
+<tr class="even">
+<td><code>path</code></td>
+<td><code>directory</code>lar iyerarxiyasidan o‘tib obyekt manzilini bildiradigan matn.</td>
+</tr>
+<tr class="odd">
+<td><code>owner</code></td>
+<td><code>file</code> yoki <code>directory</code> <code>metadata</code>sida egasi sifatida yozilgan <code>user</code>.</td>
+</tr>
+<tr class="even">
+<td><code>primary group</code></td>
+<td>Har bir <code>user</code>ga bitta asosiy a’zolik sifatida biriktiriladigan <code>group</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>supplementary group</code></td>
+<td>Umumiy resurslardan foydalanish kabi maqsadlar uchun qo‘shimcha a’zolik.</td>
+</tr>
+<tr class="even">
+<td><code>permission</code></td>
+<td><code>owner</code>, <code>group</code> va <code>others</code> uchun o‘qish (<code>r</code>), yozish (<code>w</code>), bajarish (<code>x</code>) huquqlari.</td>
+</tr>
+<tr class="odd">
+<td><code>program</code></td>
+<td>Saqlash qurilmasidagi bajariladigan ko‘rsatmalar va tegishli <code>file</code>lar.</td>
+</tr>
+<tr class="even">
+<td><code>process</code></td>
+<td>Xotiraga yuklanib bajarilayotgan <code>program</code>; o‘z PIDi va bajarish huquqlariga ega.</td>
+</tr>
+<tr class="odd">
+<td><code>package</code></td>
+<td>Dastur <code>file</code>lari, versiya, bog‘liqlik va o‘rnatish tartibini jamlaydigan tarqatish birligi.</td>
+</tr>
+<tr class="even">
+<td><code>service</code></td>
+<td>Tizim boshqaradigan, fonda davomli imkoniyat beradigan <code>program</code> va uning boshqaruv birligi.</td>
+</tr>
+<tr class="odd">
+<td><code>unit</code></td>
+<td><code>systemd</code> <code>service</code> va boshqa resurslarni boshqaradigan sozlama birligi.</td>
+</tr>
+<tr class="even">
+<td><code>socket</code></td>
+<td><code>process</code> <code>kernel</code>ning tarmoq aloqasi imkoniyatidan foydalanadigan kirish-chiqish nuqtasi.</td>
+</tr>
+<tr class="odd">
+<td><code>listen</code></td>
+<td><code>socket</code> <code>client</code>ning ulanish <code>request</code>ini qabul qilishga tayyor holat.</td>
+</tr>
+<tr class="even">
+<td><code>loopback</code></td>
+<td>Aloqani o‘sha <code>host</code> ichiga qaytaradigan virtual tarmoq <code>interface</code>i; IPv4da <code>127.0.0.1</code> misol.</td>
+</tr>
+<tr class="odd">
+<td><code>port</code></td>
+<td>Bir <code>host</code> ichidagi turli aloqa nuqtalarini farqlaydigan raqam.</td>
+</tr>
+<tr class="even">
+<td><code>log</code></td>
+<td><code>program</code> yoki <code>OS</code> ishi, xatosi va holat o‘zgarishi haqidagi yozuv.</td>
+</tr>
+<tr class="odd">
+<td><code>local</code></td>
+<td>SSH/SCP ulanishi yoki uzatishini boshlaydigan muhit; bu mashqda AWS CloudShell.</td>
+</tr>
+<tr class="even">
+<td><code>remote</code></td>
+<td>SSH/SCP ulanishi yoki uzatilishi manzili; bu mashqda Ubuntu EC2.</td>
+</tr>
+<tr class="odd">
+<td><code>authentication</code></td>
+<td>Ulanayotgan tomon da’vo qilgan hisobning haqiqiy egasi ekanini tekshirish.</td>
+</tr>
+<tr class="even">
+<td><code>authorization</code></td>
+<td>Tekshirilgan tomon muayyan resurs bilan nima qila olishini hal qilish.</td>
+</tr>
+</tbody>
+</table>
+</div><h2>Bilish zarur bo‘lgan commandlar</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Maqsad</th>
+<th><code>command</code> va kerakli <code>option</code></th>
+<th>Xavf yoki noto‘g‘ri talqin</th>
+<th>Keyingi tekshiruv</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hozirgi joy</td>
+<td><code>pwd</code></td>
+<td>Faqat <code>prompt</code> matniga qarab joyni taxmin qilmang.</td>
+<td>Chiqqan <code>path</code>ni <code>hostname</code> va <code>user</code> bilan solishtiring.</td>
+</tr>
+<tr class="even">
+<td>Joyni o‘zgartirish</td>
+<td><code>cd PATH</code>, <code>cd ..</code>, <code>cd ~</code></td>
+<td><code>relative path</code> joriy <code>directory</code>ga bog‘liq.</td>
+<td><code>pwd</code></td>
+</tr>
+<tr class="odd">
+<td>Ro‘yxat</td>
+<td><code>ls -la</code>, <code>ls -ld DIR</code></td>
+<td><code>-l DIR</code> ichidagi obyektlarni, <code>-ld DIR</code> <code>directory</code>ning o‘zini ko‘rsatadi.</td>
+<td>Kerak bo‘lsa <code>stat</code> yoki <code>tree</code>.</td>
+</tr>
+<tr class="even">
+<td>Iyerarxiya</td>
+<td><code>tree PATH</code></td>
+<td>Tuzilishni ko‘rsatadi, lekin mazmun va <code>permission</code>ni to‘liq bermaydi.</td>
+<td><code>ls -l</code> bilan birga ishlating.</td>
+</tr>
+<tr class="odd">
+<td>Directory yaratish</td>
+<td><code>mkdir -p PATH</code></td>
+<td>Noto‘g‘ri iyerarxiyani yaratib qo‘ymang.</td>
+<td><code>tree</code>, <code>ls -ld</code></td>
+</tr>
+<tr class="even">
+<td>Nusxa olish</td>
+<td><code>cp SOURCE DEST</code></td>
+<td>Manba va manzil tartibini adashtirmang; eski <code>file</code> ustidan yozib qo‘yishingiz mumkin.</td>
+<td><code>cat</code>, <code>sha256sum</code></td>
+</tr>
+<tr class="odd">
+<td>Ko‘chirish yoki nomlash</td>
+<td><code>mv SOURCE DEST</code></td>
+<td>Manzildagi mavjud <code>file</code> ustidan yozish xavfi bor.</td>
+<td><code>ls</code></td>
+</tr>
+<tr class="even">
+<td>O‘chirish</td>
+<td><code>rm FILE</code></td>
+<td>GUI “savatchasi” yo‘q. Bu mashqda <code>rm -rf</code>ni ishlatmang.</td>
+<td>Oldin <code>pwd</code> va <code>ls</code> bilan maqsadni, keyin uning yo‘qligini tekshiring.</td>
+</tr>
+<tr class="odd">
+<td>Tahrirlash</td>
+<td><code>nano FILE</code></td>
+<td>To‘g‘ri <code>file</code>ni saqlaganingizni va saqlamasdan chiqib ketmaganingizni tekshiring.</td>
+<td><code>Ctrl+O</code>, <code>Enter</code>, <code>Ctrl+X</code>; keyin <code>cat</code>.</td>
+</tr>
+<tr class="even">
+<td>Mazmunni ko‘rish</td>
+<td><code>cat FILE</code>, <code>less FILE</code></td>
+<td>Ikkilik yoki juda katta <code>file</code>ni ehtiyotsiz <code>cat</code> qilmang.</td>
+<td><code>less</code>dan <code>q</code> bilan chiqing.</td>
+</tr>
+<tr class="odd">
+<td>Qidirish</td>
+<td><code>grep [-F] PATTERN FILE</code></td>
+<td><code>-n</code> satr raqamini qo‘shadi; talab qilinmasa ishlatmang.</td>
+<td>Mos satrlar va <code>exit status</code>ni ko‘ring.</td>
+</tr>
+<tr class="even">
+<td>Oxirgi satrlar</td>
+<td><code>tail -n N FILE</code></td>
+<td>Bu <code>-n</code> satrlar sonini bildiradi; <code>grep -n</code>dan farq qiladi.</td>
+<td>Satrlar soni va tartibini tekshiring.</td>
+</tr>
+<tr class="odd">
+<td>Chiqishni saqlash</td>
+<td><code>&gt;</code>, <code>&gt;&gt;</code></td>
+<td><code>&gt;</code> eskisini bo‘shatib, ustidan yozadi. Kirish <code>file</code>i bilan bir xil manzilni bermang.</td>
+<td><code>cat</code>, <code>wc -l</code></td>
+</tr>
+<tr class="even">
+<td>Commandlarni ulash</td>
+<td><code>|</code></td>
+<td>Faqat <code>stdout</code> uzatiladi; <code>stderr</code> odatda o‘tmaydi.</td>
+<td>Ulamasdan oldin har bir <code>command</code>ni alohida sinang.</td>
+</tr>
+<tr class="odd">
+<td>User/group</td>
+<td><code>id [USER]</code>, <code>groups [USER]</code></td>
+<td>Ro‘yxatdagi hisob bilan ochiq <code>session</code> huquqlarini farqlang.</td>
+<td>Yangi <code>session</code>da <code>id</code> bajaring.</td>
+</tr>
+<tr class="even">
+<td>Account ma’lumoti</td>
+<td><code>getent passwd USER</code>, <code>getent group GROUP</code></td>
+<td><code>group</code> ro‘yxatida uni <code>primary group</code> qilgan <code>user</code> ko‘rinmasligi mumkin.</td>
+<td><code>id USER</code> bilan tekshiring.</td>
+</tr>
+<tr class="odd">
+<td>Userni almashtirish</td>
+<td><code>sudo su - USER</code>, <code>exit</code></td>
+<td><code>shell</code>lar ichma-ich ochiladi; mashq hisoblarida <code>sudo</code> huquqi yo‘q.</td>
+<td>Har safar <code>id -un</code> va <code>pwd</code>.</td>
+</tr>
+<tr class="even">
+<td>Bitta commandni boshqa user sifatida bajarish</td>
+<td><code>sudo -u USER -- COMMAND</code></td>
+<td><code>root</code> uchun muvaffaqiyat maqsad <code>user</code> uchun ham ruxsat borligini isbotlamaydi.</td>
+<td>Darhol <code>echo $?</code>.</td>
+</tr>
+<tr class="odd">
+<td>Groupga qo‘shish</td>
+<td><code>usermod -aG GROUP USER</code></td>
+<td><code>-a</code>siz <code>-G</code> eski <code>supplementary group</code>lardan chiqarishi mumkin.</td>
+<td><code>id USER</code> va yangi <code>session</code>.</td>
+</tr>
+<tr class="even">
+<td>Groupdan chiqarish</td>
+<td><code>gpasswd -d USER GROUP</code></td>
+<td><code>user</code> va <code>group</code> argumentlari tartibini adashtirmang.</td>
+<td><code>id USER</code></td>
+</tr>
+<tr class="odd">
+<td>Egasi/groupni o‘zgartirish</td>
+<td><code>chown OWNER:GROUP PATH</code></td>
+<td><code>-R</code> bilan kutilmagan obyektlar ham o‘zgarishi mumkin.</td>
+<td><code>stat -c '%U:%G %a %n'</code></td>
+</tr>
+<tr class="even">
+<td>Modeni o‘zgartirish</td>
+<td><code>chmod MODE PATH</code></td>
+<td>O‘ylamasdan <code>777</code> qo‘ymang; <code>x</code> <code>file</code> va <code>directory</code>da turlicha.</td>
+<td><code>stat</code> va boshqa <code>user</code> nomidan <code>test</code>.</td>
+</tr>
+<tr class="odd">
+<td>Processlar ro‘yxati</td>
+<td><code>ps -e -o ...</code>, <code>ps -p PID -o ...</code></td>
+<td>Kitobdagi PID misolini aynan ko‘chirmang.</td>
+<td><code>user</code>, <code>command</code> nomi va PIDni solishtiring.</td>
+</tr>
+<tr class="even">
+<td>Signal yuborish</td>
+<td><code>kill -TERM PID</code></td>
+<td>PID o‘zgaruvchisi bo‘sh, <code>0</code>, manfiy yoki <code>1</code> emasligini tekshiring. PID uchun <code>pkill</code> ishlatmang.</td>
+<td><code>ps</code> yoki <code>service</code> holatida to‘xtaganini ko‘ring.</td>
+</tr>
+<tr class="odd">
+<td>Package ma’lumoti va o‘rnatish</td>
+<td><code>apt show NAME</code>, <code>sudo apt update</code>, <code>sudo apt install NAME</code></td>
+<td><code>apt update</code> ro‘yxatni, <code>apt upgrade</code> o‘rnatilgan <code>package</code>larni yangilaydi. Mashqdan tashqari butun tizimni yangilamang.</td>
+<td><code>command -v</code>, <code>dpkg-query</code></td>
+</tr>
+<tr class="even">
+<td>Service sozlamasi</td>
+<td><code>systemctl cat UNIT</code></td>
+<td>Mashq <code>unit file</code>ini bevosita tahrirlamang.</td>
+<td><code>User</code>, <code>WorkingDirectory</code>, <code>ExecStart</code>ni o‘qing.</td>
+</tr>
+<tr class="odd">
+<td>Service holati</td>
+<td><code>systemctl status/start/stop</code></td>
+<td><code>active</code> bo‘lish barcha funksiyalar ishlashini isbotlamaydi.</td>
+<td><code>is-active</code>, MainPID, <code>curl</code> bilan tekshiring.</td>
+</tr>
+<tr class="even">
+<td>Avtomatik boshlanish</td>
+<td><code>systemctl enable/disable UNIT</code></td>
+<td>Hozir boshlash (<code>start</code>/<code>stop</code>) va keyingi yuklanish (<code>enable</code>/<code>disable</code>) boshqa amallar.</td>
+<td><code>is-enabled</code></td>
+</tr>
+<tr class="odd">
+<td>Main PID</td>
+<td><code>systemctl status UNIT</code></td>
+<td><code>Main PID:</code> qatoridagi joriy raqamni o‘qing; to‘xtagan <code>service</code> uchun ko‘rinmasligi mumkin.</td>
+<td><code>ps -fp PID</code></td>
+</tr>
+<tr class="even">
+<td>Socket holati</td>
+<td><code>sudo ss -lntp</code></td>
+<td>Manzil, <code>port</code> va <code>process</code> PIDini birgalikda tekshiring.</td>
+<td><code>service</code> Main PIDi bilan solishtiring.</td>
+</tr>
+<tr class="odd">
+<td>HTTP aloqa</td>
+<td><code>curl -i URL</code>, zarur bo‘lsa <code>--max-time</code></td>
+<td>TCP ulanishi, HTTP <code>status code</code> va <code>response body</code> mazmuni alohida tekshiruvlar.</td>
+<td><code>status line</code>, mazmun va <code>exit status</code>.</td>
+</tr>
+<tr class="even">
+<td>Journal log</td>
+<td><code>sudo journalctl -u UNIT --no-pager -n N</code></td>
+<td>Eski ishga tushish <code>log</code>larini hozirgi <code>log</code> bilan adashtirmang.</td>
+<td>Kerakli <code>request path</code> yozilganini toping.</td>
+</tr>
+<tr class="odd">
+<td>SSH ulanishi</td>
+<td><code>ssh HOST</code>, <code>ssh HOST 'COMMAND'</code></td>
+<td>SSH <code>host alias</code> va DNS <code>hostname</code>ni, <code>local</code>/<code>remote</code> o‘zgaruvchi kengayishini, <code>private key</code> himoyasini farqlang.</td>
+<td>Ulangach <code>id -un</code>, <code>hostname</code>, <code>pwd</code>.</td>
+</tr>
+<tr class="even">
+<td>SCP file uzatish</td>
+<td><code>scp SOURCE DEST</code></td>
+<td>Manba va manzilni almashtirmang; mavjud <code>file</code> ustidan yozish xavfi bor.</td>
+<td>Ikki muhitda <code>sha256sum</code>, <code>remote</code>da <code>stat</code>.</td>
+</tr>
+</tbody>
+</table>
+</div><h2>Commandni qanday o‘qish kerak</h2>
+<p><code>Command</code>ni nom, <code>option</code> va obyektga ajrating. Masalan, <code>tail -n 4 practice.log</code>da <code>tail</code> — bajariladigan <code>program</code>, <code>-n 4</code> — satrlar sonini belgilovchi <code>option</code> va qiymat, <code>practice.log</code> esa o‘qiladigan <code>file</code>. Bo‘sh joy bilan ajratilgan qismlarni tartib bilan o‘qing. Qo‘llanmadagi katta harfli <code>FILE</code>, <code>PATH</code> va <code>N</code> — tushuntirish uchun belgi; bajarishda ularni haqiqiy nom, <code>path</code> yoki raqamga almashtiring.</p>
+<p><code>Option</code> <code>command</code> ishini o‘zgartiradi. Qisqa shakl ko‘pincha <code>-u</code> kabi bitta harf, uzun shakl esa <code>--user</code> kabi ikki chiziqdan keyingi so‘zdir. Har bir <code>command</code>da ikkala shakl ham bo‘lmaydi. <code>find -name</code> bir chiziqdan keyin so‘z ishlatadi. Inglizcha ma’nodan taxmin qiling, lekin aniq vazifani o‘sha <code>command</code> yordamidan tekshiring.</p>
+<h3>Inglizcha so‘zlar bilan eslab qolish</h3>
+<p>Quyidagi inglizcha so‘zlar eslashga yordam beradi; hammasi tarixiy rasmiy qisqartma deb qaralmaydi. <code>find</code> va <code>tail</code> oddiy inglizcha so‘zlar.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Inglizcha ishora</th>
+<th>Vazifasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pwd</code></td>
+<td>print working directory</td>
+<td>Hozirgi ish <code>directory</code>sini ko‘rsatadi.</td>
+</tr>
+<tr class="even">
+<td><code>cd</code></td>
+<td>change directory</td>
+<td>Ish <code>directory</code>sini o‘zgartiradi.</td>
+</tr>
+<tr class="odd">
+<td><code>ls</code></td>
+<td>list</td>
+<td>Nomlar ro‘yxatini ko‘rsatadi.</td>
+</tr>
+<tr class="even">
+<td><code>mkdir</code></td>
+<td>make directory</td>
+<td><code>Directory</code> yaratadi.</td>
+</tr>
+<tr class="odd">
+<td><code>cp</code></td>
+<td>copy</td>
+<td>Avval manba, keyin manzil ko‘rsatib nusxa oladi.</td>
+</tr>
+<tr class="even">
+<td><code>mv</code></td>
+<td>move</td>
+<td>Ko‘chiradi yoki shu <code>directory</code> ichida nomini o‘zgartiradi.</td>
+</tr>
+<tr class="odd">
+<td><code>rm</code></td>
+<td>remove</td>
+<td>Belgilangan <code>file</code>ni o‘chiradi.</td>
+</tr>
+<tr class="even">
+<td><code>cat</code></td>
+<td>concatenate</td>
+<td><code>File</code>lar mazmunini birlashtirib ko‘rsatadi; bitta <code>file</code> bilan ham ishlaydi.</td>
+</tr>
+<tr class="odd">
+<td><code>tree</code></td>
+<td>tree</td>
+<td><code>Directory</code> tuzilmasini daraxt ko‘rinishida ko‘rsatadi.</td>
+</tr>
+<tr class="even">
+<td><code>find</code></td>
+<td>find</td>
+<td><code>Directory</code>larni kezib, shart bo‘yicha obyekt qidiradi.</td>
+</tr>
+<tr class="odd">
+<td><code>grep</code></td>
+<td>global / regular expression / print (<code>g/re/p</code>)</td>
+<td><code>File</code> ichidagi satrlarni qidiradi; <code>find</code> esa nomlarni qidiradi.</td>
+</tr>
+<tr class="even">
+<td><code>tail</code></td>
+<td>tail</td>
+<td><code>File</code> oxirini ko‘rsatadi.</td>
+</tr>
+<tr class="odd">
+<td><code>id</code></td>
+<td>identity / identifier</td>
+<td><code>User</code> va <code>group</code> identifikatorlarini ko‘rsatadi.</td>
+</tr>
+<tr class="even">
+<td><code>chown</code></td>
+<td>change owner</td>
+<td>Egani o‘zgartiradi.</td>
+</tr>
+<tr class="odd">
+<td><code>chmod</code></td>
+<td>change mode</td>
+<td><code>Permission mode</code>ni o‘zgartiradi.</td>
+</tr>
+<tr class="even">
+<td><code>ssh</code></td>
+<td>Secure Shell</td>
+<td>Boshqa kompyuterga himoyalangan ulanish yaratadi.</td>
+</tr>
+</tbody>
+</table>
+</div><h3>id -un qismlarini o‘qish</h3>
+<p><code>id</code> <code>option</code>siz UID, GID va <code>group</code>larni ko‘rsatadi. Quyidagilarni solishtiring:</p>
+<pre class="bash"><code>id
+id -u
+id -u -n
+id -un</code></pre>
+<p><code>-u</code> <code>--user</code>ga mos keladi va faqat joriy <code>effective UID</code>ni chiqaradi. <code>-n</code> <code>--name</code>ga mos keladi: raqam o‘rniga nom chiqadi. Shu bois <code>id -u -n</code> va <code>id -un</code> bir xil; bizning Ubuntuga ulanganda <code>ssm-user</code>ni ko‘rsatadi.</p>
+<p><strong>Faqat <code>id -n</code> yetarli emas:</strong> qaysi ID nomga aylanishini belgilang. <code>-n</code>ni <code>-u</code>, <code>-g</code> yoki <code>-G</code> bilan qo‘shing. <code>id -gn</code> joriy <code>effective group</code> nomini, <code>id -Gn</code> barcha <code>group</code> nomlarini ko‘rsatadi. Inglizcha ishoradan tashqari, <code>option</code>lar birga ishlash shartini ham tekshiring.</p>
+<h3>Bir xil harf turli commandlarda turlicha</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Misol</th>
+<th>Option ma’nosi</th>
+<th>Natija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id -un</code></td>
+<td><code>-u</code> — user, <code>-n</code> — name</td>
+<td>Joriy <code>effective user</code> nomi.</td>
+</tr>
+<tr class="even">
+<td><code>grep -n 'WARN' practice.log</code></td>
+<td><code>-n</code> — <code>--line-number</code></td>
+<td>Mos satr oldiga satr raqami.</td>
+</tr>
+<tr class="odd">
+<td><code>tail -n 4 practice.log</code></td>
+<td><code>-n</code> — <code>--lines</code>, <code>4</code> — son</td>
+<td>Oxirgi to‘rt satr.</td>
+</tr>
+<tr class="even">
+<td><code>ls -la</code></td>
+<td><code>-l</code> — uzun shakl, <code>-a</code> — hammasi</td>
+<td>Yashirin <code>file</code>lar bilan batafsil ro‘yxat.</td>
+</tr>
+<tr class="odd">
+<td><code>mkdir -p logs/archive</code></td>
+<td><code>-p</code> — <code>--parents</code></td>
+<td>Kerakli yuqori <code>directory</code>larni ham yaratadi.</td>
+</tr>
+<tr class="even">
+<td><code>grep -F 'WARN' practice.log</code></td>
+<td><code>-F</code> — <code>--fixed-strings</code></td>
+<td><code>Regular expression</code> emas, oddiy matn qidiradi.</td>
+</tr>
+<tr class="odd">
+<td><code>chown -R USER DIR</code></td>
+<td><code>-R</code> — <code>--recursive</code></td>
+<td><code>Directory</code> ichidagilarning ham egasini o‘zgartiradi.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Qisqa <code>option</code>lar ba’zan <code>id -un</code> kabi birlashtiriladi, lekin har doim emas. Qiymat oladigan <code>tail -n 4</code> va so‘zli <code>find -name</code>ni ko‘rsatilgan shaklda yozing.</p>
+<h3>Natijani saqlash belgisi option emas</h3>
+<pre class="bash"><code>grep 'WARN' ../logs/practice.log
+grep 'WARN' ../logs/practice.log &gt; warnings.txt</code></pre>
+<p>Birinchisi ekranga chiqaradi. Ikkinchisidagi <code>&gt;</code> — <code>shell</code>ning <code>stdout</code>ni <code>warnings.txt</code>ga yo‘naltirish belgisi; u <code>grep</code> <code>option</code>i emas. <code>cat warnings.txt</code> bilan natijani ko‘ring. <code>&gt;&gt;</code> <code>file</code> oxiriga qo‘shadi.</p>
+<h2>findni bosqichma-bosqich o‘qish</h2>
+<p><code>tree</code> butun tuzilmani ko‘rsatadi, <code>find</code> esa shartlar bilan natijani toraytiradi. P1da avval <code>tree</code> bilan tuzilmani, keyin <code>find</code> bilan <code>.tmp</code> <code>file</code>larni ko‘ring; aniq <code>path</code>lar tekshirilgach, <code>rm</code> bilan o‘chiring.</p>
+<h3>Boshlanish joyi, shart va chiqishni ajratish</h3>
+<pre class="bash"><code>find . -type f -name '*.tmp' -print</code></pre>
+<p>Buni «hozirgi joy va ichidagi obyektlarni kezib, nomi <code>.tmp</code> bilan tugaydigan oddiy <code>file</code>larning <code>path</code>ini chiqarish» deb o‘qing.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Qism</th>
+<th>Ma’nosi</th>
+<th>Eslatma</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>find</code></td>
+<td>Qidirish <code>command</code>i.</td>
+<td>find — topish.</td>
+</tr>
+<tr class="even">
+<td><code>.</code></td>
+<td>Boshlanish joyi.</td>
+<td>Hozirgi <code>directory</code> va osti.</td>
+</tr>
+<tr class="odd">
+<td><code>-type f</code></td>
+<td>Faqat oddiy <code>file</code>.</td>
+<td>type — tur; <code>directory</code> uchun <code>-type d</code>.</td>
+</tr>
+<tr class="even">
+<td><code>-name '*.tmp'</code></td>
+<td>Nom <code>pattern</code>ga mos.</td>
+<td><code>File</code> mazmunini qidirmaydi.</td>
+</tr>
+<tr class="odd">
+<td><code>-print</code></td>
+<td>Topilgan <code>path</code>ni chiqarish.</td>
+<td>Qog‘ozga chop etish emas.</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>-type</code> va <code>-name</code> — shartlar, <code>-print</code> — amal. Operator ko‘rsatilmagan ketma-ket shartlar odatda «ikkalasi ham» (AND) bo‘ladi. Shuning uchun <code>-type f</code> bo‘lsa, nomi mos <code>directory</code> chiqmaydi. Oddiy <code>find</code> <code>-print</code>siz ham <code>path</code>larni ko‘rsatadi; bu yerda amal aniq yozilgan.</p>
+<h3>Shartlarni bittadan qo‘shish</h3>
+<p>P1da satrlarni birma-bir bajaring va natijani solishtiring:</p>
+<pre class="bash"><code>cd ~/jdu-lab/p1/practice01
+find . -print
+find . -type f -print
+find . -type f -name '*.tmp' -print</code></pre>
+<p>Avval barcha obyektlar, keyin faqat <code>file</code>lar, oxirida nomi <code>.tmp</code> bilan tugaydigan <code>file</code>lar ko‘rinadi. O‘chirishdan oldin ikkita <code>path</code> chiqadi (tartib o‘zgarishi mumkin):</p>
+<pre class="text"><code>./staging/training.conf.tmp
+./staging/practice.log.tmp</code></pre>
+<p>Agar 6-bosqichda allaqachon o‘chirgan bo‘lsangiz, hech narsa chiqmasligi normal. Shu misol uchungina topshiriqni <code>reset</code> qilmang.</p>
+<h3>Nega qo‘shtirnoq ishlatiladi</h3>
+<p><code>'*.tmp'</code>dagi <code>*</code> nol yoki undan ko‘p belgiga mos keladi. Qo‘shtirnoq <code>shell</code> bu <code>pattern</code>ni joriy <code>directory</code> nomlariga oldindan kengaytirishiga yo‘l qo‘ymaydi. <code>find</code> uni o‘zgarmagan holda olib, har qatlamdagi nom bilan solishtiradi. Qo‘shtirnoqsiz <code>find</code> ishga tushmasdan oldin argument o‘zgarishi mumkin.</p>
+<p><code>-name</code> faqat obyekt nomini, yuqori <code>directory</code>larsiz tekshiradi. To‘liq <code>path</code> uchun <code>-path</code> ishlatiladi. Bu <code>regular expression</code> emas, <code>file name pattern</code>dir.</p>
+<h3>Kerak bo‘lganda boshqa shartlar</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Belgilash</th>
+<th>Inglizcha ishora</th>
+<th>Ma’nosi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-type d</code></td>
+<td>directory</td>
+<td>Faqat <code>directory</code>lar.</td>
+</tr>
+<tr class="even">
+<td><code>-iname '*.log'</code></td>
+<td>case-insensitive name</td>
+<td>Katta-kichik harfni farqlamaydi.</td>
+</tr>
+<tr class="odd">
+<td><code>-path './staging/*'</code></td>
+<td>path</td>
+<td>To‘liq <code>path</code>ga <code>pattern</code>.</td>
+</tr>
+<tr class="even">
+<td><code>-maxdepth 2</code></td>
+<td>maximum depth</td>
+<td>Boshlanish joyi 0; 2-darajagacha yuradi.</td>
+</tr>
+<tr class="odd">
+<td><code>-mindepth 1</code></td>
+<td>minimum depth</td>
+<td>Boshlanish joyini natijaga qo‘shmaydi.</td>
+</tr>
+<tr class="even">
+<td><code>-empty</code></td>
+<td>empty</td>
+<td>Bo‘sh <code>file</code> yoki <code>directory</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>-user ssm-user</code></td>
+<td>user</td>
+<td>Ko‘rsatilgan <code>owner</code>ga tegishli obyekt.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Chuqurlik chegarasini boshlanish joyidan keyin yozish o‘qishni osonlashtiradi. Ikki darajagacha oddiy <code>file</code>lar misoli:</p>
+<pre class="bash"><code>find . -maxdepth 2 -type f -print</code></pre>
+<h3>Qidirish va o‘chirishni ajratish</h3>
+<p>P1da <code>find</code> faqat qidirib ko‘rsatadi. Natijani tekshirgach, <code>rm</code>ga aniq <code>path</code>larni bering:</p>
+<pre class="bash"><code>rm staging/training.conf.tmp staging/practice.log.tmp
+tree
+find . -type f -name '*.tmp' -print</code></pre>
+<p><code>tree</code> bilan tuzilmani ko‘ring; oxirgi <code>find</code> <code>.tmp</code> topmasin. <code>find -delete</code> va <code>find -exec</code> kabi o‘zgartiruvchi amallar ham bor, ammo natijani tushunmaguncha qidirish bilan o‘chirishni ajrating.</p>
+<h2>grep yordamida file ichidagi satrlarni qidirish</h2>
+<p><code>grep</code> <code>pattern</code>ga mos satrlarni chiqaradi. Nomi Unix <code>ed</code> muharriridagi <code>g/re/p</code> (global / regular expression / print) yozuvidan kelgan. <code>find</code> <code>file</code>ning nomi yoki turini, <code>grep</code> uning mazmunidagi satrlarni qidiradi.</p>
+<pre class="bash"><code>grep 'WARN' ../logs/practice.log</code></pre>
+<p><code>grep</code> — <code>command</code>, <code>'WARN'</code> — <code>pattern</code>, <code>../logs/practice.log</code> — o‘qiladigan <code>file</code>. Odatda katta-kichik harf farqlanadi, <code>pattern</code> <code>basic regular expression</code> sifatida talqin qilinadi. Bu yerda <code>WARN</code> bor satrning barchasi chiqadi, faqat so‘zning o‘zi emas.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Uzun shakl</th>
+<th>Ma’nosi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-n</code></td>
+<td><code>--line-number</code></td>
+<td>Mos satr oldiga asl raqamini qo‘shadi.</td>
+</tr>
+<tr class="even">
+<td><code>-i</code></td>
+<td><code>--ignore-case</code></td>
+<td>Katta-kichik harfni farqlamaydi.</td>
+</tr>
+<tr class="odd">
+<td><code>-F</code></td>
+<td><code>--fixed-strings</code></td>
+<td><code>Regular expression</code> emas, oddiy matn.</td>
+</tr>
+<tr class="even">
+<td><code>-v</code></td>
+<td><code>--invert-match</code></td>
+<td>Mos kelmagan satrlarni chiqaradi.</td>
+</tr>
+<tr class="odd">
+<td><code>-c</code></td>
+<td><code>--count</code></td>
+<td>Mos kelgan satrlar soni; so‘z takrorlari soni emas.</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>grep -n 'WARN' ../logs/practice.log</code> satr raqamini qo‘shadi. P1/M1da asl satrlar raqamsiz kerak bo‘lsa, saqlashda <code>-n</code> ishlatmang. <code>grep -F</code> oddiy matnni izlaydi.</p>
+<h3>Avval ko‘rish, keyin saqlash</h3>
+<pre class="bash"><code>grep 'WARN' ../logs/practice.log
+grep 'WARN' ../logs/practice.log &gt; warnings.txt
+cat warnings.txt</code></pre>
+<p>Avval ekranda to‘g‘ri satrlar ekanini ko‘ring, so‘ng natijani <code>file</code>ga yozib, <code>cat</code> bilan qayta o‘qing. <code>&gt;</code> bilan ekranga natija chiqmasa ham, <code>file</code>ga yozilgan bo‘lsa normal. <code>grep</code>ning odatiy <code>exit status</code>lari: 0 — mos satr bor, 1 — yo‘q, 2 — xato. Mos satr yo‘qligini <code>file</code>ni o‘qish xatosidan farqlang.</p>
+<h2>tail yordamida file oxirini o‘qish</h2>
+<p>Inglizcha <code>tail</code> — «dum, oxir». <code>tail FILE</code> <code>option</code>siz oxirgi o‘n satrni ko‘rsatadi; <code>file</code> qisqaroq bo‘lsa, mavjud satrlar chiqadi. Bu <code>log</code>dagi so‘nggi hodisalar uchun qulay.</p>
+<pre class="bash"><code>tail -n 4 ../logs/practice.log</code></pre>
+<p><code>-n 4</code> ko‘rsatiladigan satrlar soni, <code>../logs/practice.log</code> o‘qiladigan <code>file</code>. Bu <code>--lines</code>ga mos, <code>grep -n</code>dagi satr raqami emas.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Uzun shakl</th>
+<th>Ma’nosi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-n 4</code></td>
+<td><code>--lines=4</code></td>
+<td>Oxirgi to‘rt satr.</td>
+</tr>
+<tr class="even">
+<td><code>-n 5</code></td>
+<td><code>--lines=5</code></td>
+<td>Oxirgi besh satr.</td>
+</tr>
+<tr class="odd">
+<td><code>-f</code></td>
+<td><code>--follow</code></td>
+<td>Yangi qo‘shilgan satrlarni ham ko‘rsatishda davom etadi.</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>tail</code> satrlarni teskari tartibga aylantirmaydi. Oxirgi satrlarni asl tartibda chiqaradi: P1da to‘rt, M1da besh satr.</p>
+<h3>Avval ko‘rish, keyin saqlash</h3>
+<pre class="bash"><code>tail -n 4 ../logs/practice.log
+tail -n 4 ../logs/practice.log &gt; recent.txt
+cat recent.txt</code></pre>
+<p>Birinchi bajarishda satrlar soni va tartibini ko‘ring, keyin saqlang. P1dagi <code>recent.txt</code> oxirgi to‘rt satrga teng bo‘lsin. <code>tail -f FILE</code> yangi yozuvlarni kutadi; <code>Ctrl+C</code> bilan chiqing. Topshiriq <code>file</code>i uchun tugaydigan <code>tail -n N FILE</code>ni ishlating.</p>
+<h2>Tushunarsiz optionni tekshirish</h2>
+<pre class="bash"><code>id --help
+find --help
+man find
+help cd</code></pre>
+<p><code>--help</code> ko‘p tashqi <code>command</code>larga qisqa yordam beradi, <code>man</code> batafsil qo‘llanma, <code>help</code> esa Bash ichki <code>command</code>larini tushuntiradi. <code>man</code>dan <code>q</code> bilan chiqing. Labda <code>man</code> o‘rnatilmagan bo‘lsa, <code>--help</code>, <code>help</code> yoki rasmiy hujjatlardan foydalaning:</p>
+<ul>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/id-invocation.html" rel="noreferrer" target="_blank">GNU Coreutils: id</a></li>
+<li><a href="https://www.gnu.org/software/grep/manual/grep.html" rel="noreferrer" target="_blank">GNU Grep</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html" rel="noreferrer" target="_blank">GNU Coreutils: tail</a></li>
+<li><a href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" rel="noreferrer" target="_blank">GNU Findutils</a></li>
+</ul>
+<p>Tartib: (1) <code>command</code> vazifasi, (2) <code>option</code> ma’nosi, (3) undan keyingi qiymat, (4) amal bajariladigan obyekt. AIdan maslahat olsangiz ham, <code>find . -type f -name '*.tmp' -print</code>ni qismlarga ajratib tushuntirishini so‘rang va <code>--help</code> bilan tekshiring.</p>
+<h2>Darsda ishlatiladi, lekin yodlash shart emas</h2>
+<p><code>uname -r</code>, <code>hostname</code>, <code>find</code>, <code>touch</code>, <code>stat</code>, <code>namei -l</code>, <code>test -r/-w</code>, <code>echo $?</code>, <code>printf</code>, <code>command -v</code>, <code>dpkg-query</code>, <code>dpkg -S</code>, <code>sha256sum</code>, <code>readlink</code>, <code>tr</code>, <code>/proc/PID/</code>.</p>
+<p>Maqsad va natijani o‘qishni kitobdan tekshiring. Zarur bo‘lsa <code>man</code>, <code>help</code> yoki shu jadvalga qayting.</p>
+<h2>Keyingi bo‘limlarda ko‘riladigan commandlar</h2>
+<p><code>ip</code>, <code>ping</code>, <code>dig</code>, <code>tcpdump</code>, <code>mount</code>, <code>df</code>, <code>psql</code>. Bu kitob faqat aloqasini ko‘rsatadi; batafsil sozlash tarmoq, saqlash, DNS va ma’lumotlar bazasi bo‘limlarida o‘rganiladi.</p>
+<h2>Bu kitobga kirmaydigan mavzular</h2>
+<p><code>kernel</code>ni yaratish va <code>debug</code> qilish; CPU ko‘rsatmalarining ichki bajarilishi; xotira sahifalarini almashtirish algoritmi; disk I/O rejalashtiruvchisini boshqarish; <code>file system</code> yaratish yoki bo‘limlarni o‘zgartirish; tashqi <code>host</code> <code>port</code>larini <code>scan</code> qilish; SSH <code>server</code> sozlamasini o‘zgartirish.</p>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-missions.html"><small>← Oldingi sahifa</small>M Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

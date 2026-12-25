@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>Глава 12. Удалённая работа и передача файлов через SSH · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к материалу</a>
+<header><div class="bar"><a class="brand" href="ru.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c12.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c12.html" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="ja-c12.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="План курса"><div class="sidebar-page-links"><a class="sidebar-home" href="ru.html">1． План курса</a><a class="sidebar-home" href="ru-setup.html">2． Первоначальная настройка среды</a></div><details><summary>3． Основы ОС и оболочки</summary><ul><li><a href="ru-c01.html"><span class="code">C1</span><span class="item-title">Компьютер и операционная система</span></a></li><li><a href="ru-c02.html"><span class="code">C2</span><span class="item-title">От Unix до современных ОС</span></a></li><li><a href="ru-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, терминал и командная оболочка</span></a></li><li><a href="ru-p0.html"><span class="code">P0</span><span class="item-title">Среда и ОС</span></a></li></ul></details><details><summary>4． Файлы и ввод-вывод</summary><ul><li><a href="ru-c04.html"><span class="code">C4</span><span class="item-title">Файлы, каталоги, пути и редактирование</span></a></li><li><a href="ru-c05.html"><span class="code">C5</span><span class="item-title">Работа с текстом и потоками ввода-вывода</span></a></li><li><a href="ru-p1.html"><span class="code">P1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li><li><a href="ru-m1.html"><span class="code">M1</span><span class="item-title">Оболочка, путь, файл и текст</span></a></li></ul></details><details><summary>5． Пользователи и права доступа</summary><ul><li><a href="ru-c06.html"><span class="code">C6</span><span class="item-title">Пользователи, группы и вход в систему</span></a></li><li><a href="ru-c07.html"><span class="code">C7</span><span class="item-title">Права доступа и общий каталог</span></a></li><li><a href="ru-p2.html"><span class="code">P2</span><span class="item-title">Пользователи, группы, права и setgid</span></a></li><li><a href="ru-m2.html"><span class="code">M2</span><span class="item-title">Пользователь, группа, права и sudo</span></a></li></ul></details><details><summary>6． Процессы и пакеты</summary><ul><li><a href="ru-c08.html"><span class="code">C8</span><span class="item-title">Программа, процесс, PID и сигналы</span></a></li><li><a href="ru-c09.html"><span class="code">C9</span><span class="item-title">Пакеты и установка программ</span></a></li><li><a href="ru-p3.html"><span class="code">P3</span><span class="item-title">Процесс и пакет</span></a></li><li><a href="ru-m3.html"><span class="code">M3</span><span class="item-title">Процесс и пакет</span></a></li></ul></details><details><summary>7． Управление службами</summary><ul><li><a href="ru-c10.html"><span class="code">C10</span><span class="item-title">systemd и службы</span></a></li><li><a href="ru-p4.html"><span class="code">P4</span><span class="item-title">Служба systemd</span></a></li><li><a href="ru-m4.html"><span class="code">M4</span><span class="item-title">Служба systemd</span></a></li></ul></details><details><summary>8． Проверка соединений и журналов</summary><ul><li><a href="ru-c11.html"><span class="code">C11</span><span class="item-title">Наблюдаем службу через сокеты, HTTP и журнал</span></a></li><li><a href="ru-p5.html"><span class="code">P5</span><span class="item-title">Порт, сокет, HTTP и журнал</span></a></li><li><a href="ru-m5.html"><span class="code">M5</span><span class="item-title">Порт, сокет и журнал</span></a></li></ul></details><details open><summary>9． SSH и передача файлов</summary><ul><li><a href="ru-c12.html" aria-current="page"><span class="code">C12</span><span class="item-title">Удалённая работа и передача файлов через SSH</span></a></li><li><a href="ru-p6.html"><span class="code">P6</span><span class="item-title">SSH, удалённая команда и scp</span></a></li><li><a href="ru-m6.html"><span class="code">M6</span><span class="item-title">SSH и удалённая работа</span></a></li></ul></details><details><summary>10． Итоговое задание и выводы</summary><ul><li><a href="ru-m7.html"><span class="code">M7</span><span class="item-title">Итоговая проверка Ubuntu</span></a></li><li><a href="ru-afterword.html"><span class="code">END</span><span class="item-title">Итоги книги</span></a></li></ul></details><details><summary>11． Общие правила и справочник</summary><ul><li><a href="ru-practice.html"><span class="code">P</span><span class="item-title">Основы Ubuntu и ОС — пошаговые упражнения</span></a></li><li><a href="ru-missions.html"><span class="code">M</span><span class="item-title">Основы Ubuntu и ОС — самостоятельные задания</span></a></li><li><a href="ru-reference.html"><span class="code">REF</span><span class="item-title">Основы Ubuntu и ОС: термины и краткий справочник команд</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C12 · Учебник</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ru/textbook/12-ssh-and-file-transfer.md">Открыть на GitHub ↗</a></div><p class="notice">Черновой перевод. Часть обновлений доступна только на японском.</p><article lang="ru" class="markdown markdown-body"><h1>Глава 12. Удалённая работа и передача файлов через SSH</h1>
+<h2>12.1 Источник и адресат соединения</h2>
+<p>При управлении другим компьютером различайте место, где вводится команда, и место, где она исполняется. Сторону, начинающую SSH-соединение, называют <strong>локальной (local)</strong>, адресата — <strong>удалённой (remote)</strong>. Это названия с точки зрения текущего действия. Локальная сторона не обязательно физический ПК у вас на столе. Если SSH запускается из облачного терминала в браузере, источником соединения становится среда этого терминала.</p>
+<pre class="text"><code>Среда ввода команды (локальная)
+              ↓ соединение SSH
+Сервер выполнения (удалённый)</code></pre>
+<p>После подключения могут измениться имя пользователя, хоста и рабочий каталог. Выполните <code>id -un</code>, <code>hostname</code>, <code>pwd</code> до входа — получите сведения об источнике. Те же команды после входа показывают удалённую сторону. <code>exit</code> закрывает удалённую оболочку и возвращает к локальной. Не определяйте среду только по внешнему виду приглашения.</p>
+<h2>12.2 Что защищает SSH</h2>
+<p><strong>SSH (Secure Shell)</strong> создаёт зашифрованный канал между компьютерами и позволяет использовать удалённую оболочку или команду. При соединении важны две проверки:</p>
+<ol type="1">
+<li><strong>Проверка сервера (аутентификация хоста):</strong> действительно ли это нужный сервер? Для проверки используется его ключ хоста.</li>
+<li><strong>Проверка пользователя:</strong> разрешён ли заявленному пользователю вход? При аутентификации по открытому ключу используется пара ключей пользователя.</li>
+</ol>
+<p>Затем команды, результаты и передаваемые файлы проходят по зашифрованному соединению. Но шифрование не создаёт само по себе сетевой маршрут до сервера. А успешный вход SSH не даёт права свободно читать и менять любые файлы: после входа действуют учётная запись и права удалённой ОС.</p>
+<p><a href="assets/figures/ru/fig17-ssh-ssm-path.svg"><img src="assets/figures/ru/fig17-ssh-ssm-path.svg" alt="Роли ключей источника и адресата SSH" loading="lazy"></a></p>
+<p><strong>Рисунок 12-1. Ключ хоста подтверждает сервер, а ключ пользователя — право человека подключаться; роли этих ключей различаются.</strong></p>
+<h2>12.3 Где находятся ключ пользователя и ключ хоста</h2>
+<p>При аутентификации по открытому ключу <strong>закрытый ключ (private key)</strong> пользователя хранится у SSH-клиента. Соответствующий <strong>открытый ключ (public key)</strong> обычно записывается на сервере в <code>~/.ssh/authorized_keys</code> пользователя, которому разрешён вход. Клиент доказывает владение закрытым ключом, не отправляя сам закрытый ключ серверу.</p>
+<p><strong>Ключ хоста (host key)</strong> определяет сам сервер. Сервер хранит закрытый ключ хоста, а клиент проверяет предъявленный сервером открытый ключ и обычно сохраняет доверенную запись в <code>~/.ssh/known_hosts</code>. При первом подключении сверяйте отпечаток ключа с данными из доверенного канала. Безусловное принятие незнакомого ключа может скрыть подмену сервера.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Тип ключа</th>
+<th>Назначение</th>
+<th>Где хранится закрытый ключ</th>
+<th>Где проверяется открытый ключ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ключ пользователя</td>
+<td>Аутентификация подключающегося пользователя.</td>
+<td>Источник соединения.</td>
+<td><code>authorized_keys</code> на сервере.</td>
+</tr>
+<tr class="even">
+<td>Ключ хоста</td>
+<td>Проверка сервера.</td>
+<td>Сервер.</td>
+<td><code>known_hosts</code> и другие сведения у клиента.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Не публикуйте закрытый ключ и не добавляйте его в Git. Если файл закрытого ключа доступен другим пользователям, SSH-клиент может отказаться его использовать. В обоих путях <code>~</code> означает домашний каталог пользователя <strong>соответствующей среды</strong>: на источнике и адресате это разные места.</p>
+<h2>12.4 Имя соединения и сетевой маршрут</h2>
+<p>SSH-клиент может хранить настройки адресата в локальном <code>~/.ssh/config</code>. Пример:</p>
+<pre class="text"><code>Host study-server
+    HostName server.example.edu
+    User learner
+    IdentityFile ~/.ssh/id_ed25519</code></pre>
+<p>После этого <code>ssh study-server</code> использует указанные имя сервера, пользователя и файл закрытого ключа. Значение <code>Host</code> — <strong>псевдоним</strong> в конфигурации SSH, а не обязательно DNS-имя. Поэтому другой инструмент, не читающий конфигурацию SSH, может не разрешить такой псевдоним.</p>
+<p>Если сервер недостижим напрямую, SSH может проходить через промежуточный узел или программу. В OpenSSH маршрут задают, например, <code>ProxyJump</code> и <code>ProxyCommand</code>. Маршрут отвечает на вопрос «как доставить соединение?», а аутентификация пользователя — «кому разрешён вход?». Даже правильный закрытый ключ бесполезен без сетевого пути.</p>
+<h2>12.5 Интерактивный вход и удалённая команда</h2>
+<p><code>ssh study-server</code> после аутентификации открывает интерактивную оболочку адресата. Если после имени хоста указать команду, она выполнится на сервере и вернёт результат источнику.</p>
+<pre class="bash"><code>ssh study-server 'id -un; hostname; pwd'</code></pre>
+<p>Здесь <code>id -un</code>, <code>hostname</code>, <code>pwd</code> выполняются на удалённом хосте. Внешние одинарные кавычки также не позволяют <strong>локальной</strong> оболочке заранее подставить <code>$HOME</code> или <code>$(...)</code>. Например, в <code>ssh study-server 'printf "%s\n" "$(hostname)" "$HOME"'</code> подстановку имени хоста и домашнего каталога выполняет удалённая оболочка. С внешними двойными кавычками значения подставила бы локальная оболочка.</p>
+<p>Значение <code>~</code> тоже зависит от того, оболочка какого хоста и пользователя его интерпретирует. Локальный <code>~/notes.txt</code> и удалённый <code>~/notes.txt</code> — разные файлы.</p>
+<pre class="bash"><code>ssh study-server 'printf "%s\n" "$HOME" &gt; "$HOME/home-path.txt"'
+ssh study-server 'printf "%s\n" "$HOME"' &gt; local-result.txt</code></pre>
+<p>В первой строке и <code>$HOME</code>, и <code>&gt;</code> обрабатываются на удалённой стороне, поэтому файл создаётся в домашнем каталоге адресата. Во второй строке <code>&gt;</code> находится <strong>снаружи</strong> кавычек удалённой команды и обрабатывается локальной оболочкой. Полученный с сервера текст записывается в локальный <code>local-result.txt</code>. Один и тот же символ даёт разные результаты в зависимости от выполняющей его оболочки.</p>
+<h2>12.6 Передача файлов через SCP</h2>
+<p><code>scp</code> переносит файлы с использованием SSH-соединения и аутентификации. Общая форма — <code>scp ИСТОЧНИК НАЗНАЧЕНИЕ</code>; удалённый путь записывают как <code>ХОСТ:ПУТЬ</code>.</p>
+<pre class="bash"><code>scp notes.txt study-server:~/notes.txt
+scp study-server:~/report.txt report.txt</code></pre>
+<p>Первая строка отправляет локальный <code>notes.txt</code> на сервер — <strong>загрузка (upload)</strong>. Вторая получает <code>report.txt</code> с сервера — <strong>скачивание (download)</strong>. <code>~</code> после двоеточия означает домашний каталог пользователя на удалённом хосте. Псевдоним из конфигурации SSH, например <code>study-server</code>, работает и для <code>scp</code>.</p>
+<p><a href="assets/figures/ru/fig18-scp-directions.svg"><img src="assets/figures/ru/fig18-scp-directions.svg" alt="Отправка и получение файла через SCP" loading="lazy"></a></p>
+<p><strong>Рисунок 12-2. Направление отправки и скачивания определяется относительно стороны, выполняющей команду.</strong></p>
+<p>Если поменять местами источник и адресат, файл скопируется в обратном направлении. Следите и за возможной перезаписью одноимённого файла. Локальная и удалённая копии находятся в разных файловых системах.</p>
+<h2>12.7 Совпадение содержимого и свойства файлов</h2>
+<p>После переноса сравните вывод <code>sha256sum</code> для обеих копий:</p>
+<pre class="bash"><code>sha256sum notes.txt
+ssh study-server 'sha256sum ~/notes.txt'</code></pre>
+<p>Совпадение хешей — сильное подтверждение одинакового <strong>содержимого</strong>. Но хеш не включает владельца, группу, права доступа и местоположение. На сервере владельцем может стать другой пользователь, а режим доступа — отличаться. Свойства проверяют отдельно на адресате через <code>stat</code>.</p>
+<pre class="bash"><code>ssh study-server 'stat -c "%U:%G %a %n" ~/notes.txt'</code></pre>
+<p>Это разные вопросы: <code>sha256sum</code> отвечает «одинаковы ли данные?», <code>stat</code> — «кому принадлежит файл на адресате и с какими правами он размещён?».</p>
+<h2>Вопросы в конце главы</h2>
+<h3>Вопрос 1</h3>
+<p>Из облачного терминала в браузере устанавливается SSH-соединение с другим сервером. Какая среда локальная, а какая удалённая?</p>
+<h3>Вопрос 2</h3>
+<p>Для чего нужны пользовательский ключ и ключ хоста SSH? Где хранится закрытый ключ пользователя?</p>
+<h3>Вопрос 3</h3>
+<p>Чем SSH-псевдоним отличается от DNS-имени? Почему соединение может не установиться даже с правильным ключом?</p>
+<h3>Вопрос 4</h3>
+<p>На какой стороне в двух командах подставляется <code>$HOME</code> и сохраняется результат?</p>
+<pre class="bash"><code>ssh study-server 'printf "%s\n" "$HOME" &gt; "$HOME/home-path.txt"'
+ssh study-server 'printf "%s\n" "$HOME"' &gt; local-result.txt</code></pre>
+<h3>Вопрос 5</h3>
+<p>Хеши SHA-256 двух файлов после <code>scp</code> совпали. Значит ли это, что совпадают владелец и права доступа?</p>
+<details class="answers"><summary>Ответы на вопросы главы</summary><h3>Вопрос 1</h3>
+<p><strong>Ответ:</strong> локальная среда — облачный терминал, где выполняется SSH, удалённая — сервер назначения. Физический ПК с браузером не обязательно является источником SSH.</p>
+<h3>Вопрос 2</h3>
+<p><strong>Ответ:</strong> ключ пользователя подтверждает право пользователя на вход, ключ хоста помогает убедиться в подлинности сервера. Закрытый ключ пользователя хранится на стороне источника и не передаётся серверу.</p>
+<h3>Вопрос 3</h3>
+<p><strong>Ответ:</strong> псевдоним задаётся в локальной конфигурации SSH и не обязательно известен DNS. Без сетевого маршрута к серверу соединения не будет даже при правильном ключе.</p>
+<h3>Вопрос 4</h3>
+<p><strong>Ответ:</strong> в обеих строках <code>$HOME</code> раскрывается удалённой оболочкой. В первой <code>&gt;</code> находится внутри кавычек и сохраняет файл на сервере. Во второй <code>&gt;</code> вне кавычек и сохраняет результат у источника.</p>
+<h3>Вопрос 5</h3>
+<p><strong>Ответ:</strong> нет. Хеш сравнивает содержимое, но не включает владельца и права. Их нужно отдельно проверить через <code>stat</code> на сервере.</p>
+</details><h2>Источники</h2>
+<ul>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" rel="noreferrer" target="_blank">OpenSSH server</a> (проверено 2026-09-24).</li>
+<li>OpenBSD manual pages, <a href="https://man.openbsd.org/ssh" rel="noreferrer" target="_blank">ssh(1)</a>, <a href="https://man.openbsd.org/ssh_config" rel="noreferrer" target="_blank">ssh_config(5)</a>, <a href="https://man.openbsd.org/scp" rel="noreferrer" target="_blank">scp(1)</a> (проверено 2026-09-24).</li>
+<li>GNU Coreutils, <a href="https://man7.org/linux/man-pages/man1/sha256sum.1.html" rel="noreferrer" target="_blank">sha256sum(1)</a> (проверено 2026-09-24).</li>
+</ul>
+<section class="course-navigation"><h2>Предыдущий и следующий материалы</h2><nav class="pager" aria-label="Предыдущий и следующий материалы"><a class="button" rel="prev" href="ru-m5.html"><small>← Предыдущая страница</small>M5 Порт, сокет и журнал</a><a class="button primary" rel="next" href="ru-p6.html"><small>Следующая страница →</small>P6 SSH, удалённая команда и scp</a></nav><h2>К оглавлению</h2><p><a class="button primary" href="ru.html">К оглавлению</a></p></section></article></div></main></div>
+</body>
+</html>

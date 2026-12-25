@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>第9章 パッケージとソフトウェアの導入 · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">教材本文へ移動</a>
+<header><div class="bar"><a class="brand" href="index.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c09.html" lang="uz" hreflang="uz">Oʻzbekcha</a><a href="ru-c09.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c09.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="学習の順番"><div class="sidebar-page-links"><a class="sidebar-home" href="index.html">1． 学習の順番</a><a class="sidebar-home" href="ja-setup.html">2． 初回環境構築</a></div><details><summary>3． OSとシェルの基本</summary><ul><li><a href="ja-c01.html"><span class="code">C1</span><span class="item-title">コンピューターとオペレーティングシステム</span></a></li><li><a href="ja-c02.html"><span class="code">C2</span><span class="item-title">Unixから現在のOSへ</span></a></li><li><a href="ja-c03.html"><span class="code">C3</span><span class="item-title">GUI・CLI・ターミナル・シェル</span></a></li><li><a href="ja-p0.html"><span class="code">P0</span><span class="item-title">環境とOSを見分ける</span></a></li></ul></details><details><summary>4． ファイルと入出力</summary><ul><li><a href="ja-c04.html"><span class="code">C4</span><span class="item-title">ファイル、ディレクトリ、パス、編集</span></a></li><li><a href="ja-c05.html"><span class="code">C5</span><span class="item-title">テキストと入出力を組み合わせる</span></a></li><li><a href="ja-p1.html"><span class="code">P1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li><li><a href="ja-m1.html"><span class="code">M1</span><span class="item-title">ファイルを整理し、ログを抽出する</span></a></li></ul></details><details><summary>5． ユーザーとアクセス権</summary><ul><li><a href="ja-c06.html"><span class="code">C6</span><span class="item-title">ユーザー、グループ、ログイン</span></a></li><li><a href="ja-c07.html"><span class="code">C7</span><span class="item-title">アクセス権と共有ディレクトリ</span></a></li><li><a href="ja-p2.html"><span class="code">P2</span><span class="item-title">共有先の読み書きを分ける</span></a></li><li><a href="ja-m2.html"><span class="code">M2</span><span class="item-title">共有先の読み書きを分ける</span></a></li></ul></details><details open><summary>6． プロセスとパッケージ</summary><ul><li><a href="ja-c08.html"><span class="code">C8</span><span class="item-title">プログラム、プロセス、PID、シグナル</span></a></li><li><a href="ja-c09.html" aria-current="page"><span class="code">C9</span><span class="item-title">パッケージとソフトウェアの導入</span></a></li><li><a href="ja-p3.html"><span class="code">P3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li><li><a href="ja-m3.html"><span class="code">M3</span><span class="item-title">プロセスと導入状態を確認する</span></a></li></ul></details><details><summary>7． サービスの管理</summary><ul><li><a href="ja-c10.html"><span class="code">C10</span><span class="item-title">systemdとサービス</span></a></li><li><a href="ja-p4.html"><span class="code">P4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li><li><a href="ja-m4.html"><span class="code">M4</span><span class="item-title">サービスの起動と自動起動を分ける</span></a></li></ul></details><details><summary>8． 通信とログの確認</summary><ul><li><a href="ja-c11.html"><span class="code">C11</span><span class="item-title">ソケット、HTTP、ログでサービスを観察する</span></a></li><li><a href="ja-p5.html"><span class="code">P5</span><span class="item-title">待受・応答・ログを照合する</span></a></li><li><a href="ja-m5.html"><span class="code">M5</span><span class="item-title">待受・応答・ログを照合する</span></a></li></ul></details><details><summary>9． SSHとファイル転送</summary><ul><li><a href="ja-c12.html"><span class="code">C12</span><span class="item-title">SSHによる遠隔操作とファイル転送</span></a></li><li><a href="ja-p6.html"><span class="code">P6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li><li><a href="ja-m6.html"><span class="code">M6</span><span class="item-title">二つのホスト間でファイルを渡す</span></a></li></ul></details><details><summary>10． 総合ミッションとまとめ</summary><ul><li><a href="ja-m7.html"><span class="code">M7</span><span class="item-title">学んだ操作を組み合わせる</span></a></li><li><a href="ja-afterword.html"><span class="code">END</span><span class="item-title">本書のまとめ</span></a></li></ul></details><details><summary>11． 共通の手順と早見表</summary><ul><li><a href="ja-practice.html"><span class="code">P</span><span class="item-title">練習帳　課題と操作例</span></a></li><li><a href="ja-missions.html"><span class="code">M</span><span class="item-title">自力課題　完成条件と確認方法</span></a></li><li><a href="ja-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu・OS基礎 用語集・コマンド早見表</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C9 · 教科書</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/ja/textbook/09-packages-and-apt.md">GitHubで開く ↗</a></div><article lang="ja" class="markdown markdown-body"><h1>第9章 パッケージとソフトウェアの導入</h1>
+<blockquote>
+<p>パッケージ一覧に名前がある。もうコマンドを使えるだろうか。使えたとしたら、今も動いているだろうか。</p>
+</blockquote>
+<h2>9.1 ソフトウェアをまとめて扱う</h2>
+<p>プログラムを一つ動かすために、別のライブラリや設定が必要になることがある。Ubuntuでは、ファイルに版や依存関係などの情報を添えた<strong>パッケージ</strong>として配布する。APTは必要なパッケージを調べて導入を助ける。</p>
+<p><a href="assets/figures/fig13-apt-flow.svg"><img src="assets/figures/fig13-apt-flow.svg" alt="配布元から一覧を得る段階と、本体を導入する段階を分けて読む。" loading="lazy"></a></p>
+<p><strong>図9-1　配布元から一覧を得る段階と、本体を導入する段階を分けて読む。</strong></p>
+<h2>9.2 一覧を更新する操作と本体を変える操作</h2>
+<p>配布元をリポジトリ、手元の一覧をインデックスと呼ぶ。<code>apt show figlet</code> で説明と版を読む。<code>figlet</code> は入力した文字を大きな形で表示する道具だ。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>コマンド</th>
+<th>変わるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sudo apt update</code></td>
+<td>手元の一覧。これだけでは本体は入らない</td>
+</tr>
+<tr class="even">
+<td><code>sudo apt install figlet</code></td>
+<td>指定したパッケージと必要な依存先</td>
+</tr>
+<tr class="odd">
+<td><code>sudo apt upgrade</code></td>
+<td>更新対象となる導入済みパッケージ。授業では実行不要</td>
+</tr>
+</tbody>
+</table>
+</div><h2>9.3 P3で導入前後を比較する</h2>
+<p>導入前に <code>command -v figlet</code> を試し、出力と直後の <code>echo $?</code> を確認する。練習帳P3で導入後に同じ操作を繰り返し、<code>figlet JDU</code> を実行する。表示が終わればプロセスも終了する。</p>
+<h2>9.4 実行場所から配布元のパッケージをたどる</h2>
+<p>Ubuntuに入っている <code>apt</code> 自身を例に、三つの質問を順に確かめる。</p>
+<pre class="bash"><code>command -v apt
+dpkg -S /usr/bin/apt
+dpkg-query -W -f='${Package} ${Version}\n' apt</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>出力例</th>
+<th>答えられる問い</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/usr/bin/apt</code></td>
+<td>シェルが実行するファイルはどれか</td>
+</tr>
+<tr class="even">
+<td><code>apt: /usr/bin/apt</code></td>
+<td>そのパスをどのパッケージが提供したか</td>
+</tr>
+<tr class="odd">
+<td><code>apt 2.…</code></td>
+<td>手元のパッケージの版は何か</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>command -v</code> は別名や組み込みを返すこともある。パスが別ファイルへのリンクなら <code>readlink -f</code> で実体も確認する。導入状態の確認には <code>dpkg-query -s apt</code> の <code>Status: install ok installed</code> を探す。</p>
+<h2>9.5 削除する前に範囲を見る</h2>
+<p><code>apt remove</code> はパッケージを削除し、一部の設定が残る。<code>apt purge</code> はパッケージ管理下の設定も削除する。<code>apt autoremove</code> は不要になった自動導入パッケージを整理する。どれも他の処理に影響し得るので、授業用サーバーではこの比較のために実行しない。</p>
+<blockquote>
+<p>切り分け　一覧にある、導入済み、コマンドが見つかる、プロセスが動いている。この四つはそれぞれ別の情報から確認する。</p>
+</blockquote>
+<h2>章末問題</h2>
+<h3>問1　<code>apt update</code>、<code>apt upgrade</code>、<code>apt install</code> の役割の違いを説明しよう。</h3>
+<h3>問2　<code>command -v figlet</code> と <code>dpkg -S /usr/bin/apt</code> がそれぞれ何を調べるか。</h3>
+<h3>問3　パッケージが正常に導入されていても、対応するプロセスが動いていない状況を一例挙げよう。</h3>
+<h3>実践問題　<code>figlet JDU</code> を実行できたのに、その直後の <code>ps</code> にfigletがない。導入に失敗したのか。</h3>
+<details class="answers"><summary>章末解答</summary><h3>問1</h3>
+<p><code>apt update</code> は利用可能なパッケージの一覧を更新する。<code>apt upgrade</code> は導入済みパッケージを新しいバージョンへ更新する。<code>apt install</code> は指定したパッケージを導入する。</p>
+<h3>問2</h3>
+<p><code>command -v figlet</code> はシェルが実行するコマンドのパスを調べる。<code>dpkg -S /usr/bin/apt</code> は、そのファイルを提供するパッケージを調べる。公開パスがシンボリックリンクなら、実体のパスを確認してから所属を調べる。</p>
+<h3>問3</h3>
+<p><code>figlet</code> を導入して、まだ実行していない場合。</p>
+<h3>実践問題</h3>
+<p><strong>答え</strong>　表示を終えて正常に終了した可能性が高い。パッケージの導入状態は <code>dpkg-query -s figlet</code>、実行場所は <code>command -v figlet</code> で別々に確認できる。</p>
+</details><h2>読み取り練習　どこまで確認できたか</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>観察したこと</th>
+<th>まだ確認していないこと</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>apt show</code> に説明が出た</td>
+<td>手元に導入されているか</td>
+</tr>
+<tr class="even">
+<td><code>dpkg-query -s</code> で導入済みと出た</td>
+<td>今のシェルでコマンド名が見つかるか</td>
+</tr>
+<tr class="odd">
+<td><code>command -v</code> で場所が分かった</td>
+<td>指定した入力で期待する結果が返るか</td>
+</tr>
+</tbody>
+</table>
+</div><p>P3では最後に短い文字列を渡し、表示される形を確かめる。</p>
+<h2>参考資料</h2>
+<ul>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/software/package-management/" rel="noreferrer" target="_blank">Install and manage packages</a>（2026-09-24確認）</li>
+<li>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/tutorial/managing-software/" rel="noreferrer" target="_blank">Managing your software</a>（2026-09-24確認）</li>
+<li>Ubuntu 24.04で調べるには <code>man apt</code>、<code>man dpkg-query</code>、<code>man dpkg</code></li>
+</ul>
+<section class="course-navigation"><h2>前後の教材</h2><nav class="pager" aria-label="前後の教材"><a class="button" rel="prev" href="ja-c08.html"><small>← 前のページ</small>C8 プログラム、プロセス、PID、シグナル</a><a class="button primary" rel="next" href="ja-p3.html"><small>次のページ →</small>P3 プロセスと導入状態を確認する</a></nav><h2>目次に戻る</h2><p><a class="button primary" href="index.html">目次に戻る</a></p></section></article></div></main></div>
+</body>
+</html>

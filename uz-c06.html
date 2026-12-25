@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>6-bob. User, group va login · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c06.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-c06.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c06.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details open><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html" aria-current="page"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C6 · Darslik</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/textbook/06-users-groups-sessions.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>6-bob. User, group va login</h1>
+<h2>6.1 User turlari va vazifalari</h2>
+<p>Linuxda odam ishlatadigan hisoblargina emas, <code>OS</code> va <code>service</code> <code>process</code>larini ishlatish uchun hisoblar ham bor. Linux ichkarida <code>user</code>ni <strong>UID (<code>user</code> ID)</strong>, <code>group</code>ni esa <strong>GID (<code>group</code> ID)</strong> raqami bilan ajratadi. Avval ularning vazifasi va huquqlari farqini ko‘raylik.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Turi</th>
+<th>Asosiy vazifasi</th>
+<th>Interaktiv login bilan aloqasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Administrator <code>root</code></td>
+<td>Butun tizimni boshqaradigan maxsus <code>user</code>. UID qiymati <code>0</code>.</td>
+<td>Hisob mavjud, lekin Ubuntuda odatda <code>root</code> paroli bilan bevosita login o‘chiriladi. Ruxsat berilgan <code>user</code> kerakli boshqaruv amalini <code>sudo</code> orqali bajaradi. <code>sudo</code> <code>command</code>ni administrator yoki boshqa <code>user</code> huquqi bilan bajarish mexanizmidir.</td>
+</tr>
+<tr class="even">
+<td>Oddiy <code>user</code></td>
+<td>Odamning o‘z ishini bajaradi. Masalan, <code>ssm-user</code> va <code>jduops</code>.</td>
+<td>Sozlama va <code>authentication</code> usuli ruxsat bersa, interaktiv login qiladi. Oddiy <code>user</code> bo‘lish avtomatik ravishda <code>sudo</code> huquqi bor degani emas.</td>
+</tr>
+<tr class="odd">
+<td><code>service</code> uchun <code>user</code></td>
+<td>Veb-<code>server</code> kabi <code>process</code>ni faqat kerakli huquqlar bilan ishlatadi. Masalan, <code>jduweb</code>.</td>
+<td>Odatda interaktiv login talab qilinmaydi. Ko‘pincha login <code>shell</code>i <code>/usr/sbin/nologin</code> qilib qo‘yiladi, ammo bu har bir <code>service</code> hisobiga majburiy qoida emas.</td>
+</tr>
+</tbody>
+</table>
+</div><p>Jadval Linuxning ichida <code>user</code>lar aynan uch turga qat’iy bo‘linganini anglatmaydi. Bu ularning vazifasini tushunish uchun qulay tasnif. Aslida qaysi amal mumkinligi hisob sozlamalari, <code>group</code>lar, har bir <code>file</code>ning <code>permission</code>i, <code>sudo</code> va SSH sozlamalari bilan belgilanadi. <code>root</code> hisobining mavjudligi bilan unga bevosita login qilish imkoniyati ham alohida masalalardir.</p>
+<p><code>ssm-user</code> kabi nomlar odam uchun qulay belgidir. <code>file</code> va <code>directory</code> egasi haqidagi ma’lumot tizim ichida raqamli UID/GID sifatida saqlanadi.</p>
+<pre class="bash"><code>id
+id jduops
+getent passwd root
+getent passwd jduops
+getent passwd jduweb
+getent group ops</code></pre>
+<p><code>id</code> hozir ishlayotgan <code>user</code>ning UID, <code>primary group</code> va <code>supplementary group</code>larini ko‘rsatadi. Argument sifatida <code>user</code> nomini bersangiz, uning ro‘yxatdan o‘tgan ma’lumotlarini tekshirasiz. <code>getent passwd USER</code> <code>user</code> nomi, UID, <code>primary group</code> GID, <code>home directory</code> va login <code>shell</code>ini ko‘rsatadi. Masalan, oxirgi maydon <code>/usr/sbin/nologin</code> bo‘lsa, bu hisob odatdagi interaktiv <code>shell</code> uchun ishlatilmaydi. <code>getent</code> faqat mahalliy <code>file</code>larni emas, tizim sozlagan nom xizmatlarini ham so‘raydi. Korporativ muhitda LDAP yoki Active Directory hisoblari ham natijaga kirishi mumkin.</p>
+<h2>6.2 Primary group va supplementary group</h2>
+<p>Har bir <code>user</code> uchun bittadan <strong><code>primary group</code></strong> belgilanadi. Ubuntuda yangi <code>user</code> yaratilganda, odatda uning nomi bilan bir xil maxsus <code>group</code> yaratiladi va <code>primary group</code> qilib qo‘yiladi. Lekin bu o‘zgarmas majburiy qoida emas. Kerak bo‘lsa, masalan <code>usermod -g</code> bilan o‘zgartirish mumkin.</p>
+<p>Bir <code>user</code> o‘z <code>primary group</code>idan tashqari bir nechta <strong><code>supplementary group</code></strong> a’zosi bo‘la oladi. Jamoaviy <code>file</code> yoki <code>directory</code>ga kirish berish uchun <code>primary group</code>ni o‘ylamasdan almashtirish o‘rniga, shu maqsad uchun tuzilgan <code>supplementary group</code>ga <code>user</code>ni qo‘shish ma’qul.</p>
+<p><a href="assets/figures/uz/fig09-user-group-membership.svg"><img src="assets/figures/uz/fig09-user-group-membership.svg" alt="Primary group va supplementary group" loading="lazy"></a></p>
+<p><strong>6-1-rasm. Har bir userning primary groupi va umumiy ishlash uchun qo‘llanadigan supplementary grouplar o‘rtasidagi munosabat.</strong></p>
+<p><code>supplementary group</code>ga qo‘shish va undan chiqarish uchun quyidagi <code>command</code>lardan foydalaniladi.</p>
+<pre class="bash"><code>sudo usermod -aG ops jduops
+sudo gpasswd -d jduviewer ops</code></pre>
+<p><code>usermod -aG</code>dagi <code>-a</code> (<code>append</code>) eski a’zoliklarni saqlagan holda yangisini qo‘shadi. Agar faqat <code>-G</code> ishlatib, <code>-a</code> tushirib qoldirilsa, ko‘rsatilmagan barcha eski <code>supplementary group</code>lardan <code>user</code> chiqarilishi mumkin. O‘zgartirgach, <code>id USER</code> bilan ma’lumotni qayta tekshiring.</p>
+<p><code>getent group ops</code> oxirida ko‘rinadigan a’zolar ro‘yxati shu <code>group</code>ga <code>supplementary group</code> sifatida kirganlarni tekshirishga yordam beradi. Lekin <code>ops</code> <code>primary group</code> bo‘lgan <code>user</code>ning nomi bu ro‘yxatda ko‘rinmasligi mumkin. Barcha a’zolarni aniqlash uchun <code>id USER</code> kabi vositalar bilan ham tekshiring.</p>
+<h2>6.3 Ro‘yxatdagi ma’lumot va ishlayotgan process huquqlari</h2>
+<p><code>group</code> a’zoligi o‘zgartirilganda, oldindan ishlab turgan <code>shell</code> <code>process</code>ining huquqlari va undagi <code>group</code>lar ro‘yxati avtomatik yangilanmaydi. Yangi ma’lumotni olish uchun qayta login qilish yoki yangi <code>session</code> boshlash kerak.</p>
+<pre class="bash"><code>id jduops
+sudo su - jduops
+id</code></pre>
+<p>Birinchi qatordagi <code>id jduops</code> tizimda ro‘yxatdan o‘tgan hisobni tekshiradi. <code>su -</code>dan keyingi <code>id</code> esa yangi login <code>shell</code> <code>process</code>i haqiqatda olgan huquqlarni ko‘rsatadi. <code>kernel</code> <code>permission</code>ni statik ro‘yxat yozuviga emas, amalni bajarayotgan <code>process</code>ning UID/GID qiymatlariga qarab tekshiradi.</p>
+<h2>6.4 <code>su</code> bilan boshqa userning shellini ochish</h2>
+<p><code>su</code> boshqa <code>user</code> huquqi bilan <code>command</code> bajarishga imkon beradi. Bu yerda boshqa <code>user</code> sifatida ishlashni davom ettirish uchun uning <code>shell</code>ini ochishni o‘rganamiz.</p>
+<pre class="bash"><code>su - jduops
+id -un
+pwd
+exit
+id -un</code></pre>
+<p><code>su - jduops</code> <code>jduops</code> huquqi bilan <code>login shell</code>ni boshlaydi. <code>-</code> belgisi shu <code>user</code> odatdagidek login qilgandagi muhitga yaqin muhitni yaratadi: uning <code>home directory</code>siga o‘tadi va <code>home directory</code>, <code>shell</code> kabi muhit o‘zgaruvchilarini boshlang‘ich holatga keltiradi. Almashgandan keyin <code>id -un</code> bilan <code>user</code> nomini, <code>pwd</code> bilan ish <code>directory</code>sini tekshiring.</p>
+<p>Asl <code>user</code>ning ro‘yxatdagi ma’lumotlari o‘zgarmaydi. Asl <code>shell</code> ichida boshqa <code>user</code>ning yangi <code>shell</code>i ochiladi. <code>exit</code> uni tugatib, oldingi <code>shell</code>ga qaytaradi. Oxirgi <code>id -un</code> asl <code>user</code>ga qaytganingizni tasdiqlaydi.</p>
+<p>Oddiy <code>user</code> bevosita <code>su - USER</code>ni ishlatsa, odatda maqsadli <code>user</code>ning paroli so‘raladi. Yuqoridagi misol shu parol orqali <code>authentication</code> qilish mumkin bo‘lgan muhit uchun berilgan. Darsdagi Ubuntuda keyingi bo‘limda tushuntiriladigan <code>sudo su - USER</code>dan foydalanamiz. Paroli sozlanmagan <code>user</code>ga bevosita <code>su</code> bilan o‘tish muvaffaqiyatli bo‘lishi shart emas.</p>
+<p><code>su</code> <strong>substitute user</strong> deb tushuntiriladi. Inglizcha <strong>substitute</strong> «o‘rniga qo‘yish, almashtirish» degani. Bu yerda <code>command</code> bajaradigan <code>user</code> boshqa <code>user</code> bilan almashtiriladi. <strong>Switch user</strong>, ya’ni «userni almashtirish», amalni eslab qolishga yordam beradigan ifodadir.</p>
+<h2>6.5 <code>sudo</code> bilan commandni boshqa user huquqi orqali bajarish</h2>
+<p><code>sudo</code> sozlamada ruxsat olgan <code>user</code>ga <code>command</code>ni administrator (<code>root</code>) yoki boshqa <code>user</code> huquqi bilan bajarishga imkon beradi. Oddiy <code>account</code> mavjudligining o‘zi <code>sudo</code> huquqini bermaydi. <code>sudoers</code> kabi sozlamalar kim, qaysi <code>user</code> huquqi bilan, qaysi <code>command</code>larni bajara olishini belgilaydi. Boshqaruv huquqi zarur amallar bilan cheklanishi kerak.</p>
+<p>Odatdagi sozlamada maqsadli <code>user</code> ko‘rsatilmasa, <code>command</code> <code>root</code> huquqi bilan bajariladi. Misolda faqat <code>sudo</code> qo‘shilgan <code>id -un</code> <code>root</code> sifatida ishlaydi. Keyingi <code>id -un</code> asl <code>shell</code>da bajarilib, asl <code>user</code> nomini ko‘rsatadi.</p>
+<pre class="bash"><code>sudo id -un
+id -un</code></pre>
+<p>Odatdagi sozlamada parol talab qilinsa, <code>sudo</code> uni ishga tushirgan <code>user</code>ning o‘z parolini so‘raydi. Bu maqsadli <code>user</code> parolini so‘raydigan <code>su</code>dan farq qiladi. <code>Authentication</code> usuli sozlamaga bog‘liq, parol so‘ramaydigan sozlama ham bo‘lishi mumkin.</p>
+<p>Bitta <code>command</code>ni boshqa <code>user</code> huquqi bilan bajarish uchun <code>sudo -u USER -- COMMAND</code> ishlatiladi. <code>-u USER</code> maqsadli <code>user</code>ni bildiradi, <code>--</code> esa <code>sudo</code> optionlari tugaganini ko‘rsatadi. Bunda interaktiv <code>shell</code> ochilmaydi. <code>Command</code> tugagach, asl <code>shell</code>da ishlashni davom ettirasiz.</p>
+<pre class="bash"><code>sudo -u jduweb -- test -r /srv/jdu-web/index.txt
+echo $?</code></pre>
+<p>Bu <code>jduweb</code> huquqi bilan <code>file</code>ni o‘qish mumkinligini tekshiradi. <code>test -r</code> muvaffaqiyatli bo‘lsa ham hech narsa ko‘rsatmaydi. Darhol keyingi <code>echo $?</code> o‘qish mumkin bo‘lsa <code>0</code>, mumkin bo‘lmasa <code>1</code> ko‘rsatadi. Orada boshqa <code>command</code> bajarilsa, tekshirilayotgan <code>exit status</code> o‘zgaradi. <code>root</code> <code>file</code>ni o‘qiy olishi <code>service user</code> ham o‘qiy olishini isbotlamaydi.</p>
+<p>Darsda boshqa <code>user</code>ning <code>shell</code>ida bir necha amalni davom ettirish uchun quyidagi birikma ishlatiladi.</p>
+<pre class="bash"><code>sudo su - jduops
+id
+pwd
+exit
+id -un</code></pre>
+<p>Bu bitta <code>command</code> nomi emas: <code>sudo</code> <code>su - jduops</code>ni ishga tushiradi. Odatdagi sozlamada <code>sudo</code> ruxsatni tekshirib, <code>su</code>ni <code>root</code> sifatida bajaradi. Keyin <code>su</code> <code>jduops</code>ning <code>login shell</code>ini ochadi. <code>exit</code> bilan qayting va <code>id -un</code> orqali asl <code>user</code>ni tekshiring.</p>
+<p><code>sudo</code> <strong>superuser do</strong>, ya’ni «administrator sifatida bajarish» deb tushuntiriladi. Uni <code>su</code>ning <strong>substitute user</strong> ifodasi bilan birga eslab qolish amallarni ajratishga yordam beradi. Hozirgi <code>sudo</code>da <code>-u</code> orqali <code>root</code>dan boshqa <code>user</code> ham ko‘rsatilishi mumkin. <strong>Nomlari o‘xshash bo‘lsa ham, <code>su</code> va <code>sudo</code> alohida commandlardir. Boshqa userning shellini ochib ishlash va ruxsat berilgan commandni boshqa user huquqi bilan bajarishni ajratib qo‘llang.</strong></p>
+<h2>6.6 Service user orqali process huquqlarini ajratish</h2>
+<p><code>service</code> uchun alohida <code>user</code> uning <code>process</code> huquqlarini odam ishlatadigan hisoblar va boshqa <code>service</code>lardan ajratadi. Masalan, veb-<code>server</code> <code>process</code>i <code>jduweb</code> sifatida ishlasa, <code>permission</code> <code>jduweb</code>ning UID va GID qiymatlariga qarab tekshiriladi. Shunda faqat <code>service</code>ga kerakli <code>file</code>larni o‘qish huquqini berish mumkin.</p>
+<pre class="bash"><code>getent passwd jduweb
+id jduweb</code></pre>
+<p><code>/usr/sbin/nologin</code> odatdagi login <code>shell</code>i o‘rnida ishga tushadigan, interaktiv loginni rad etib tugaydigan <code>program</code>dir. Shunday sozlama bo‘lsa ham hisob mavjud. <code>systemd</code> <code>service</code> sozlamasida ko‘rsatilgan <code>user</code> huquqi bilan <code>process</code> boshlay oladi. Odam shu hisob orqali interaktiv login qila olmasligi bilan <code>service process</code>ining shu UID nomidan <code>file</code>larga murojaat qilishi boshqa-boshqa masaladir.</p>
+<h2>6.7 Account, authentication va authorization</h2>
+<p><strong><code>account</code></strong> tizimda ro‘yxatdan o‘tgan <code>user</code> haqidagi ma’lumotdir. U <code>user</code> nomini UID, <code>primary group</code>, <code>home directory</code> va login <code>shell</code>i bilan bog‘laydi. “<code>ssm-user</code> <code>account</code>i bor” degani <code>server</code> shu nomni taniydi, xolos. Ulangan odam haqiqatda shu hisobdan foydalanishga haqli ekanini hali isbotlamaydi.</p>
+<p><strong><code>authentication</code></strong> ulangan tomon da’vo qilgan <code>account</code>ning haqiqiy foydalanuvchisi ekanini tekshirishdir. Parol usulida maxfiy parol, SSH <code>public key authentication</code>da tegishli <code>private key</code>ga egalik tekshiriladi. Ochiq kalit bilan ishlaganda, ulanish maqsadidagi <code>user</code>ning <code>~/.ssh/authorized_keys</code> <code>file</code>iga <code>public key</code> kiritiladi. <code>private key</code>ning o‘zi <code>server</code>ga yuborilmaydi.</p>
+<p><strong><code>authorization</code></strong> muayyan tomon aniq bir amalni bajara olishini hal qilishdir. SSHda hisob va <code>server</code> sozlamalari ulanish mumkinligini ham belgilaydi. Ulangandan keyin <code>file</code>ni o‘qish, yozish yoki <code>command</code>ni administrator huquqi bilan bajarish har biri alohida qoida bilan tekshiriladi. Login muvaffaqiyatli bo‘lishi barcha amallarga ruxsat degani emas.</p>
+<p>SSH orqali <code>ssm-user</code> sifatida ulanishni shu uch tushunchaga ajrating.</p>
+<ol type="1">
+<li><strong><code>account</code>:</strong> ulanish tomonida <code>ssm-user</code> ro‘yxati bor. Tizim uning UID, <code>home directory</code> va boshqa ma’lumotlarini topa oladi. Hisob bo‘lmasa, odatdagi <code>session</code>ni shu <code>user</code> nomidan boshlay olmaydi.</li>
+<li><strong><code>authentication</code>:</strong> ulanuvchi <code>private key</code>dan foydalanadi; ulanish tomonidagi tizim u <code>ssm-user</code> uchun ro‘yxatdagi <code>public key</code>ga mosligini tekshiradi. Kalit mos bo‘lmasa, <code>account</code> mavjud bo‘lsa ham tekshiruvdan o‘tilmaydi.</li>
+<li><strong><code>authorization</code>:</strong> SSH sozlamalari ulanishga yo‘l qo‘ygach ham, yangi <code>process</code> <code>ssm-user</code>ning UID va <code>group</code>lariga mos huquqlar bilan cheklanadi. Masalan, boshqa <code>user</code>gagina o‘qish mumkin bo‘lgan <code>file</code>ni o‘qiy olmaydi. <code>sudo</code> huquqi ham alohida sozlama bilan belgilanadi.</li>
+</ol>
+<p>Bu tushunchaviy ajratishdir; SSH <code>program</code>ining ichki amallari aniq vaqt tartibini ifodalamaydi. SSH kaliti to‘g‘ri bo‘lsa ham, SSHga oid kirish cheklovi yoki <code>account</code> sozlamasi sababli interaktiv <code>shell</code> ochilmasligi mumkin. <code>service user</code> esa SSH bilan login qilmasdan, <code>systemd</code> tomonidan belgilangan UID bilan <code>process</code> boshlashi mumkin. <strong>Account mavjudligi, login huquqi va processning biror amalni bajarish huquqi alohida qarorlardir.</strong></p>
+<h2>Bob yakunidagi savollar</h2>
+<h3>1-savol. Primary group va supplementary group farqi nima? Umumiy directory misolida tushuntiring.</h3>
+<h3>2-savol. Group ro‘yxati o‘zgarsa ham ochiq shell nega darhol yangilanmaydi? Nimani qayta boshlash kerak?</h3>
+<h3>3-savol. Nima uchun <code>sudo -u jduweb -- test -r FILE</code> o‘rniga root nomidan <code>cat FILE</code> ishlatib bo‘lmaydi?</h3>
+<details class="answers"><summary>Bob yakunidagi javoblar</summary><h3>1-savol</h3>
+<p><strong>Javob:</strong> <code>primary group</code> har bir <code>user</code>ga majburiy belgilanadigan asosiy <code>group</code>. <code>supplementary group</code> qo‘shimcha a’zolikdir. Bir necha <code>user</code> umumiy <code>directory</code> bilan ishlashi uchun alohida <code>group</code> tuzilib, kerakli <code>user</code>lar unga qo‘shiladi.</p>
+<h3>2-savol</h3>
+<p><strong>Javob:</strong> Ishlab turgan <code>shell</code> ishga tushganda olgan UID va <code>group</code> huquqlarini saqlaydi. Yangi <code>group</code>lar ro‘yxatini olish uchun qayta login qilish yoki yangi <code>session</code> boshlash kerak.</p>
+<h3>3-savol</h3>
+<p><strong>Javob:</strong> <code>root</code> <code>file</code>ni o‘qiy olishi <code>jduweb</code> <code>process</code>ida ham o‘qish <code>permission</code>i borligini bildirmaydi. <code>sudo -u jduweb</code> aynan <code>jduweb</code> huquqi bilan o‘qish mumkinligini tekshiradi.</p>
+</details><h2>Foydalanilgan manbalar</h2>
+<ul>
+<li><p>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/security/user-management/" rel="noreferrer" target="_blank">User management</a> (2026-09-24 kuni tekshirilgan; <code>root</code>, oddiy va tizim <code>user</code>lari)</p></li>
+<li><p>Ubuntu Server documentation, <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" rel="noreferrer" target="_blank">OpenSSH server</a> (2026-09-24 kuni tekshirilgan; ochiq kalit bilan <code>authentication</code> va <code>authorized_keys</code>)</p></li>
+<li><p>Ubuntu 24.04 man pages, <a href="https://manpages.ubuntu.com/manpages/noble/man8/adduser.8.html" rel="noreferrer" target="_blank">adduser(8)</a>, <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noreferrer" target="_blank">systemd.exec(5)</a> (2026-09-24 kuni tekshirilgan; <code>service user</code> va <code>process</code>ni ishga tushirish)</p></li>
+<li><p>Linux man-pages, <a href="https://man7.org/linux/man-pages/man5/passwd.5.html" rel="noreferrer" target="_blank">passwd(5)</a>, <a href="https://man7.org/linux/man-pages/man7/credentials.7.html" rel="noreferrer" target="_blank">credentials(7)</a> (2026-09-24 kuni tekshirilgan; UID/GID, login <code>shell</code>i va <code>process</code> huquqlari)</p></li>
+<li><p>Ubuntu 24.04 amaliy muhitidagi <code>man id</code>, <code>man getent</code>, <code>man usermod</code>, <code>man gpasswd</code>, <code>man su</code>, <code>man sudo</code> (nashrdan oldin tekshiriladi)</p></li>
+<li><p>util-linux: <a href="https://github.com/util-linux/util-linux/blob/master/login-utils/su.1.adoc" rel="noreferrer" target="_blank">su(1)</a> (2026-10-13 tekshirilgan: substitute user, login shell va authentication)</p></li>
+<li><p>Ubuntu Server: <a href="https://ubuntu.com/server/docs/tutorial/welcome-to-the-terminal/" rel="noreferrer" target="_blank">Welcome to the terminal</a> (2026-10-13 tekshirilgan: superuser do)</p></li>
+<li><p>Sudo: <a href="https://github.com/sudo-project/sudo/blob/main/docs/sudo.man.in" rel="noreferrer" target="_blank">sudo manual</a> (2026-10-13 tekshirilgan: ruxsat, maqsadli user va authentication)</p></li>
+</ul>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-m1.html"><small>← Oldingi sahifa</small>M1 Shell, path, file, and text</a><a class="button primary" rel="next" href="uz-c07.html"><small>Keyingi sahifa →</small>C7 Permission va umumiy directory</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: https:; base-uri 'none'; form-action 'none'">
+<meta name="source-revision" content="21c453edc0941cf996b625fe60dffed6d5b8e152">
+<title>10-bob. Systemd va service · JDU</title>
+<link rel="stylesheet" href="portal.css?v=21c453edc0941cf996b625fe60dffed6d5b8e152">
+<link rel="stylesheet" href="assets/reading.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Materialga oʻtish</a>
+<header><div class="bar"><a class="brand" href="uz.html"><span>JDU</span></a><nav class="languages" aria-label="Language"><a href="uz-c10.html" lang="uz" hreflang="uz" aria-current="page">Oʻzbekcha</a><a href="ru-c10.html" lang="ru" hreflang="ru">Русский</a><a href="ja-c10.html" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Oʻquv rejasi"><div class="sidebar-page-links"><a class="sidebar-home" href="uz.html">1． Oʻquv rejasi</a><a class="sidebar-home" href="uz-setup.html">2． Muhitni dastlabki sozlash</a></div><details><summary>3． Operatsion tizim va shell asoslari</summary><ul><li><a href="uz-c01.html"><span class="code">C1</span><span class="item-title">Kompyuter va operatsion tizim</span></a></li><li><a href="uz-c02.html"><span class="code">C2</span><span class="item-title">Unixdan hozirgi operatsion tizimlargacha</span></a></li><li><a href="uz-c03.html"><span class="code">C3</span><span class="item-title">GUI, CLI, terminal va shell</span></a></li><li><a href="uz-p0.html"><span class="code">P0</span><span class="item-title">Environment and OS</span></a></li></ul></details><details><summary>4． Fayllar va kiritish-chiqarish</summary><ul><li><a href="uz-c04.html"><span class="code">C4</span><span class="item-title">File, directory, path va tahrirlash</span></a></li><li><a href="uz-c05.html"><span class="code">C5</span><span class="item-title">Matn va kirish-chiqishni birlashtirish</span></a></li><li><a href="uz-p1.html"><span class="code">P1</span><span class="item-title">Shell, path, file, text</span></a></li><li><a href="uz-m1.html"><span class="code">M1</span><span class="item-title">Shell, path, file, and text</span></a></li></ul></details><details><summary>5． Foydalanuvchilar va ruxsatlar</summary><ul><li><a href="uz-c06.html"><span class="code">C6</span><span class="item-title">User, group va login</span></a></li><li><a href="uz-c07.html"><span class="code">C7</span><span class="item-title">Permission va umumiy directory</span></a></li><li><a href="uz-p2.html"><span class="code">P2</span><span class="item-title">User, group, permission, setgid</span></a></li><li><a href="uz-m2.html"><span class="code">M2</span><span class="item-title">User, group, permission, and sudo</span></a></li></ul></details><details><summary>6． Jarayonlar va paketlar</summary><ul><li><a href="uz-c08.html"><span class="code">C8</span><span class="item-title">Program, process, PID va signal</span></a></li><li><a href="uz-c09.html"><span class="code">C9</span><span class="item-title">Package va dastur o‘rnatish</span></a></li><li><a href="uz-p3.html"><span class="code">P3</span><span class="item-title">Process va package</span></a></li><li><a href="uz-m3.html"><span class="code">M3</span><span class="item-title">Process and package</span></a></li></ul></details><details open><summary>7． Xizmatlarni boshqarish</summary><ul><li><a href="uz-c10.html" aria-current="page"><span class="code">C10</span><span class="item-title">Systemd va service</span></a></li><li><a href="uz-p4.html"><span class="code">P4</span><span class="item-title">systemd service</span></a></li><li><a href="uz-m4.html"><span class="code">M4</span><span class="item-title">systemd service</span></a></li></ul></details><details><summary>8． Ulanish va jurnallarni tekshirish</summary><ul><li><a href="uz-c11.html"><span class="code">C11</span><span class="item-title">Service holatini socket, HTTP va log orqali kuzatish</span></a></li><li><a href="uz-p5.html"><span class="code">P5</span><span class="item-title">Port, socket, HTTP, journal</span></a></li><li><a href="uz-m5.html"><span class="code">M5</span><span class="item-title">Port, socket, and log</span></a></li></ul></details><details><summary>9． SSH va fayl uzatish</summary><ul><li><a href="uz-c12.html"><span class="code">C12</span><span class="item-title">SSH orqali masofadan boshqarish va file uzatish</span></a></li><li><a href="uz-p6.html"><span class="code">P6</span><span class="item-title">SSH, remote command, scp</span></a></li><li><a href="uz-m6.html"><span class="code">M6</span><span class="item-title">SSH and remote operation</span></a></li></ul></details><details><summary>10． Yakuniy topshiriq va xulosa</summary><ul><li><a href="uz-m7.html"><span class="code">M7</span><span class="item-title">Integrated Ubuntu check</span></a></li><li><a href="uz-afterword.html"><span class="code">END</span><span class="item-title">Kitob yakuni</span></a></li></ul></details><details><summary>11． Umumiy qoidalar va lug‘at</summary><ul><li><a href="uz-practice.html"><span class="code">P</span><span class="item-title">Ubuntu and OS Foundations — to‘liq ko‘rsatmalar bilan mashqlar</span></a></li><li><a href="uz-missions.html"><span class="code">M</span><span class="item-title">Ubuntu and OS Foundations — mustaqil topshiriqlar: Mission Guide</span></a></li><li><a href="uz-reference.html"><span class="code">REF</span><span class="item-title">Ubuntu va OS asoslari: atamalar va commandlar jadvali</span></a></li></ul></details></nav><main id="main" tabindex="-1"><div class="reader"><div class="reader-bar"><span>C10 · Darslik</span><a href="https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/21c453edc0941cf996b625fe60dffed6d5b8e152/2026/materials/ubuntu_os_foundations/docs/uz/textbook/10-services-and-systemd.md">GitHubʻda koʻrish ↗</a></div><p class="notice">Tarjima dastlabki nusxa. Ayrim yangilanishlar faqat yaponcha matnda bor.</p><article lang="uz" class="markdown markdown-body"><h1>10-bob. Systemd va service</h1>
+<h2>10.1 Service nima?</h2>
+<p><strong><code>service</code></strong> — foydalanuvchi har safar <code>terminal</code>dan qo‘lda ishga tushirmasa ham, <code>OS</code> fonda boshqaradigan va davomli funksiya beradigan <code>program</code>. Veb-<code>server</code>, SSH <code>server</code>, vaqtni sinxronlash va <code>log</code>larni boshqarish bunga misol. Biroq tizimdagi har bir <code>process</code> <code>service</code> emas. Har bir <code>service</code> ham tarmoqda kutadigan <code>port</code>ga ega bo‘lishi shart emas.</p>
+<p>Ubuntu 24.04da <code>systemd</code> PID 1 sifatida boshlanadi va turli <code>service</code>larni markaziy tarzda boshqaradi. <code>systemd</code> ularning aniq ishini o‘zi bajarmaydi. U <code>service</code>larni boshlash, to‘xtatish, bog‘liqliklarini tartiblash, holatini kuzatish va tizim ishga tushganda avtomatik boshlashni boshqaradigan **<code>service manager</code>**dir.</p>
+<h2>10.2 Unit file — sozlama; process — joriy ish</h2>
+<p><code>systemd</code> resurslarni <strong><code>unit</code></strong> deb ataladigan boshqaruv birliklari orqali boshqaradi. <code>service</code>ni belgilaydigan <code>.service</code> <code>unit file</code>ida qaysi bajariladigan <code>file</code>ni, qaysi <code>user</code> huquqi bilan va qaysi ish <code>directory</code>sida boshlash yoziladi.</p>
+<pre class="ini"><code>[Service]
+User=jduapp
+WorkingDirectory=/srv/jdu-status
+ExecStart=/usr/bin/python3 /srv/jdu-status/server.py</code></pre>
+<ul>
+<li><code>User</code>: <code>service process</code>i ishlaydigan <code>user</code>.</li>
+<li><code>WorkingDirectory</code>: <code>process</code> boshlangandagi joriy ish <code>directory</code>si.</li>
+<li><code>ExecStart</code>: ishga tushiriladigan <code>program</code>ning <code>absolute path</code>i va argumentlari.</li>
+</ul>
+<pre class="bash"><code>systemctl cat jdu-status.service</code></pre>
+<p><code>systemctl cat</code> diskdagi <code>unit file</code>ini va uning ayrim sozlamalarini almashtiradigan <code>drop-in</code> yozuvlarini ko‘rsatadi. <code>file</code> o‘zgartirilib, hali <code>daemon-reload</code> bajarilmagan bo‘lsa, ko‘rsatilgan matn bilan <code>systemd</code> xotirasidagi sozlama farq qilishi mumkin.</p>
+<p><a href="assets/figures/uz/fig14-systemd-service-lifecycle.svg"><img src="assets/figures/uz/fig14-systemd-service-lifecycle.svg" alt="Unit, systemd, service processi va kernel munosabati" loading="lazy"></a></p>
+<p><strong>10-1-rasm. Unit — sozlama, systemd — boshqaruvchi, service processi esa haqiqiy ishni bajaruvchi.</strong></p>
+<h2>10.3 Active va enabled boshqa-boshqa holatlar</h2>
+<pre class="bash"><code>systemctl is-active jdu-status.service
+systemctl is-enabled jdu-status.service</code></pre>
+<ul>
+<li><strong>active / inactive</strong>: <code>service process</code>i hozir xotirada ishlayaptimi yoki to‘xtaganmi.</li>
+<li><strong>enabled / disabled</strong>: tizim keyingi safar yoqilganda shu <code>unit</code> avtomatik boshlanishga sozlanganmi.</li>
+</ul>
+<p>Shunday qilib, “hozir <code>active</code>, ammo keyingi yuklanishda avtomatik boshlanmaydigan <code>disabled</code>” holati mumkin. “Hozir <code>inactive</code>, ammo keyingi yuklanishda avtomatik boshlanadigan <code>enabled</code>” holati ham mumkin. Darhol boshlash (<code>start</code>) va avtomatik boshlanishni yoqish (<code>enable</code>) ikki alohida amaldir.</p>
+<pre class="bash"><code>sudo systemctl start jdu-status.service
+sudo systemctl enable jdu-status.service</code></pre>
+<p><code>enable --now</code> ikkala amalni birga bajaradi.</p>
+<h2>10.4 Start, stop, restart va reload</h2>
+<ul>
+<li><strong>start</strong>: to‘xtagan <code>service process</code>ini boshlaydi.</li>
+<li><strong>stop</strong>: ishlayotgan <code>service process</code>ini to‘xtatadi.</li>
+<li><strong>restart</strong>: to‘xtatib, yana boshlaydi; qisqa xizmat uzilishi yuz beradi.</li>
+<li><strong>reload</strong>: <code>process</code>ni to‘xtatmay, uning sozlamasini qayta o‘qishni so‘raydi. Hamma <code>service</code> buni qo‘llamaydi.</li>
+</ul>
+<p><code>unit file</code>i o‘zgargandan keyin <code>systemd</code>ning o‘ziga yangi sozlamani o‘qitadigan <code>systemctl daemon-reload</code> va <code>service process</code>idan o‘z sozlamasini qayta o‘qishni so‘raydigan <code>reload</code> mutlaqo boshqa amallardir.</p>
+<h2>10.5 Unit sozlamasi va haqiqiy processni solishtirish</h2>
+<pre class="bash"><code>systemctl status jdu-status.service
+systemctl show --property MainPID --value jdu-status.service</code></pre>
+<p>8-bobda Main PID orqali <code>process</code> topilgan edi. Endi <code>unit</code>dagi <code>User=</code>, <code>ExecStart=</code>, <code>WorkingDirectory=</code> qiymatlarini amaldagi <code>process</code> bilan solishtiring. <code>systemctl status</code> <code>unit</code> yuklanganini, ishlayotganini (<code>active</code>), Main PID va yaqindagi <code>log</code>larni ko‘rsatadi. Natija uzun bo‘lsa <code>pager</code> ochilishi mumkin; undan <code>q</code> bilan chiqing. <code>systemctl show</code> kerakli <code>property</code> qiymatini alohida chiqaradi.</p>
+<p>Main PIDni olgach, <code>unit</code> sozlamasi va ishlab turgan <code>process</code> mosligini tekshiring. Quyidagi <code>1234</code> faqat misol uchun: uni o‘z serveringizda ko‘rsatilgan Main PIDga almashtiring.</p>
+<pre class="bash"><code>ps -p 1234 -o pid,user,comm,args
+sudo readlink -f /proc/1234/cwd</code></pre>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th><code>unit</code> sozlamasi</th>
+<th>Haqiqiy <code>process</code>da tekshiriladigan joy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>User=</code></td>
+<td><code>ps</code>dagi USER ustuni</td>
+</tr>
+<tr class="even">
+<td><code>ExecStart=</code></td>
+<td><code>ps</code>dagi args ustuni va <code>/proc/PID/cmdline</code></td>
+</tr>
+<tr class="odd">
+<td><code>WorkingDirectory=</code></td>
+<td><code>/proc/PID/cwd</code> ishora qiladigan manzil</td>
+</tr>
+</tbody>
+</table>
+</div><h2>10.6 Active bo‘lish funksiyaning to‘g‘riligini isbotlamaydi</h2>
+<p><code>systemd</code> <code>process</code>ni <code>active</code> deb ko‘rsatsa ham, foydalanuvchiga to‘g‘ri javob qaytmasligi mumkin. Masalan, kontent <code>file</code>iga <code>permission</code> yetmasligi, kutilmagan IP manzilda kutishi (<code>listen</code>) yoki ilova ichida xato bo‘lishi mumkin. Keyingi bobda <code>service</code> boshqaruv holatidan tashqari <code>process</code>, <code>socket</code>, HTTP <code>response</code> va <code>log</code> ham tekshiriladi.</p>
+<h2>10.7 Systemctl status hamma processni ko‘rsatmaydi</h2>
+<p><code>systemctl status</code>ni argumentsiz bajarish butun tizimning qisqa holati va <code>process tree</code>ni ko‘rsatadi. Ayrim <code>unit</code> tafsilotlarini ko‘rish qiyin bo‘lishi mumkin. Muayyan <code>service</code> uchun uning <code>unit</code> nomini aniq kiriting.</p>
+<pre class="bash"><code>systemctl status systemd-journald.service --no-pager
+systemctl list-units --type=service 'systemd-*'</code></pre>
+<p>Foydalanuvchi <code>terminal</code>da boshlagan <code>shell</code> kabi ko‘plab <code>process</code>lar <code>systemd</code>ning <code>service unit</code>i ostida ishlamaydi. Butun tizimdagi <code>process</code>larni ko‘rish uchun <code>ps</code>, <code>systemd</code> boshqaradigan <code>service</code>lar holati uchun <code>systemctl</code> ishlatiladi.</p>
+<h2>Bob yakunidagi savollar</h2>
+<h3>1-savol</h3>
+<p>Unit file, systemd va service processi vazifalari nimasi bilan farqlanadi?</p>
+<h3>2-savol</h3>
+<p>Service <code>active</code> va <code>disabled</code> bo‘lishi bir vaqtda mumkinmi? Bu nimani anglatadi?</p>
+<h3>3-savol</h3>
+<p>Unit fileda belgilangan <code>WorkingDirectory</code> ishlab turgan processga qo‘llanganini <code>/proc</code> orqali qanday tekshirasiz?</p>
+<details class="answers"><summary>Bob yakunidagi javoblar</summary><h3>1-savol</h3>
+<p><strong>Javob:</strong> <code>unit file</code> ishga tushirish usuli kabi sozlamalarni saqlaydi. <code>systemd</code> shu sozlamalarga ko‘ra <code>service</code>ni boshqaradi. <code>service process</code>i esa haqiqiy ishni bajaradigan ishlab turgan <code>program</code>dir.</p>
+<h3>2-savol</h3>
+<p><strong>Javob:</strong> Ha. <code>active</code> hozir ishlayotganini, <code>disabled</code> esa keyingi yuklanishda avtomatik boshlanish yoqilmaganini bildiradi. Qo‘lda <code>start</code> qilingan <code>service</code> shunday bo‘lishi mumkin.</p>
+<h3>3-savol</h3>
+<p><strong>Javob:</strong> <code>systemctl show --property MainPID --value unit_name</code> bilan asosiy PIDni toping. <code>readlink -f /proc/PID/cwd</code> shu <code>process</code>ning hozirgi ish <code>directory</code>sini ko‘rsatadi. Natijani <code>unit file</code>dagi <code>WorkingDirectory=</code> bilan solishtiring.</p>
+</details><h2>Foydalanilgan manbalar</h2>
+<ul>
+<li>Ubuntu 24.04 <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemctl.1.html" rel="noreferrer" target="_blank">systemctl(1)</a>, <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noreferrer" target="_blank">systemd.exec(5)</a>, <a href="https://manpages.ubuntu.com/manpages/noble/man5/proc_pid_cwd.5.html" rel="noreferrer" target="_blank">proc_pid_cwd(5)</a> (2026-09-24 kuni tekshirilgan)</li>
+<li>Ochiq Lab v1.0.0dagi P4/M4 <code>unit</code> va <code>checker</code> (Labga xos qiymatlar uchun asosiy manba)</li>
+</ul>
+<section class="course-navigation"><h2>Oldingi va keyingi materiallar</h2><nav class="pager" aria-label="Oldingi va keyingi materiallar"><a class="button" rel="prev" href="uz-m3.html"><small>← Oldingi sahifa</small>M3 Process and package</a><a class="button primary" rel="next" href="uz-p4.html"><small>Keyingi sahifa →</small>P4 systemd service</a></nav><h2>Mundarijaga qaytish</h2><p><a class="button primary" href="uz.html">Mundarijaga qaytish</a></p></section></article></div></main></div>
+</body>
+</html>
