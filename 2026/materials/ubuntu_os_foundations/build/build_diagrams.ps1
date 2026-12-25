@@ -1,11 +1,16 @@
 [CmdletBinding()]
-param()
+param([switch]$Legacy)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
 $sourceRoot = Join-Path $root 'assets\figure-sources-v1.2'
+if (-not $Legacy) {
+    & python (Join-Path $sourceRoot 'draw_ja.py')
+    if ($LASTEXITCODE -ne 0) { throw "Japanese figure generation failed" }
+    return
+}
 $d2Root = Join-Path $sourceRoot 'd2'
 $typstRoot = Join-Path $sourceRoot 'typst'
 $freezeRoot = Join-Path $sourceRoot 'freeze'

@@ -1,6 +1,24 @@
-# 教材の再生成
+# 日本語4冊の再生成
 
-このディレクトリのMarkdownと生成プログラムから、図、HTML、A4 PDFを再生成できる。
+教材ディレクトリで実行します。章別Markdownが本文の正本、[draw_ja.py](assets/figure-sources-v1.2/draw_ja.py)が本文用SVG 20点の生成元です。日本語版ではPandocでMarkdownをHTMLにし、同じHTMLをWeasyPrintでA4に組みます。図は配布HTMLから相対参照するため、HTMLだけを切り離して移動する場合は画像へのパスも調整してください。
+
+Python 3.11以降、Pandoc 3、WeasyPrint用のPango、Noto Sans CJK JP（標準と太字）、Liberation Monoを用意します。検証環境はLinux、Python 3.12、Pandoc 3.1.11.1です。
+
+```bash
+python -m pip install -r requirements.txt
+python build/build_ja.py
+python build/check_ja.py
+python build/sync_legacy_paths.py
+python build/sync_legacy_paths.py --check
+```
+
+`build/build_ja.py` は図も再生成します。1冊だけの場合は `textbook`、`guided_practice`、`missions`、`reference` のいずれかを引数に指定します。出力先は `output/html/` と `output/pdf/` です。教科書本文では `<!-- page -->` の位置で改ページします。用紙からあふれる場合は文量や表の配置を確認してください。文字組みは [ja.css](build/ja.css) で調整できます。
+
+表示の検査に加え、リポジトリ直下で `bash 2026/lab/tests/run-tests.sh` を実行します。練習帳と自力課題は日本語の配布コピーも同時に更新します。
+
+## 旧版および翻訳版の生成記録
+
+旧日本語の本文生成手順は現在の4冊には使用しません。翻訳版では従来のフォントと生成環境を使用します。翻訳を更新する際は [翻訳状態](localization/README.md) を先に確認してください。
 
 ## 必要環境
 
@@ -27,7 +45,7 @@ $env:JDU_FONT_SERIF='C:\path\to\NotoSerifJP-Regular.ttf'
 
 Linuxでは同じ名前の環境変数をexportする。
 
-## 生成順序
+## 旧版の生成順序
 
 repositoryの教材version directoryで実行する。
 
@@ -67,13 +85,13 @@ python build/sync_legacy_paths.py
 
 ロシア語図21点は`assets/figures/ru/`に、A4 PDF 4冊は`output/pdf/*_ru.pdf`に生成する。`docs/en/`は将来作成する。
 
-現行図はSVGである。PDF生成時には、同じ生成元から作る高解像度PNGを使用し、日本語の字体と配置を固定する。旧版のPNG 21点は比較と復元のために同じ`assets/figures/`へ保持するが、現行本文からは参照しない。
+旧版の図はSVGである。PDF生成時には、同じ生成元から作る高解像度PNGを使用し、日本語の字体と配置を固定する。旧版のPNG 21点は比較と復元のために同じ`assets/figures/`へ保持するが、旧版本文からは参照しない。
 
 ## 正本と生成物
 
 - 内容の正本: `docs/<language-code>/`
-- 現行図の生成元: `assets/figure-sources-v1.2/`
-- 現行図の一括生成: `build/build_diagrams.ps1`
+- 旧版図の生成元: `assets/figure-sources-v1.2/`
+- 旧版図の一括生成: `build/build_diagrams.ps1`
 - 旧版PNGの生成元: `build/generate_figures.py`
 - HTML/PDF生成元: `build/build_materials.py`
 - 旧教材URLの互換層: `build/sync_legacy_paths.py`と`compatibility-manifest.json`

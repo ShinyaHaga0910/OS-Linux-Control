@@ -6,7 +6,7 @@
 
 旧教材パスの`v1.0.0/`は互換用です。旧Markdownから現行資料へ移動でき、旧PDF・HTML・画像のURLも現行の生成コピーを返します。正本はこのディレクトリにあり、互換コピーは手動で編集しません。
 
-Linux未経験の学生が、コンピューター、OS、Linuxの機能を理由と仕組みから学ぶA4縦の教科書です。章別Markdownを本文の正本とし、説明図20点と歴史写真1点を組み込みました。PPTXは作成していません。現行の演習・課題と実行環境は[Labの案内](../../lab/README.md)を参照してください。`2026/v1.0.0/`の旧Labとは区別します。
+Linux未経験の学生が、コンピューター、OS、Linuxの機能を理由と仕組みから学ぶA4縦の教科書です。章別Markdownを本文の正本とし、説明図20点、章ごとの実践問題、歴史写真1点を組み込みました。PPTXは作成していません。現行の演習・課題と実行環境は[Labの案内](../../lab/README.md)を参照してください。`2026/v1.0.0/`の旧Labとは区別します。
 
 ## 学生向けの教材
 
@@ -20,7 +20,7 @@ PDFは次の一覧から開けます。
 | ロシア語（翻訳初稿） | [PDF](./output/pdf/ubuntu_os_textbook_ru.pdf) | [PDF](./output/pdf/ubuntu_os_guided_practice_ru.pdf) | [PDF](./output/pdf/ubuntu_os_missions_ru.pdf) | [PDF](./output/pdf/ubuntu_os_reference_ru.pdf) |
 | ウズベク語（翻訳初稿） | [PDF](./output/pdf/ubuntu_os_textbook_uz.pdf) | [PDF](./output/pdf/ubuntu_os_guided_practice_uz.pdf) | [PDF](./output/pdf/ubuntu_os_missions_uz.pdf) | [PDF](./output/pdf/ubuntu_os_reference_uz.pdf) |
 
-ロシア語・ウズベク語のMarkdownとPDFは現行日本語版に内容を同期した翻訳初稿です。採点条件の正本は日本語版です。母語話者による校閲と学生試読は未実施です。[翻訳の管理](./localization/README.md)で状態を確認できます。
+2026年12月25日の日本語改訂は、ロシア語・ウズベク語の翻訳初稿には未反映です。採点要件に変更はありません。採点条件の正本は日本語版です。母語話者による校閲と学生試読は未実施です。[翻訳の管理](./localization/README.md)で状態を確認できます。
 
 ## 教材と制作元
 
@@ -63,7 +63,7 @@ CPU・メモリ・保存領域の役割とOSがそれらを管理する理由は
 
 [ロシア語版](./docs/ru/README.md)もChatGPTで教科書12章・巻末・練習・課題・参照資料、図21点、A4 PDF 4冊の初稿を作成しました。ロシア語で定着したIT用語を用い、コマンド等のリテラル値は保持しています。ロシア語話者の校閲と学生試読は未実施です。
 
-ウズベク語・ロシア語の練習原稿とPDFは2026年10月9日に現行日本語版へ同期しました。母語話者による校閲と学生試読は未実施です。
+ウズベク語・ロシア語の練習原稿とPDFは2026年10月9日に当時の日本語版へ同期しました。母語話者による校閲と学生試読は未実施です。
 
 ## 設計と検証
 

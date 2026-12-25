@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+# RU/UZ builders still import the ReportLab functions below.
+if __name__ == "__main__":
+    import runpy
+    from pathlib import Path
+    runpy.run_path(str(Path(__file__).with_name("build_ja.py")), run_name="__main__")
+    raise SystemExit(0)
+
 from pathlib import Path
 import html
 import os
@@ -386,21 +393,3 @@ def build_pdf(title, subtitle, sources, output, chapters=False, meta=None):
         if chapters and index>0: story.append(PageBreak())
         story.extend(blocks_to_story(src,pagebreak_h1=False))
     doc.build(story)
-
-
-def main():
-    chapters=sorted(TEXTBOOK.glob("*.md"))
-    sets=[
-        ("オペレーティングシステムとLinuxの基本操作","",chapters,"ubuntu_os_textbook_ja"),
-        ("Ubuntu・OS基礎 練習課題と解答例","P0～P6 課題と操作手順",[ROOT/"docs/ja/practice.md"],"ubuntu_os_guided_practice_ja"),
-        ("Ubuntu・OS基礎 自力課題","M1～M7 Mission Guide",[ROOT/"docs/ja/missions.md"],"ubuntu_os_missions_ja"),
-        ("Ubuntu・OS基礎 参照資料","用語集・コマンド早見表",[ROOT/"docs/ja/reference.md"],"ubuntu_os_reference_ja"),
-    ]
-    for title,subtitle,sources,stem in sets:
-        build_html(title,sources,HTML_OUT/f"{stem}.html")
-        build_pdf(title,subtitle,sources,PDF_OUT/f"{stem}.pdf",chapters=(stem=="ubuntu_os_textbook_ja"))
-        print(f"built {stem}")
-
-
-if __name__ == "__main__":
-    main()

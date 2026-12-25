@@ -1,21 +1,17 @@
-﻿<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 831 411"><svg class="d2-984109404 d2-svg" width="831" height="411" viewBox="-38 -38 831 411"><rect x="-38" y="-38" width="831" height="411" rx="0" fill="#FFFFFF" stroke-width="0" /><style type="text/css"><![CDATA[
-.d2-984109404 .text-bold {
-	font-family: "NotoSansJP";
-}
-]]></style><style type="text/css"><![CDATA[.shape {
-  shape-rendering: geometricPrecision;
-  stroke-linejoin: round;
-}
-.connection {
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.blend {
-  mix-blend-mode: multiply;
-  opacity: 0.5;
-}
-
-		.d2-984109404 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="cGM= boundary"><g class="shape" ><rect x="0" y="0" width="288" height="335" rx="10" stroke="#173B65" fill="#FAFBFD" style="stroke-width:3;" /></g><text x="144" y="29" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">パソコン</text></g><g class="c2VydmVy boundary"><g class="shape" ><rect x="344" y="0" width="411" height="335" rx="10" stroke="#173B65" fill="#FAFBFD" style="stroke-width:3;" /></g><text x="549.5" y="29" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">サーバー</text></g><g class="cGMudXNlcg== identity"><g class="shape" ><rect x="0" y="39" width="288" height="74" rx="10" stroke="#6941A5" fill="#F0E8FF" style="stroke-width:2;" /></g><text x="144" y="85.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">利用者・入出力</text></g><g class="cGMuYXBw app"><g class="shape" ><rect x="0" y="113" width="288" height="74" rx="10" stroke="#23834D" fill="#E5F5EA" style="stroke-width:2;" /></g><text x="144" y="159.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">アプリケーション</text></g><g class="cGMub3M= os"><g class="shape" ><rect x="0" y="187" width="288" height="74" rx="10" stroke="#2563A6" fill="#E8F1FF" style="stroke-width:2;" /></g><text x="144" y="233.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">OS</text></g><g class="cGMuaGFyZHdhcmU= hardware"><g class="shape" ><rect x="0" y="261" width="288" height="74" rx="10" stroke="#B66516" fill="#FFF0D6" style="stroke-width:2;" /></g><text x="144" y="307.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">ハードウェア</text></g><g class="c2VydmVyLnVzZXI= identity"><g class="shape" ><rect x="344" y="39" width="411" height="74" rx="10" stroke="#6941A5" fill="#F0E8FF" style="stroke-width:2;" /></g><text x="549.5" y="85.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">ネットワーク上の利用者</text></g><g class="c2VydmVyLmFwcA== app"><g class="shape" ><rect x="344" y="113" width="411" height="74" rx="10" stroke="#23834D" fill="#E5F5EA" style="stroke-width:2;" /></g><text x="549.5" y="159.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">サーバーアプリケーション</text></g><g class="c2VydmVyLm9z os"><g class="shape" ><rect x="344" y="187" width="411" height="74" rx="10" stroke="#2563A6" fill="#E8F1FF" style="stroke-width:2;" /></g><text x="549.5" y="233.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">OS</text></g><g class="c2VydmVyLmhhcmR3YXJl hardware"><g class="shape" ><rect x="344" y="261" width="411" height="74" rx="10" stroke="#B66516" fill="#FFF0D6" style="stroke-width:2;" /></g><text x="549.5" y="307.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">ハードウェア</text></g><mask id="d2-984109404" maskUnits="userSpaceOnUse" x="-38" y="-38" width="831" height="411">
-<rect x="-38" y="-38" width="831" height="411" fill="white"></rect>
-
-</mask></svg></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="238" viewBox="0 0 1000 238" font-family="Noto Sans CJK JP,Noto Sans JP,Yu Gothic,sans-serif">
+<title>PCとサーバーの共通点</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#122c46"/></marker></defs>
+<rect x="0" y="0" width="1000" height="238" rx="8" fill="#f6f8fa"/>
+<rect x="16" y="14" width="474" height="88" rx="8" fill="#d8f2ed"/>
+<text text-anchor="middle" x="253.0" y="49" font-size="25" font-weight="700" fill="#00786a">手元のPC</text>
+<text text-anchor="middle" x="253.0" y="83" font-size="21" font-weight="400" fill="#122c46">ブラウザーでページを要求する</text>
+<rect x="510" y="14" width="474" height="88" rx="8" fill="#e2edfa"/>
+<text text-anchor="middle" x="747.0" y="49" font-size="25" font-weight="700" fill="#265d98">サーバー</text>
+<text text-anchor="middle" x="747.0" y="83" font-size="21" font-weight="400" fill="#122c46">Webプログラムが要求に応じる</text>
+<rect x="16" y="114" width="968" height="52" rx="8" fill="#122c46"/>
+<text text-anchor="middle" x="181" y="148" font-size="23" font-weight="700" fill="white">OS</text>
+<text text-anchor="middle" x="660" y="148" font-size="22" font-weight="500" fill="white">実行・記憶・保護・通信を管理する</text>
+<rect x="16" y="174" width="968" height="52" rx="8" fill="#e2edfa"/>
+<text text-anchor="middle" x="181" y="208" font-size="23" font-weight="700" fill="#265d98">ハードウェア</text>
+<text text-anchor="middle" x="660" y="208" font-size="22" font-weight="500" fill="#122c46">CPU　／　メモリ　／　ストレージ　／　通信装置</text>
+</svg>

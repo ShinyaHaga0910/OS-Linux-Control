@@ -1,14 +1,14 @@
 {
   "course": "ubuntu_os_foundations",
   "source_language": "ja",
-  "source_status": "reviewed_current_source",
-  "ja_revision": "2026-10-13: chapter 6 su/sudo sections separated and synchronized to ru/uz; P0-P6 and M1-M7 unchanged",
+  "source_status": "pending_review",
+  "ja_revision": "2026-12-25: Japanese textbook and supplements revised. RU and UZ pending.",
   "edition": "2026",
   "languages": {
     "en": { "role": "future_source", "status": "planned" },
-    "ja": { "role": "current_source", "status": "reviewed" },
-    "uz": { "role": "translation", "status": "draft_complete_pending_native_review", "practice_status": "synced_to_ja_pending_native_review", "missions_status": "synced_to_ja_pending_native_review", "reference_status": "synced_to_ja_pending_native_review", "afterword_status": "synced_to_ja_pending_native_review", "method": "ChatGPT", "figures": 21, "pdfs": 4 },
-    "ru": { "role": "translation", "status": "draft_complete_pending_native_review", "practice_status": "synced_to_ja_pending_native_review", "missions_status": "synced_to_ja_pending_native_review", "reference_status": "synced_to_ja_pending_native_review", "afterword_status": "synced_to_ja_pending_native_review", "method": "ChatGPT", "figures": 21, "pdfs": 4 }
+    "ja": { "role": "current_source", "status": "pending_review" },
+    "uz": { "role": "translation", "status": "draft_pending_ja_revision", "practice_status": "pending_ja_revision", "missions_status": "pending_ja_revision", "reference_status": "pending_ja_revision", "afterword_status": "pending_ja_revision", "method": "ChatGPT", "figures": 21, "pdfs": 4 },
+    "ru": { "role": "translation", "status": "draft_pending_ja_revision", "practice_status": "pending_ja_revision", "missions_status": "pending_ja_revision", "reference_status": "pending_ja_revision", "afterword_status": "pending_ja_revision", "method": "ChatGPT", "figures": 21, "pdfs": 4 }
   },
   "chapters": [
     { "id": "ch01", "file": "textbook/01-os-and-system.md" },
