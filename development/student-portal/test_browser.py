@@ -1,5 +1,6 @@
 """Run after build.py. All requests are intercepted, including the mock sign-in."""
-import json
+import build
+from lxml import html
 import os
 import time
 from pathlib import Path
@@ -26,8 +27,6 @@ def respond(route):
     global linked, job
     req = route.request
     url = req.url
-    if url == URL + "config.json":
-        return route.fulfill(json={"api": API})
     if url == "https://accounts.google.com/gsi/client":
         return route.fulfill(body=MOCK, content_type="application/javascript")
     if url.startswith(API + "/checks"):
@@ -47,7 +46,7 @@ def respond(route):
         return route.fulfill(headers=headers, json={"job": job, "linked": linked, "expires": int(time.time()) + 1200,
             "scores": {"P2": score, "M6": {**score, "complete": False, "total": 6, "ubuntu": score}} if linked else {}})
     assert url.startswith(URL), url
-    path = ROOT / (url[len(URL):] or "index.html")
+    path = ROOT / (urlsplit(url[len(URL):]).path or "index.html")
     assert path.is_file(), path
     loaded.append(path.name)
     return route.fulfill(path=path)
@@ -61,9 +60,11 @@ with sync_playwright() as engine:
     page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
     page.route("**/*", respond)
     page.goto(URL+"#ja/P2")
+    page.wait_for_url(URL+"ja-p2.html")
     page.wait_for_selector("article")
-    grade_url = page.locator(".status a").get_attribute("href")
-    assert grade_url == API + "/checks?lang=ja&task=P2"
+    grade_url = API + "/checks?lang=ja&task=P2"
+    controls = html.fromstring(build.controls("ja", {"07":{"label":"C7"}, "M2":{"label":"M2"}}, "P2", API))
+    assert controls.xpath(".//a/@href")[0] == grade_url
     assert not page.locator("#mock").count()
     grades = b.new_page(viewport={"width":375,"height":820})
     grades.set_default_timeout(5000)
@@ -90,30 +91,49 @@ with sync_playwright() as engine:
     assert not grades.locator(".row").count()
     assert not grades.is_visible("#lab")
     grades.close()
-    page.click('#langs button[lang="ru"]')
-    page.wait_for_selector('html[lang="ru"] article')
-    assert page.url.endswith("#ru/P2")
+    page.click('.languages a[lang="ru"]')
+    page.wait_for_url(URL+"ru-p2.html")
+    page.click('nav.pager [rel="next"]')
+    page.wait_for_url(URL+"ru-m2.html")
+    for lang in build.LANGS:
+        for key in ["home", "setup", "07", "P2", "M7", "scores", "reference"]:
+            page.goto(URL+"#"+lang+"/"+key)
+            page.wait_for_url(URL+build.filename(lang, key))
     for width in (1280, 375):
         page.set_viewport_size({"width":width,"height":820})
-        for lang in ("uz","ru","ja"):
-            data = json.loads((ROOT / (lang+".json")).read_text())
-            for key in ["home", *data, "scores"]:
-                page.goto(URL+"#"+lang+"/"+key)
-                page.wait_for_function("""([lang, key]) => document.documentElement.lang === lang &&
-                    document.querySelector('.brand').hash === '#'+lang+'/home' &&
-                    document.querySelector('main h1')?.textContent === (key==="home"?ui[lang].title:books[lang][key]?.title || ui[lang][key])""",
-                    arg=[lang,key])
+        for lang in build.LANGS:
+            for key in ["home","setup",*build.ORDER,"scores"]:
+                page.goto(URL+build.filename(lang,key))
+                page.evaluate("document.fonts.ready")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,lang,key)
+                assert page.locator("main h1").count() == 1, (lang,key)
+                assert page.locator(".languages [aria-current]").get_attribute("lang") == lang
+                assert page.locator(".languages a").evaluate_all("els=>els.map(a=>a.href)") == [
+                    URL+build.filename(other,key) for other in build.LANGS]
+                if key=="home":
+                    assert page.locator("main.course-plan .unit .item-title").count()==len(build.ORDER)
+                    assert not page.locator(".sidebar").count()
+                else:
+                    assert page.locator(".layout .reader article.markdown-body").count() == 1
+                    if key in build.ORDER:
+                        assert page.locator(".sidebar details[open] [aria-current]").get_attribute("href")==build.filename(lang,key)
+                        i = build.ORDER.index(key)
+                        prev = build.ORDER[i-1] if i else "setup"
+                        assert page.locator(".pager [rel=prev]").get_attribute("href")==build.filename(lang,prev)
+                        if i+1 < len(build.ORDER):
+                            assert page.locator(".pager [rel=next]").get_attribute("href")==build.filename(lang,build.ORDER[i+1])
                 if key.isdigit():
                     page.locator("details.answers summary").click()
                     assert page.locator("details.answers").get_attribute("open") is not None
-                if key=="home":
-                    page.fill("#search","chmod")
-                    assert page.locator('.row[data-id="07"]:visible').count()
-                    page.fill("#search","")
                 if os.environ.get("SHOTS") and lang=="ja" and key in {"home","07","P2","scores"}:
                     page.evaluate("window.scrollTo(0,0)")
                     page.screenshot(path=os.environ["SHOTS"]+f"/{key}-{width}.png")
+    for doc in ROOT.glob("*.html"):
+        tree = html.fromstring(doc.read_bytes(),parser=html.HTMLParser(encoding="utf-8"))
+        for url in tree.xpath("//@href|//@src"):
+            parsed = urlsplit(url)
+            if not parsed.scheme and parsed.path:
+                assert (ROOT/parsed.path).is_file(), (doc,url)
     assert not errors, errors[:4]
     b.close()
-    print("PASS sign-in gate, pairing, grades, 198 route/viewport cases, search, answers and logout")
+    print("PASS 198 views, navigation, bookmarks, local links, answers, mock sign-in, pairing, grades and logout")

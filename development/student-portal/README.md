@@ -2,10 +2,16 @@
 
 ## 学生の使い方
 
-1. [公開教科書の入口](https://shinyahaga0910.github.io/OS-Linux-Control/)から言語を選ぶ。初期表示はウズベク語。日本語は `#ja/home`、ロシア語は `#ru/home`。各章・課題のURLをそのまま共有できる。翻訳は初稿で、日本語の改訂内容と差がある。
+1. [公開教科書の入口](https://shinyahaga0910.github.io/OS-Linux-Control/)から言語を選ぶ。初期表示は日本語。ウズベク語は [uz.html](https://shinyahaga0910.github.io/OS-Linux-Control/uz.html)、ロシア語は [ru.html](https://shinyahaga0910.github.io/OS-Linux-Control/ru.html)。各章・課題のURLをそのまま共有できる。翻訳は初稿で、日本語の改訂内容と差がある。
 2. 初回はLabを準備する。課題のリンクから別の採点サイトを開く。URLがまだ表示されない場合は教員から案内されたサイトを使う。成績やログイン情報は教科書には渡さない。
 3. 採点サイトに大学のGoogleアカウントでログインする。最初の1回は、自分のCloudShellで `jdu-my-progress` を実行して本人用ページを開き、表示された使い切りコードだけを入力する。URLやコードは共有しない。Labの登録メールとGoogleの確認済みアドレスが一致する必要がある。
 4. 採点時は別タブのCloudShellで `jdu-my-progress --grade` を起動する。タブを開いたまま採点サイトで課題を選び「採点する」を押す。待機は最大60分。Ctrl+Cで止められる。受付が切れたら再度起動する。従来の手動の `jdu-check` も使える。
+
+## Web Infrastructureと共通のレイアウト
+
+[Web InfrastructureのPages版](https://github.com/ShinyaHaga0910/JDU-Web-Infrastructure/tree/9245d696911ccd2475b2815babb8ce84d5c07448/development/student-portal) の `build.ps1 -ForGitHubPages` に目次と本文のHTML構造を合わせた。`portal.css` と [教材サイト](https://github.com/ShinyaHaga0910/JDU-Web-Infrastructure/tree/9245d696911ccd2475b2815babb8ce84d5c07448/course/textbook/site) の `reading.css`、Mona Sansとライセンスを同じ版からコピーした。デザインを更新する際は両方のCSSとHTML構造を照合し、採点URLや教材は科目ごとに管理する。
+
+学習順は `sequence.json`、表示名は `navigation.json` で管理する。各言語で目次、初回環境構築、教科書、練習問題、ミッション、共通手順、資料、採点案内の静的HTMLを生成する。言語を切り替えても同じ教材を開く。従来の `#ja/07` などのリンクは入口の `legacy.js` が新しいURLに転送する。採点用URLが未設定のときは採点案内を表示する。
 
 ## 配信と更新
 

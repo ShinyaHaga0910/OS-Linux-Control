@@ -15,7 +15,7 @@ gitdir="$(git rev-parse --absolute-git-dir)"
 cd dist
 export GIT_DIR="$gitdir" GIT_WORK_TREE="$PWD"
 git read-tree --empty
-git add -f -- .nojekyll assets config.json index.html portal.css portal.js ja.json ru.json uz.json
+git add -f -- .nojekyll assets config.json *.html portal.css legacy.js
 tree="$(git write-tree)"
 if [[ $tree == "$(git rev-parse "$parent^{tree}")" ]]; then
   echo "No changes."
