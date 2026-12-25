@@ -4,7 +4,7 @@
 
 Holati: barcha bo‘limlarning ChatGPT yordamida tayyorlangan tarjima qoralamasi yakunlandi. O‘zbek tilida so‘zlashuvchi mutaxassisning tahriri va talabalar bilan sinovi hali o‘tkazilmagan. Hozircha tasdiqlangan o‘quv nashri emas.
 
-P0–P6 mashqlar, M1–M7 topshiriqlar va ma’lumotnoma mazmuni joriy yaponcha manbaga moslashtirildi. Tarjima o‘zbek tilida so‘zlashuvchi mutaxassis tekshirmaguncha ChatGPT qoralamasi hisoblanadi.
+Yapon tilidagi darslik va qo‘llanmalarga 2026-yil 25-dekabrda kiritilgan o‘zgarishlar bu tarjimaga hali kiritilmagan. Baholash shartlari o‘zgarmagan.
 
 Hozirgi tarjima manbasi `docs/ja/` katalogidagi yaponcha matndir. IT atamalari [`localization/terminology.csv`](../../localization/terminology.csv) va [uslub qo‘llanmasi](../../localization/uzbek-style-guide.md) asosida inglizcha saqlanadi. Commandlar, pathlar, identifikatorlar va tekshiruv IDlari o‘zgartirilmaydi.
 

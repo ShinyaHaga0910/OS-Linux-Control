@@ -1,171 +1,483 @@
-<!doctype html><html lang='ja'><head><meta charset='utf-8'>
-<title>Ubuntu・OS基礎 自力課題</title><style>
-@page { size: A4; margin: 18mm; }
-body { max-width: 174mm; margin: 0 auto; font-family: 'Noto Sans JP','Yu Gothic',sans-serif; color:#172033; line-height:1.78; font-size:10.5pt; }
-h1 { color:#174E84; border-bottom:3px solid #79A9D7; padding-bottom:3mm; page-break-before:always; }
-h1:first-of-type { page-break-before:auto; }
-h2 { color:#245E9A; margin-top:9mm; border-left:4px solid #4A90C2; padding-left:3mm; }
-@media print { h2.chapter-answers { break-before: page; page-break-before: always; } }
-h3 { color:#315E79; margin-top:6mm; }
-h4 { color:#315E79; margin-top:4mm; margin-bottom:2mm; font-size:10.5pt; }
-p { text-align:justify; }
-code { font-family: Consolas,'Noto Sans Mono',monospace; background:#EEF2F7; padding:0 1mm; }
-pre { background:#172033; color:#F6F8FB; padding:4mm; border-radius:2mm; white-space:pre-wrap; overflow-wrap:anywhere; }
-img { display:block; max-width:100%; height:auto; margin:5mm auto 2mm; page-break-inside:avoid; }
-table { width:100%; border-collapse:collapse; margin:4mm 0; font-size:9pt; page-break-inside:auto; }
-th { background:#245E9A; color:white; }
-th,td { border:1px solid #CBD5E1; padding:2mm; vertical-align:top; }
-blockquote { background:#EEF4FB; border-left:4px solid #4A90C2; padding:3mm; }
-.cover { min-height:230mm; display:flex; flex-direction:column; justify-content:center; text-align:center; page-break-after:always; }
-.cover h1 { page-break-before:auto; font-size:26pt; border:0; }
-.meta { color:#526079; }
-</style></head><body>
-<section class='cover'><h1>Ubuntu・OS基礎 自力課題</h1><p class='meta'>Ubuntu Server 24.04 LTS / JDU Cyber Security<br>2026-09-25</p></section>
-<h1>Ubuntu and OS Foundations — 自力課題 Mission Guide</h1>
-<p>注: ロシア語版・ウズベク語版は現行のM1～M7と内容を同期した翻訳初稿です。母語話者による校閲は未実施です。採点条件の正本は日本語版です。</p>
-<p>対象: Mission 1～7 環境: Ubuntu Server 24.04 LTS 進め方: 授業回ではなく、学生ごとの進度でMissionを進める。</p>
-<p>この文書は、commandを自分で選ぶ課題M1～M7である。完全なcommand手順が必要な場合は、先に[GUIDED_PRACTICE.md](GUIDED_PRACTICE.md)のP0～P6を実施する。</p>
-<p>PとMは別のresourceを使う。Pを完了しても、対応するMはPASSにならない。推奨順序は<code>P0 → P1 → M1 → P2 → M2 → … → P6 → M6 → M7</code>である。旧M0は手順付き練習P0へ移した。統合課題M7には対応するPを設けない。</p>
-<h2>最初にUbuntuへ接続する</h2>
-<p>AWS Academy Learner Labのセットアップを完了してから、AWSコンソールでCloudShellを開く。CloudShellで次のcommandを実行し、自分のUbuntu演習サーバーへ接続する。</p>
-<pre><code>ssh jdu-ubuntu</code></pre>
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自力課題</title><style>@page {size:A4; margin:0}
+*{box-sizing:border-box}
+:root{--navy:#122c46;--jade:#007568;--blue:#265d98;--line:#cad9e2;--rust:#a4401e}
+body{margin:0;font-family:"Noto Sans CJK JP","Noto Sans JP","Yu Gothic",sans-serif;color:var(--navy);background:#eaf0f4;line-break:strict;font-size:15px;line-height:1.65}
+section{margin:0 auto;break-after:page}
+section:last-child{break-after:auto}
+header,footer,.brand,.index{display:flex;justify-content:space-between;font-weight:700;align-items:center}
+header,footer{position:absolute;left:16mm;right:16mm;font-size:12px;letter-spacing:.04em}
+header{top:8mm;border-bottom:1px solid var(--line);padding-bottom:2.3mm}
+footer{bottom:6mm;border-top:1px solid var(--line);padding-top:2mm;color:#49607a}
+footer span,header a{color:var(--jade);text-decoration:none}
+main{display:flow-root;overflow-wrap:anywhere}
+main>:first-child{margin-top:0}
+main>:last-child{margin-bottom:0}
+h1,h2,h3,h4,h5{line-height:1.4;margin:1em 0 .45em}
+h1{font-size:1.73em;letter-spacing:.01em}
+h2{font-size:1.31em;border-left:.24em solid var(--jade);padding-left:.52em}
+h3{font-size:1.05em;color:var(--blue)}
+h4,h5{font-size:1em;color:var(--jade)}
+h3.question{font-size:1em;background:#f0f5fa;padding:.58em .85em;margin:.52em 0;color:var(--navy);font-weight:500}
+h3.last{background:#fff1e3;color:#823511}
+p,ol,ul,figure,pre,table,blockquote{margin:.74em 0}
+li{margin:.27em 0}li::marker{color:var(--jade);font-weight:bold}
+ol,ul{padding-left:1.9em}
+a{color:#185c94;text-underline-offset:3px}
+blockquote{background:#e0f5f0;border-left:4px solid var(--jade);color:#064f48;padding:.8em 1em;font-weight:600}
+blockquote p{margin:0}
+code{font-family:"Liberation Mono","Noto Sans CJK JP",monospace;font-size:.95em;color:#174a73;background:#e9f1f8;padding:0 .12em;border-radius:2px}
+pre{font-size:.96em;line-height:1.52;border:1px solid #bbcfdf;border-left:4px solid var(--blue);padding:.62em .95em;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f6fb}
+pre:before{content:"表示例・書式";font-size:.78em;font-weight:700;color:#465b77;display:block;margin-bottom:.23em}
+pre.bash{background:#122c46;color:#fff;border:none;border-radius:5px}
+pre.bash:before{content:"入力";color:#8ae5d1}
+pre code{background:none;color:inherit;font-size:1em;padding:0}
+pre .note{color:#abeadf;font-size:.92em}
+figure img{display:block;width:100%;height:auto}
+figure img[src$=".jpg"]{height:12em;object-fit:contain}
+figcaption{color:#415871;font-size:.84em;margin-top:.34em}
+figcaption strong{font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.5}
+th,td{text-align:left;padding:.54em .69em;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{background:#224563;color:#fff}
+th code{color:white;background:none}
+tr:nth-child(even){background:#f1f6fa}
+td:first-child{font-weight:600;color:#17455f}
+td code{background:transparent;font-size:1em}
+tr>*+*{border-left:1px solid #d6e2eb}
+.reference table{table-layout:fixed}
+.reference td{overflow-wrap:anywhere}
+.reference table.c4 th:first-child{width:15%}
+.reference table.c4 th:nth-child(2){width:22%}
+.reference table.c3 th:first-child{width:24%}
+.reference table.c3 th:nth-child(2){width:29%}
+.sources, .sources+ul{font-size:.85em}
+.sources+ul{color:#455e74}
+.cover{padding-top:12mm}
+.brand{letter-spacing:.13em;color:var(--jade);font-size:14px}
+.banner{margin:24px 0 30px;color:white;background:var(--navy);padding:28px 32px 32px;border-radius:4px;border-bottom:8px solid #17ad98;font-size:16px}
+.banner div{color:#8be1cf;letter-spacing:.12em;font-weight:bold;font-size:13px}
+.banner h1{margin:.45em 0;font-size:38px;line-height:1.4}
+.index{font-size:19px;border-bottom:2px solid var(--navy);padding-bottom:9px}
+.index span{color:#48617a;font-size:12px}
+nav a{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--navy);border-bottom:1px solid var(--line);font-size:16px;padding:10px 0}
+nav b{color:var(--jade);font-size:16px;min-width:34px}
+nav i{margin-left:auto;color:#485e76;font-size:14px;font-style:normal}
+.guided_practice h4{padding-top:.52em;border-top:1px solid var(--line)}
+@media screen{section{width:210mm;padding:18mm 16mm;margin:20px auto;box-shadow:0 3px 18px #1d3c5a18;height:auto;min-height:296.6mm;padding-bottom:21mm}a:hover{color:#a4401e;text-decoration:underline}}
+@media screen and (max-width:800px){section{width:100%;padding:62px 5% 60px;min-height:0}header,footer{left:5%;right:5%;font-size:10px}.banner h1{font-size:1.53em}main{zoom:1!important}main table{display:block;overflow:auto}th,td{min-width:6em}main h1{font-size:1.5em}nav a{font-size:14px}nav i{display:none}}
+
+@media print{
+@page{
+  size:A4;margin:18mm 16mm 17mm;
+  @top-left{content:"JDU    /    OS & LINUX";font:bold 9pt sans-serif;color:#007568}
+  @top-right{content:string(chapter);font:8.5pt "Noto Sans CJK JP";color:#49607a}
+  @bottom-left{content:"Ubuntu Server 24.04 LTS";font:9pt sans-serif;color:#49607a}
+  @bottom-right{content:counter(page);font:bold 10pt sans-serif;color:#007568}
+}
+@page:first{ @top-left{content:none} @top-right{content:none} @bottom-left{content:none} @bottom-right{content:none} }
+body{background:white}
+main{border-top:1px solid #c8dbe4;padding-top:12px}
+.cover{padding-top:0}
+main h1,.guided_practice h2,.missions h2,.reference h2{string-set:chapter content()}
+nav a{font-size:15px;padding:8px 0}
+figure,tr,pre,blockquote,h2,h3,h4,li{break-inside:avoid}
+h1,h2,h3,h4{break-after:avoid}
+p{orphans:2;widows:2}
+.reference main,.missions main,.guided_practice main{font-size:14px}
+.reference table{font-size:13px}
+.reference td{overflow-wrap:anywhere}
+.guided_practice pre{margin:.5em 0}
+.guided_practice h4{margin-top:.75em}
+}
+
+@media print{
+.guided_practice main,.missions main{line-height:1.56}
+.guided_practice pre,.missions pre{padding:.5em .82em}
+.guided_practice .pg2 main,.guided_practice .pg5 main,.guided_practice .pg7 main,.missions .pg1 main{font-size:13.5px}
+.missions .pg8 main{font-size:13.4px;line-height:1.49}
+.missions .pg8 li{margin:.12em 0}
+.guided_practice .pg3 main{font-size:13.5px}
+}
+</style>
+<body class="missions"><section class="cover" id="contents">
+<div class="brand">JDU　 /　 CYBER SECURITY <span>2026　　M1 – M7</span></div>
+<div class="banner"><div>UBUNTU SERVER　 24.04 LTS</div><h1>自力課題</h1>必要な操作を自分で選び、完成した状態を確かめる。</div>
+<div class="index">目次<span>開始ページ</span></div><nav><a href="#s0"><b>—</b>自力課題　完成条件と確認方法<i>2</i></a><a href="#s32"><b>—</b>操作の範囲と困ったときの確認<i>4</i></a><a href="#s41"><b>M1</b>ファイルを整理し、ログを抽出する<i>5</i></a><a href="#s55"><b>M2</b>共有先の読み書きを分ける<i>6</i></a><a href="#s71"><b>M3</b>プロセスと導入状態を確認する<i>8</i></a><a href="#s88"><b>M4</b>サービスの起動と自動起動を分ける<i>9</i></a><a href="#s100"><b>M5</b>待受・応答・ログを照合する<i>10</i></a><a href="#s111"><b>M6</b>二つのホスト間でファイルを渡す<i>11</i></a><a href="#s132"><b>M7</b>学んだ操作を組み合わせる<i>13</i></a></nav></section>
+<section class="pg1"><main><h1 id="s0">自力課題　完成条件と確認方法</h1>
+<p>Ubuntu Server 24.04 LTS　／　課題ごとに完成条件を読み、必要なコマンドを自分で選ぼう。手順を復習するときは<a href="ubuntu_os_guided_practice_ja.html">練習帳</a>の同じ番号を見る。統合課題M7には対応する練習はない。</p>
+<table class="c3">
+<thead>
+<tr class="header">
+<th>課題</th>
+<th>参照章</th>
+<th>確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1</td>
+<td>4・5</td>
+<td>ファイルを整理し、ログを抽出する</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td>6・7</td>
+<td>共有先の読み書きを分ける</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>8・9</td>
+<td>プロセスと導入状態を確認する</td>
+</tr>
+<tr class="even">
+<td>M4</td>
+<td>10</td>
+<td>サービスの起動と自動起動を分ける</td>
+</tr>
+<tr class="odd">
+<td>M5</td>
+<td>6・7・10・11</td>
+<td>待受・応答・ログを照合する</td>
+</tr>
+<tr class="even">
+<td>M6</td>
+<td>5・12</td>
+<td>二つのホスト間でファイルを渡す</td>
+</tr>
+<tr class="odd">
+<td>M7</td>
+<td>6・7・10・11</td>
+<td>学んだ操作を組み合わせる</td>
+</tr>
+</tbody>
+</table>
+<p>P0から始め、P1 → M1 → P2 → M2 の順に進む。P6とM6の次はM7に取り組む。練習と自力課題では別の対象を使うので、一方の合格は他方に引き継がれない。</p>
+<h2 id="s4">最初にUbuntuへ接続する</h2>
+<p>AWS Academy Learner Labのセットアップを完了してから、AWSコンソールでCloudShellを開く。CloudShellで次のコマンドを実行し、自分のUbuntu演習サーバーへ接続する。</p>
+<pre class="bash"><code>ssh jdu-ubuntu</code></pre>
 <p>接続後、Ubuntuで次を実行する。</p>
-<pre><code>id -un</code></pre>
+<pre class="bash"><code>id -un</code></pre>
 <p><code>ssm-user</code>と表示されることを確認する。この文書のUbuntu側の操作は、この接続先で実行する。CloudShellで操作する課題では、課題中の指示に従って<code>exit</code>でCloudShellへ戻る。</p>
-<h2>共通操作</h2>
-<p>初回構築時に、すべてのMissionは自動で未完成の状態になる。最初にresetする必要はない。</p>
-<h3>実行user</h3>
-<p>Ubuntuへ接続した直後の管理userは<code>ssm-user</code>である。次のcommandで確認する。</p>
-<pre><code>id -un</code></pre>
-<p><code>jdu-check</code>と<code>jdu-reset</code>は、必ず<code>ssm-user</code>で実行する。別のuserで実行すると、<code>ssm-user</code>へ戻る方法を表示して終了する。</p>
-<p>演習用userは<code>jduops</code>、<code>jduviewer</code>、<code>jduwriter</code>である。<code>ssm-user</code>から演習用userへ切り替える例を示す。</p>
-<pre><code>sudo su - jduops
+<h2 id="s10">共通操作</h2>
+<p>初回構築時に、すべてのMissionは自動で未完成の状態になる。最初にリセットする必要はない。</p>
+<h3 id="s12">実行ユーザー</h3>
+<p>Ubuntuへ接続した直後の管理ユーザーは<code>ssm-user</code>である。次のコマンドで確認する。</p>
+<pre class="bash"><code>id -un</code></pre>
+<p>Ubuntu側では<code>jdu-check</code>と<code>jdu-reset</code>は、必ず<code>ssm-user</code>で実行する。別のユーザーで実行すると、<code>ssm-user</code>へ戻る方法を表示して終了する。</p>
+<p>演習用ユーザーは<code>jduops</code>、<code>jduviewer</code>、<code>jduwriter</code>である。<code>ssm-user</code>から演習用ユーザーへ切り替える例を示す。</p>
+<pre class="bash"><code>sudo su - jduops
 id</code></pre>
 <p>元の<code>ssm-user</code>へ戻る。</p>
-<pre><code>exit
+<pre class="bash"><code>exit
 id -un</code></pre>
-<p>この演習で切り替えるuserのうち、Passwordなしで<code>sudo</code>を使えるのは<code>ssm-user</code>だけである。例えば、<code>jduwriter</code>から<code>jduviewer</code>へ直接切り替えない。一度<code>exit</code>で<code>ssm-user</code>へ戻り、そこから<code>sudo su - jduviewer</code>を実行する。</p>
-<p><code>jduapp</code>、<code>jduweb</code>、<code>jdufinal</code>、<code>jduworker</code>はservice専用userである。Login shellは<code>nologin</code>であり、<code>su -</code>による対話loginは行わない。必要な確認は<code>ssm-user</code>から<code>sudo -u USER COMMAND</code>で1 commandだけ実行する。</p>
-<p>現在のMissionを確認する。</p>
-<pre><code>jdu-check M1</code></pre>
-<p>教員のprogress serverが設定されている場合、現在の結果は自動送信される。全問PASSする前でも送信される。</p>
-<p><code>RESULT</code>はUbuntu上の課題判定である。<code>REPORT</code>はHTTPS送信の成否である。送信に失敗しても、課題のPASS/FAILは変わらない。自分の匿名server IDは次で確認できる。</p>
-<pre><code>jdu-progress id</code></pre>
-<p>通信を一時的に行わず、local判定だけを実行する場合は次を使う。</p>
-<pre><code>jdu-check M1 --no-submit</code></pre>
-<p>最初からやり直す場合だけ、そのMissionをresetする。</p>
-<pre><code>jdu-reset M1</code></pre>
-<p>reset直後は、すべての課題が<code>FAIL</code>になる。これは正常である。LabCheckは状態を修正しない。</p>
-<h2>M1 Shell, path, file, and text</h2>
-<h3>目的</h3>
-<p>相対pathと絶対pathを区別する。Directoryとfileを作る。Fileをコピーする。Logから必要な行を取り出す。</p>
-<h3>初期状態</h3>
-<p><code>~/jdu-lab/m1/inbox</code>に素材がある。<code>case01</code>は未完成であり、<code>staging</code>に不要な<code>.tmp</code> fileがある。</p>
-<h3>課題</h3>
-<ol><li>次のdirectory treeを作る。</li></ol>
-<pre><code>~/jdu-lab/m1/case01/
+<p>この演習で切り替えるユーザーのうち、パスワードなしで<code>sudo</code>を使えるのは<code>ssm-user</code>だけである。例えば、<code>jduwriter</code>から<code>jduviewer</code>へ直接切り替えない。一度<code>exit</code>で<code>ssm-user</code>へ戻り、そこから<code>sudo su - jduviewer</code>を実行する。</p>
+<p><code>jduapp</code>、<code>jduweb</code>、<code>jdufinal</code>、<code>jduworker</code>はサービス専用ユーザーである。ログインシェルは<code>nologin</code>であり、<code>su -</code>による対話ログインは行わない。必要な確認は<code>ssm-user</code>から<code>sudo -u USER COMMAND</code>で一つのコマンドだけ実行する。</p>
+<p>現在の課題を確認する。</p>
+<pre class="bash"><code>jdu-check M1</code></pre>
+<p>教員の進捗サーバーが設定されている場合、現在の結果は自動送信される。全問PASSする前でも送信される。</p>
+<p><code>RESULT</code>はUbuntu上の課題判定である。<code>REPORT</code>はHTTPS送信の成否である。送信に失敗しても、課題のPASS/FAILは変わらない。自分の匿名サーバーIDは次で確認できる。</p>
+<pre class="bash"><code>jdu-progress id</code></pre>
+<p>通信を一時的に行わず、手元の判定だけを実行する場合は次を使う。</p>
+<pre class="bash"><code>jdu-check M1 --no-submit</code></pre>
+<p>最初からやり直す場合だけ、その課題をリセットする。</p>
+<pre class="bash"><code>jdu-reset M1</code></pre>
+<p>リセットすると、その課題の作業結果が初期状態に戻る。これは正常である。LabCheckは状態を修正しない。</p>
+<h2 id="s32">操作の範囲と困ったときの確認</h2>
+<p>演習用Ubuntuの、課題で指定された範囲で作業する。PとMの対象を取り違えたときは、変更を重ねる前に現在地とユーザーを確認する。</p>
+<h3 id="s34">安全上の禁止事項</h3>
+<ul>
+<li><code>chmod 777</code>を使わない。</li>
+<li><code>/etc/ssh/sshd_config</code>を変更しない。</li>
+<li><code>ssh.service</code>を停止しない。</li>
+<li><code>killall</code>または広い条件の<code>pkill</code>を使わない。</li>
+<li>秘密鍵を表示、提出、Gitへ追加しない。</li>
+<li>実習対象外のホストの調査やログインを試さない。</li>
+</ul>
+<h3 id="s36">判定結果の読み方</h3>
+<table class="c3">
+<thead>
+<tr class="header">
+<th>画面の表示</th>
+<th>判断</th>
+<th>次にすること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一部の項目だけFAIL</td>
+<td>まだ条件を満たしていない項目がある</td>
+<td>課題番号とチェックIDを照合する</td>
+</tr>
+<tr class="even">
+<td>RESULTはPASS、REPORTは失敗</td>
+<td>手元の完成状態と送信結果が異なる</td>
+<td>ファイルを消さず、接続や登録を確認する</td>
+</tr>
+<tr class="odd">
+<td>M6で片側だけ完了</td>
+<td>二つの環境を別々に判定する</td>
+<td>未確認の環境を進捗画面で確かめる</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s38">教員に状況を伝えるとき</h3>
+<p>「課題番号」「どの環境で」「何を確認したか」「期待した結果と実際の表示」を伝える。秘密鍵や登録情報は含めない。</p>
+<blockquote>
+<p>例　M6のUbuntu側は2件ともPASSになりました。CloudShell側は4件中3件です。どちらからどちらへ転送したかを見直しました。</p>
+</blockquote>
+</main></section>
+<section class="pg2"><main><h2 id="s41">M1 ファイルを整理し、ログを抽出する</h2>
+<blockquote>
+<p>コピーした元データと、抜き出した行の内容・順序を見比べる。</p>
+</blockquote>
+<h3 id="s43">目的</h3>
+<p>相対パスと絶対パスを区別する。ディレクトリを作り、ファイルをコピーし、ログから必要な行を取り出す。</p>
+<h3 id="s45">初期状態</h3>
+<p><code>~/jdu-lab/m1/inbox</code>に素材がある。<code>case01</code>は未完成であり、<code>staging</code>に不要な<code>.tmp</code> ファイルがある。</p>
+<h3 id="s47">課題</h3>
+<ol type="1">
+<li>次のディレクトリ構成を作る。</li>
+</ol>
+<pre class="text"><code>~/jdu-lab/m1/case01/
 ├── config/
 ├── logs/
 └── notes/</code></pre>
-<ol><li><code>inbox/config/app.conf</code>を<code>case01/config/app.conf</code>へコピーする。</li><li><code>inbox/logs/incident.log</code>を<code>case01/logs/incident.log</code>へコピーする。</li><li>コピーした2 fileの内容を変更しない。</li><li><code>case01</code>の中から<code>.tmp</code> fileをすべて除く。</li><li><code>incident.log</code>から<code>ERROR</code>を含む完全な行だけを取り出し、<code>notes/errors.txt</code>へ保存する。行番号を付けない。</li><li><code>incident.log</code>の最後の5行を順序を変えず、<code>notes/recent.txt</code>へ保存する。</li></ol>
-<h3>判定</h3>
-<p>5項目を判定する。Directory、source file、<code>.tmp</code>、<code>errors.txt</code>、<code>recent.txt</code>がそれぞれ判定に対応する。</p>
-<pre><code>jdu-check M1</code></pre>
+<ol start="2" type="1">
+<li><code>inbox/config/app.conf</code>を<code>case01/config/app.conf</code>へコピーする。</li>
+<li><code>inbox/logs/incident.log</code>を<code>case01/logs/incident.log</code>へコピーする。</li>
+<li>コピーした二つのファイルの内容を変更しない。</li>
+<li><code>case01</code>の中から<code>.tmp</code> ファイルをすべて除く。</li>
+<li><code>incident.log</code>から<code>ERROR</code>を含む完全な行だけを取り出し、<code>notes/errors.txt</code>へ保存する。行番号を付けない。</li>
+<li><code>incident.log</code>の最後の5行を順序を変えず、<code>notes/recent.txt</code>へ保存する。</li>
+</ol>
+<h3 id="s51">判定</h3>
+<p>5項目を判定する。ディレクトリ、元ファイル、<code>.tmp</code>、<code>errors.txt</code>、<code>recent.txt</code>がそれぞれ判定に対応する。</p>
+<pre class="bash"><code>jdu-check M1</code></pre>
 <p>確認候補: <code>pwd</code>, <code>ls</code>, <code>tree</code>, <code>mkdir</code>, <code>cp</code>, <code>rm</code>, <code>find</code>, <code>grep</code>, <code>tail</code></p>
-<h2>M2 User, group, permission, and sudo</h2>
-<h3>目的</h3>
-<p>User、primary group、supplementary groupを区別する。共有directoryへgroup accessとsetgidを設定する。</p>
-<h3>初期状態</h3>
-<p><code>jduops</code>、<code>jduviewer</code>、<code>ops</code>は存在する。初期状態では、<code>jduviewer</code>だけがsupplementary group <code>ops</code>に誤って所属している。<code>jduops</code>は<code>ops</code>に所属していない。<code>/srv/jdu-share</code>と<code>README.txt</code>のowner、group、modeは未完成である。</p>
-<h3>課題</h3>
-<ol><li><code>jduops</code>をsupplementary group <code>ops</code>へ追加する。</li><li><code>jduviewer</code>をsupplementary group <code>ops</code>から削除する。</li><li><code>/srv/jdu-share</code>を<code>root:ops</code>にする。</li><li><code>/srv/jdu-share</code>をmode <code>2775</code>にする。setgidを使う。world-writableにしない。</li><li><code>/srv/jdu-share/README.txt</code>を<code>root:ops</code>、mode <code>664</code>にする。</li><li><code>ssm-user</code>から<code>sudo su - jduops</code>で切り替える。共有directoryにfileを作る。新しいfileのgroupが<code>ops</code>になることも確認する。</li><li><code>jduviewer</code>が<code>README.txt</code>を読めることを確認する。</li><li><code>jduviewer</code>が共有directoryにfileを作れないことを確認する。</li></ol>
+</main></section>
+<section class="pg3"><main><h2 id="s55">M2 共有先の読み書きを分ける</h2>
+<blockquote>
+<p>文書を読む操作と、ディレクトリに新しく作る操作を区別する。</p>
+</blockquote>
+<h3 id="s57">目的</h3>
+<p>ユーザーの主グループと補助グループを区別し、共有ディレクトリのアクセス権とsetgidを設定する。</p>
+<h3 id="s59">初期状態</h3>
+<p><code>jduops</code>、<code>jduviewer</code>、<code>ops</code>は存在する。初期状態では、<code>jduviewer</code>だけが補助グループ <code>ops</code>に誤って所属している。<code>jduops</code>は<code>ops</code>に所属していない。<code>/srv/jdu-share</code>と<code>README.txt</code>の所有者、グループ、モードは未完成である。</p>
+<h3 id="s61">課題</h3>
+<ol type="1">
+<li><code>jduops</code>を補助グループ <code>ops</code>へ追加する。</li>
+<li><code>jduviewer</code>を補助グループ <code>ops</code>から削除する。</li>
+<li><code>/srv/jdu-share</code>を<code>root:ops</code>にする。</li>
+<li><code>/srv/jdu-share</code>をモード <code>2775</code>にする。setgidを使う。全員に書き込みを許可しない。</li>
+<li><code>/srv/jdu-share/README.txt</code>を<code>root:ops</code>、モード <code>664</code>にする。</li>
+<li><code>ssm-user</code>から<code>sudo su - jduops</code>で切り替える。共有ディレクトリにファイルを作る。新しいファイルのグループが<code>ops</code>になることも確認する。</li>
+<li><code>jduviewer</code>が<code>README.txt</code>を読めることを確認する。</li>
+<li><code>jduviewer</code>が共有ディレクトリにファイルを作れないことを確認する。</li>
+</ol>
 <p><code>jduops</code>での確認後は<code>exit</code>で<code>ssm-user</code>へ戻る。次に<code>sudo su - jduviewer</code>で切り替える。<code>jduviewer</code>での確認後も<code>exit</code>で戻る。最後に<code>id -un</code>が<code>ssm-user</code>であることを確認してから<code>jdu-check M2</code>を実行する。</p>
-<h3>判定</h3>
+<h3 id="s64">判定</h3>
 <p>6項目を判定する。新しく作ったファイルの名前や内容は提出物ではない。採点時に<code>jdu-check</code>が<code>jduops</code>として一時ファイルを作り、作成権限と<code>ops</code>グループの継承を確認する。最後の閲覧担当者の判定は、この作成テストが成功した場合だけPASSになる。したがって最後の2項目がFAILなら、先に作成テストを確認する。</p>
-<table>
-<tr><th>チェックID</th><th>確認する完成状態</th></tr>
-<tr><td><code>M2-ID-01</code></td><td><code>jduops</code>は<code>ops</code>に所属し、<code>jduviewer</code>は所属しない。</td></tr>
-<tr><td><code>M2-PERM-01</code></td><td>共有ディレクトリの所有者とグループは<code>root:ops</code>。</td></tr>
-<tr><td><code>M2-PERM-02</code></td><td>共有ディレクトリの権限はsetgidを含む<code>2775</code>。</td></tr>
-<tr><td><code>M2-PERM-03</code></td><td><code>README.txt</code>の所有者・グループ・権限は<code>root:ops</code>、<code>664</code>。</td></tr>
-<tr><td><code>M2-PERM-04</code></td><td><code>jduops</code>が新規ファイルを作れ、そのグループは<code>ops</code>。</td></tr>
-<tr><td><code>M2-PERM-05</code></td><td>上の作成テストが成功し、<code>jduviewer</code>は<code>README.txt</code>を読めるが、新規ファイルを作れない。</td></tr>
+<table class="c2">
+<thead>
+<tr class="header">
+<th>チェックID</th>
+<th>確認する完成状態</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>M2-ID-01</code></td>
+<td><code>jduops</code>は<code>ops</code>に所属し、<code>jduviewer</code>は所属しない。</td>
+</tr>
+<tr class="even">
+<td><code>M2-PERM-01</code></td>
+<td>共有ディレクトリの所有者とグループは<code>root:ops</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>M2-PERM-02</code></td>
+<td>共有ディレクトリの権限はsetgidを含む<code>2775</code>。</td>
+</tr>
+<tr class="even">
+<td><code>M2-PERM-03</code></td>
+<td><code>README.txt</code>の所有者・グループ・権限は<code>root:ops</code>、<code>664</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>M2-PERM-04</code></td>
+<td><code>jduops</code>が新規ファイルを作れ、そのグループは<code>ops</code>。</td>
+</tr>
+<tr class="even">
+<td><code>M2-PERM-05</code></td>
+<td>上の作成テストが成功し、<code>jduviewer</code>は<code>README.txt</code>を読めるが、新規ファイルを作れない。</td>
+</tr>
+</tbody>
 </table>
 <p><code>M2-ID-01</code>がFAILなら、両ユーザーの現在の所属グループを確認する。設定が正しいのにFAILが続く場合は、リセットせず、FAILのチェックIDを教員に伝える。<code>jdu-check M2</code>は<code>ssm-user</code>で実行する。</p>
-<pre><code>jdu-check M2</code></pre>
+<pre class="bash"><code>jdu-check M2</code></pre>
 <p>確認候補: <code>id</code>, <code>groups</code>, <code>getent passwd</code>, <code>getent group</code>, <code>stat</code>, <code>namei</code>, <code>chown</code>, <code>chmod</code>, <code>usermod</code>, <code>sudo -u</code></p>
 <p>禁止: <code>chmod 777</code></p>
-<h2>M3 Process and package</h2>
+</main></section>
+<section class="pg4"><main><h2 id="s71">M3 プロセスと導入状態を確認する</h2>
+<blockquote>
+<p>対象のPIDとサービス名を照合し、パッケージの導入を別に確かめる。</p>
+</blockquote>
 <p>第8・9章と練習P3の両部分を終えてから取り組む。第10章では、サービスの起動と自動起動を詳しく学ぶ。</p>
-<h3>目的</h3>
-<p>Serviceとprocessを対応させ、対象のserviceを停止する。Ubuntu packageを調査し、installする。</p>
-<h3>初期状態</h3>
-<p><code>jdu-m3-process1.service</code>、<code>jdu-m3-process2.service</code>、<code>jdu-m3-process3.service</code>が通常のsystemd unitとして動いている。<code>cmatrix</code>は未installである。初期状態を確認するには、次を使う。</p>
-<pre><code>systemctl list-units --type=service &#x27;jdu-m3-*&#x27;
+<h3 id="s74">目的</h3>
+<p>サービスとプロセスを対応させ、対象のサービスを停止する。Ubuntu パッケージを調査し、インストールする。</p>
+<h3 id="s76">初期状態</h3>
+<p><code>jdu-m3-process1.service</code>、<code>jdu-m3-process2.service</code>、<code>jdu-m3-process3.service</code>が通常のsystemd ユニットとして動いている。<code>cmatrix</code>は未インストールである。初期状態を確認するには、次を使う。</p>
+<pre class="bash"><code>systemctl list-units --type=service 'jdu-m3-*'
 systemctl status jdu-m3-process1.service jdu-m3-process2.service jdu-m3-process3.service</code></pre>
-<h3>課題A: process2だけを停止する</h3>
-<ol><li><code>jdu-m3-process2.service</code>のMain PIDを調べ、手元にメモする。</li><li><code>ps</code>で同じPIDのprocessを確認する。</li><li>対象のserviceを停止する。</li><li><code>process2</code>が停止し、<code>process1</code>と<code>process3</code>が動いていることを確認する。</li></ol>
-<p>メモしたPIDを直接停止するのではなく、systemdが管理するserviceを停止する。</p>
-<h3>課題B: cmatrixをinstallする</h3>
-<ol><li>Package情報を確認する。</li><li><code>apt</code>で<code>cmatrix</code>をinstallする。</li><li>Commandを実行する。終了は<code>Ctrl+C</code>とする。</li></ol>
-<h3>判定</h3>
-<p>2課題を判定する。課題A全体で1件、課題B全体で1件である。提出fileはない。</p>
-<pre><code>jdu-check M3</code></pre>
+<h3 id="s79">課題A: process2だけを停止する</h3>
+<ol type="1">
+<li><code>jdu-m3-process2.service</code>のMain PIDを調べ、手元にメモする。</li>
+<li><code>ps</code>で同じPIDのプロセスを確認する。</li>
+<li>対象のサービスを停止する。</li>
+<li><code>process2</code>が停止し、<code>process1</code>と<code>process3</code>が動いていることを確認する。</li>
+</ol>
+<p>メモしたPIDを直接停止するのではなく、systemdが管理するサービスを停止する。</p>
+<h3 id="s82">課題B: cmatrixをインストールする</h3>
+<ol type="1">
+<li>パッケージ情報を確認する。</li>
+<li><code>apt</code>で<code>cmatrix</code>をインストールする。</li>
+<li>コマンドを実行する。終了は<code>Ctrl+C</code>とする。</li>
+</ol>
+<h3 id="s84">判定</h3>
+<p>2課題を判定する。課題A全体で1件、課題B全体で1件である。提出ファイルはない。</p>
+<pre class="bash"><code>jdu-check M3</code></pre>
 <p>確認候補: <code>systemctl status</code>, <code>systemctl stop</code>, <code>systemctl is-active</code>, <code>ps</code>, <code>apt show</code>, <code>apt install</code>, <code>command -v</code></p>
-<h2>M4 systemd service</h2>
-<h3>目的</h3>
-<p>Unit fileの設定を読み、serviceのactiveとenabledを区別する。</p>
-<h3>初期状態</h3>
-<p>教師が用意した<code>jdu-status.service</code>はloaded、inactive、disabledである。Unit fileは完成済みである。</p>
-<h3>課題</h3>
-<ol><li><code>systemctl cat jdu-status.service</code>で<code>User</code>、<code>WorkingDirectory</code>、<code>ExecStart</code>を読む。</li><li>Unit fileを変更せず、serviceをstartする。</li><li>Boot時にstartするようenableする。</li><li>Activeとenabledを別々に確認する。</li></ol>
-<h3>判定</h3>
-<p>2課題を判定する。変更されていないunitのactiveとenabledを別々に確認する。提出fileはない。</p>
-<pre><code>jdu-check M4</code></pre>
+</main></section>
+<section class="pg5"><main><h2 id="s88">M4 サービスの起動と自動起動を分ける</h2>
+<blockquote>
+<p>現在の稼働と自動起動の設定を一つずつ見る。</p>
+</blockquote>
+<h3 id="s90">目的</h3>
+<p>ユニットファイルの設定を読み、サービスのactiveとenabledを区別する。</p>
+<h3 id="s92">初期状態</h3>
+<p>教師が用意した<code>jdu-status.service</code>はloaded、inactive、disabledである。ユニットファイルは完成済みである。</p>
+<h3 id="s94">課題</h3>
+<ol type="1">
+<li><code>systemctl cat jdu-status.service</code>で<code>User</code>、<code>WorkingDirectory</code>、<code>ExecStart</code>を読む。</li>
+<li>ユニットファイルを変更せず、サービスを起動する。</li>
+<li>起動時に自動で動くよう設定する。</li>
+<li>activeとenabledを別々に確認する。</li>
+</ol>
+<h3 id="s96">判定</h3>
+<p>2課題を判定する。変更されていないユニットのactiveとenabledを別々に確認する。提出ファイルはない。</p>
+<pre class="bash"><code>jdu-check M4</code></pre>
 <p>確認候補: <code>systemctl cat</code>, <code>systemctl start</code>, <code>systemctl enable</code>, <code>systemctl is-active</code>, <code>systemctl is-enabled</code></p>
-<h2>M5 Port, socket, and log</h2>
-<h3>目的</h3>
-<p>Service、process、socket、IP address、port、HTTP、journalを一つの実行状態として関連付ける。</p>
-<h3>初期状態</h3>
-<p>教師が用意した<code>jdu-web.service</code>はloaded、inactive、disabledである。Unit fileとcontent fileは完成済みである。TCP 8081にはlistenerがない。</p>
-<h3>課題</h3>
-<ol><li>Unit fileの<code>User</code>、<code>ExecStart</code>、address、port、content pathを読む。</li><li>Unit fileを変更せず、<code>jdu-web.service</code>をstartする。</li><li><code>127.0.0.1:8081</code>で通信を待ち受けているsocketを確認する。この状態をlistener（待受socket）という。</li><li>待受socketを所有するprocessのPIDと、serviceのMain PIDを比較する。</li><li><code>0.0.0.0:8081</code>や<code>[::]:8081</code>でlistenしていないことを確認する。</li><li><code>http://127.0.0.1:8081/</code>へrequestを送り、HTTP responseを確認する。</li><li>Service user <code>jduweb</code>がcontent fileを読めることを確認する。ファイルと親directoryのpermissionも確認する。</li><li><code>http://127.0.0.1:8081/m5-check</code>へrequestを送る。</li><li>現在のservice起動に対応するjournalで<code>REQUEST path=/m5-check</code>を確認する。</li><li>TCP 18081にlistenerがなく、HTTP requestが失敗することを確認する。</li></ol>
-<h3>判定</h3>
-<p>4課題を判定する。ListenerとPID、HTTPとfile access、学生が送ったrequestのlog、open portとclosed portの比較が対応する。LabCheckが送る<code>/</code> requestは、学生の<code>/m5-check</code>を代行しない。</p>
-<pre><code>jdu-check M5</code></pre>
-<h2>M6 SSH and remote operation</h2>
-<h3>目的</h3>
-<p>CloudShellをlocal、Ubuntuをremoteとして区別する。SSH remote commandと<code>scp</code>のupload、downloadを使う。</p>
-<h3>初期状態</h3>
-<p>SSH鍵、alias <code>jdu-ubuntu</code>、Session Manager tunnelは構築済みである。これらは課題点に含めない。CloudShellとUbuntuのMission fileは存在しない。</p>
-<h3>課題</h3>
-<ol><li>CloudShellで<code>id -un</code>、<code>hostname</code>、<code>pwd</code>を確認する。</li><li><code>ssh jdu-ubuntu</code>またはSSH remote commandで、Ubuntu側の同じ3項目を確認する。</li><li>CloudShellの<code>~/jdu-lab/m6/local-source.txt</code>へ、次の一行だけを書く。</li></ol>
-<pre><code>JDU SSH transfer test</code></pre>
-<ol><li><code>scp</code>で、Ubuntuの<code>~/jdu-lab/m6/upload.txt</code>へuploadする。</li><li>SSH remote commandを使い、Ubuntuに<code>~/jdu-lab/m6/remote-result.txt</code>を作る。値を手入力しない。</li></ol>
-<pre><code>REMOTE_USER=&lt;Ubuntuで取得したuser&gt;
+</main></section>
+<section class="pg6"><main><h2 id="s100">M5 待受・応答・ログを照合する</h2>
+<blockquote>
+<p>同じサービスのPID、待受、今回の要求と記録を対応させる。</p>
+</blockquote>
+<h3 id="s102">目的</h3>
+<p>サービスの実行状態を、待受アドレス、ポート、HTTP応答、ログの四つから確かめる。</p>
+<h3 id="s104">初期状態</h3>
+<p>教師が用意した<code>jdu-web.service</code>はloaded、inactive、disabledである。ユニットファイルと配信用ファイルは完成済みである。TCP 8081には待受ソケットがない。</p>
+<h3 id="s106">課題</h3>
+<ol type="1">
+<li>ユニットファイルの<code>User</code>、<code>ExecStart</code>、アドレス、ポート、配信ファイルのパスを読む。</li>
+<li>ユニットファイルを変更せず、<code>jdu-web.service</code>を起動する。</li>
+<li><code>127.0.0.1:8081</code>で通信を待ち受けているソケットを確認する。この状態を待受ソケットという。</li>
+<li>待受ソケットを所有するプロセスのPIDと、サービスのMain PIDを比較する。</li>
+<li><code>0.0.0.0:8081</code>や<code>[::]:8081</code>で待ち受けていないことを確認する。</li>
+<li><code>http://127.0.0.1:8081/</code>へリクエストを送り、HTTP 応答を確認する。</li>
+<li>サービス用ユーザー <code>jduweb</code>が配信用ファイルを読めることを確認する。ファイルと親ディレクトリのアクセス権も確認する。</li>
+<li><code>http://127.0.0.1:8081/m5-check</code>へリクエストを送る。</li>
+<li>現在のサービス起動に対応するジャーナルで<code>REQUEST path=/m5-check</code>を確認する。</li>
+<li>TCP 18081に待受ソケットがなく、HTTP リクエストが失敗することを確認する。</li>
+</ol>
+<h3 id="s108">判定</h3>
+<p>4課題を判定する。待受とPID、HTTPとファイルの読み取り、学生が送ったリクエストのログ、待受のあるポートとないポートの比較が対応する。LabCheckが送る<code>/</code> リクエストは、学生の<code>/m5-check</code>を代行しない。</p>
+<pre class="bash"><code>jdu-check M5</code></pre>
+</main></section>
+<section class="pg7"><main><h2 id="s111">M6 二つのホスト間でファイルを渡す</h2>
+<blockquote>
+<p>最初に実行場所を確認する。Ubuntu側2件とCloudShell側4件を両方見る。</p>
+</blockquote>
+<h3 id="s113">目的</h3>
+<p>CloudShellを接続元、Ubuntuを接続先として区別する。SSHリモートコマンドと<code>scp</code>のアップロード、ダウンロードを使う。</p>
+<h3 id="s115">初期状態</h3>
+<p>SSH鍵、接続名 <code>jdu-ubuntu</code>、Session Managerの中継設定は構築済みである。これらは課題点に含めない。CloudShellとUbuntuのMission ファイルは存在しない。</p>
+<h3 id="s117">課題</h3>
+<ol type="1">
+<li>CloudShellで<code>id -un</code>、<code>hostname</code>、<code>pwd</code>を確認する。</li>
+<li><code>ssh jdu-ubuntu</code>またはSSHリモートコマンドで、Ubuntu側の同じ3項目を確認する。</li>
+<li>CloudShellの<code>~/jdu-lab/m6/local-source.txt</code>へ、次の一行だけを書く。</li>
+</ol>
+<pre class="text"><code>JDU SSH transfer test</code></pre>
+<ol start="4" type="1">
+<li><code>scp</code>で、Ubuntuの<code>~/jdu-lab/m6/upload.txt</code>へアップロードする。</li>
+<li>SSHリモートコマンドを使い、Ubuntuに<code>~/jdu-lab/m6/remote-result.txt</code>を作る。値を手入力しない。</li>
+</ol>
+<pre class="text"><code>REMOTE_USER=&lt;Ubuntuで取得したuser&gt;
 REMOTE_HOST=&lt;Ubuntuで取得したhostname&gt;
 REMOTE_PATH=&lt;Ubuntuで取得したhome directory&gt;</code></pre>
-<ol><li><code>scp</code>で、Ubuntuの<code>remote-result.txt</code>をCloudShellの<code>~/jdu-lab/m6/downloaded-result.txt</code>へdownloadする。</li><li>Upload元と先、download元と先を<code>sha256sum</code>で比較する。</li></ol>
-<h3>判定</h3>
-<p>Ubuntu側は2課題を判定する。UbuntuへSSHで入った状態で実行する。この結果はDashboardの<code>M6 Ubuntu</code>へ送られる。</p>
-<pre><code>jdu-check M6</code></pre>
-<p>CloudShell側は4課題を判定する。Ubuntuから<code>exit</code>してCloudShellへ戻った後に実行する。この結果はDashboardの<code>M6 CloudShell</code>へ送られる。</p>
-<pre><code>jdu-check M6</code></pre>
-<p>DashboardのM6欄は、Ubuntu <code>2/2</code>、CloudShell <code>4/4</code>、合計<code>6/6</code>を別々に表示する。M6のMission完了は両方が全件PASSになった時点である。どちらか一方だけを再実行しても、もう一方の最新結果は保持される。</p>
-<p>両方で全件<code>PASS</code>にする。秘密鍵を表示、提出、移動しない。SSH service、SSH設定、<code>authorized_keys</code>を変更しない。</p>
+<ol start="6" type="1">
+<li><code>scp</code>で、Ubuntuの<code>remote-result.txt</code>をCloudShellの<code>~/jdu-lab/m6/downloaded-result.txt</code>へダウンロードする。</li>
+<li>送信前後と受信前後の内容を<code>sha256sum</code>で比較する。</li>
+</ol>
+<h3 id="s123">判定</h3>
+<table class="c3">
+<thead>
+<tr class="header">
+<th>M6の実行場所</th>
+<th>進捗画面の欄</th>
+<th>満点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ubuntu</td>
+<td><code>M6 Ubuntu</code></td>
+<td>2件</td>
+</tr>
+<tr class="even">
+<td>CloudShell</td>
+<td><code>M6 CloudShell</code></td>
+<td>4件</td>
+</tr>
+</tbody>
+</table>
+<p>Ubuntu側は2課題を判定する。UbuntuへSSHで入った状態で実行する。この結果は進捗画面の<code>M6 Ubuntu</code>へ送られる。</p>
+<pre class="bash"><code>jdu-check M6</code></pre>
+<p>CloudShell側は4課題を判定する。Ubuntuから<code>exit</code>してCloudShellへ戻った後に実行する。この結果は進捗画面の<code>M6 CloudShell</code>へ送られる。</p>
+<pre class="bash"><code>jdu-check M6</code></pre>
+<p>進捗画面のM6欄は、Ubuntu <code>2/2</code>、CloudShell <code>4/4</code>、合計<code>6/6</code>を別々に表示する。M6のMission完了は両方が全件PASSになった時点である。どちらか一方だけを再実行しても、もう一方の最新結果は保持される。</p>
+<p>両方で全件<code>PASS</code>にする。秘密鍵を表示、提出、移動しない。SSH サービス、SSH設定、<code>authorized_keys</code>を変更しない。</p>
 <p>確認候補: <code>ssh</code>, <code>scp</code>, <code>sha256sum</code>, <code>id</code>, <code>hostname</code>, <code>pwd</code>, <code>printf</code></p>
-<h2>M7 Integrated Ubuntu check</h2>
-<h3>目的</h3>
-<p>M2、M4、M5の知識を、新しいserviceへ自力で適用する。新しいcommandは追加しない。</p>
-<h3>初期状態</h3>
-<ul><li>教師配布の<code>jdu-final.service</code>はloaded、inactive、disabledである。</li><li><code>/srv/jdu-final</code>と<code>index.txt</code>は存在しない。</li><li><code>jduwriter</code>と<code>jduviewer</code>は<code>finalops</code>に所属していない。</li></ul>
-<h3>課題</h3>
-<ol><li><code>systemctl cat jdu-final.service</code>で<code>User</code>、<code>WorkingDirectory</code>、<code>ExecStart</code>を読む。</li><li><code>/srv/jdu-final</code>を<code>root:finalops</code>、mode <code>2775</code>で作る。</li><li><code>/srv/jdu-final/index.txt</code>を作る。内容は<code>/etc/jdu-lab/final-marker</code>と同じ一行にする。</li><li><code>index.txt</code>を<code>root:finalops</code>、mode <code>664</code>にする。</li><li><code>jduwriter</code>を<code>finalops</code>へ追加する。<code>jduviewer</code>は追加しない。</li><li>Writerがcontentを更新でき、viewerが更新できないことを確認する。</li><li>Unit fileを変更せず、serviceをstartしてenableする。</li><li>Serviceが<code>jdufinal</code>で動き、<code>127.0.0.1:8090</code>だけでlistenすることを確認する。</li><li>HTTP responseがstatus 200で、指定markerを返すことを確認する。</li><li><code>http://127.0.0.1:8090/m7-check</code>へrequestを送る。</li><li>現在のservice起動に対応するjournalで<code>REQUEST path=/m7-check</code>を確認する。</li></ol>
-<p>Userを切り替える場合は、<code>ssm-user</code>から<code>sudo su - jduwriter</code>または<code>sudo su - jduviewer</code>を使う。各確認後は<code>exit</code>で<code>ssm-user</code>へ戻る。最後に<code>id -un</code>を確認してから<code>jdu-check M7</code>を実行する。</p>
-<h3>判定</h3>
-<p>6課題を判定する。File構成、writer/viewer、service、socket、HTTP、journalが対応する。Unit file、SSH設定、LabCheckを変更しない。</p>
-<pre><code>jdu-check M7</code></pre>
+</main></section>
+<section class="pg8"><main><h2 id="s132">M7 学んだ操作を組み合わせる</h2>
+<blockquote>
+<p>変更した結果を、利用者とサービス双方の立場から確かめる。</p>
+</blockquote>
+<h3 id="s134">目的</h3>
+<p>M2、M4、M5の知識を、新しいサービスへ自力で適用する。新しいコマンドは追加しない。</p>
+<h3 id="s136">初期状態</h3>
+<ul>
+<li>教師配布の<code>jdu-final.service</code>はloaded、inactive、disabledである。</li>
+<li><code>/srv/jdu-final</code>と<code>index.txt</code>は存在しない。</li>
+<li><code>jduwriter</code>と<code>jduviewer</code>は<code>finalops</code>に所属していない。</li>
+</ul>
+<h3 id="s138">課題</h3>
+<ol type="1">
+<li><code>systemctl cat jdu-final.service</code>で<code>User</code>、<code>WorkingDirectory</code>、<code>ExecStart</code>を読む。</li>
+<li><code>/srv/jdu-final</code>を<code>root:finalops</code>、モード <code>2775</code>で作る。</li>
+<li><code>/srv/jdu-final/index.txt</code>を作る。内容は<code>/etc/jdu-lab/final-marker</code>と同じ一行にする。</li>
+<li><code>index.txt</code>を<code>root:finalops</code>、モード <code>664</code>にする。</li>
+<li><code>jduwriter</code>を<code>finalops</code>へ追加する。<code>jduviewer</code>は追加しない。</li>
+<li>書き込み担当者が内容を更新でき、閲覧担当者が更新できないことを確認する。</li>
+<li>ユニットファイルを変更せず、サービスを起動し、自動起動を有効にする。</li>
+<li>サービスが<code>jdufinal</code>で動き、<code>127.0.0.1:8090</code>だけで待ち受けることを確認する。</li>
+<li>HTTP 応答がステータス 200で、指定識別文字列を返すことを確認する。</li>
+<li><code>http://127.0.0.1:8090/m7-check</code>へリクエストを送る。</li>
+<li>現在のサービス起動に対応するジャーナルで<code>REQUEST path=/m7-check</code>を確認する。</li>
+</ol>
+<p>ユーザーを切り替える場合は、<code>ssm-user</code>から<code>sudo su - jduwriter</code>または<code>sudo su - jduviewer</code>を使う。各確認後は<code>exit</code>で<code>ssm-user</code>へ戻る。最後に<code>id -un</code>を確認してから<code>jdu-check M7</code>を実行する。</p>
+<h3 id="s141">判定</h3>
+<p>6課題を判定する。ファイル構成、writer/viewer、サービス、ソケット、HTTP、ジャーナルが対応する。ユニットファイル、SSH設定、LabCheckを変更しない。</p>
+<pre class="bash"><code>jdu-check M7</code></pre>
 <p>確認候補: <code>id</code>, <code>getent</code>, <code>stat</code>, <code>chown</code>, <code>chmod</code>, <code>systemctl</code>, <code>ps</code>, <code>sudo ss -lntp</code>, <code>curl</code>, <code>sudo journalctl</code></p>
-<h2>安全上の禁止事項</h2>
-<ul><li><code>chmod 777</code>を使わない。</li><li><code>/etc/ssh/sshd_config</code>を変更しない。</li><li><code>ssh.service</code>を停止しない。</li><li><code>killall</code>または広い条件の<code>pkill</code>を使わない。</li><li>秘密鍵を表示、提出、Gitへ追加しない。</li><li>外部hostへscanまたはlogin試行をしない。</li></ul>
-</body></html>
+</main></section></body></html>

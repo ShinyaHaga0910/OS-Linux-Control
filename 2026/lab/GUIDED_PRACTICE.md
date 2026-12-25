@@ -1,14 +1,20 @@
-# Ubuntu and OS Foundations — 練習課題と解答例
+# 練習帳　課題と操作例
 
 [日本語](https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/main/2026/materials/ubuntu_os_foundations/docs/ja/practice.md) · [Русский](https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/main/2026/materials/ubuntu_os_foundations/docs/ru/practice.md) · [O‘zbekcha](https://github.com/ShinyaHaga0910/OS-Linux-Control/blob/main/2026/materials/ubuntu_os_foundations/docs/uz/practice.md)
 
-注: ロシア語版・ウズベク語版は現行のP0～P6と内容を同期した翻訳初稿です。母語話者による校閲は未実施です。採点条件の正本は日本語版です。
+Ubuntu Server 24.04 LTS　／　課題を読み、必要なところから解答例を使おう。コマンドはできるだけ一行ずつ手入力する。`#` から始まる説明行の入力は不要だ。
 
-対象: 練習課題P0～P6
+| 課題 | 参照章 | 確認すること |
+|---|---|---|
+| P0 | 1・3・4 | 環境とOSを見分ける |
+| P1 | 4・5 | ファイルを整理し、ログを抽出する |
+| P2 | 6・7 | 共有先の読み書きを分ける |
+| P3 | 8・9 | プロセスと導入状態を確認する |
+| P4 | 10 | サービスの起動と自動起動を分ける |
+| P5 | 6・7・10・11 | 待受・応答・ログを照合する |
+| P6 | 5・12 | 二つのホスト間でファイルを渡す |
 
-環境: Ubuntu Server 24.04 LTS
-
-進め方: まず各Pの「課題」を読む。自分で試した後、「解答例」の手順で操作と考え方を確認する。同じ技能を使うMission Mは自力で解く。
+P0から始め、P1 → M1 → P2 → M2 の順に進む。P6とM6の次はM7に取り組む。練習と自力課題では別の対象を使うので、一方の合格は他方に引き継がれない。
 
 ## 最初にUbuntuへ接続する
 
@@ -22,7 +28,7 @@ P0～P5は、接続先のUbuntuで進める。CloudShell側の操作が必要な
 
 ## 0. 共通ルール
 
-P0～P6は練習用である。P0はOSの観察を手順付きで行う導入練習である。M1～M6とは別のdirectory、user、group、service、portを使う。M7は統合課題であるため、対応する練習課題を設けない。
+P0はOSを観察する練習だ。P1～P6では、自力課題と区別するために練習用のディレクトリやユーザーを使う。
 
 各Pには、最初に問題文、その後に解答例を置く。問題文だけを読んで解いてもよい。解答例の手順を見ながら進めてもよい。PとMの採点対象は別であり、PのPASSはMのPASSにならない。
 
@@ -32,14 +38,14 @@ Ubuntuで次を実行する。表示が`ssm-user`であることを確認する�
 id -un
 ```
 
-別のuser名が表示された場合は、`exit`を1回実行する。もう一度確認する。
+練習の途中で別のユーザーのシェルに切り替えていた場合だけ、`exit` で一つ戻る。接続した直後から名前が異なるときは、接続先を確認する。
 
 ```bash
 exit
 id -un
 ```
 
-各手順では、最初に作業directoryへ移動する。移動後に`pwd`で現在地を確認する。
+各手順では、最初に作業ディレクトリへ移動する。移動後に`pwd`で現在地を確認する。
 
 Ubuntu側の判定は、`ssm-user`で次の形で実行する。P6のCloudShell側の判定は、その環境で実行する。
 
@@ -49,23 +55,25 @@ jdu-check P1
 
 判定は課題の完成状態を調べる。観察しただけの操作や途中の操作は、判定項目に含まれない場合がある。判定結果は設定済みの教員用進捗画面へ自動送信される。送信できなくても、UbuntuまたはCloudShell上のPASS/FAILは確認できる。
 
-最初からやり直す場合だけresetする。
+最初からやり直す場合だけリセットする。
 
 ```bash
 jdu-reset P1
 ```
 
-## P0 Environment and OS
+## P0 環境とOSを見分ける
+
+> OSの版とカーネルの版を別々に記録する。
 
 ### 学ぶこと
 
-- UbuntuというOSとLinux kernelの情報を区別する。
+- UbuntuというOSとLinuxカーネルの情報を区別する。
 - 現在のユーザー、ホスト名、PID 1のプロセスを実機で確認する。
 - コマンドの結果をファイルへ記録し、保存・確認・提出する。
 
 ### 課題
 
-自分のUbuntu演習サーバーから6項目を調べ、`~/jdu-lab/p0/observation.env`へ記録する。以前のM0を、手順付き練習P0に変更したものである。値は以下の例や他の学生からコピーせず、自分のサーバーの表示を使う。6項目を`jdu-check P0`で確認する。
+自分のUbuntu演習サーバーから6項目を調べ、`~/jdu-lab/p0/observation.env`へ記録する。値は以下の例や他の学生からコピーせず、自分のサーバーの表示を使う。6項目を`jdu-check P0`で確認する。
 
 ### 解答例（操作手順）
 
@@ -93,14 +101,14 @@ cat /etc/os-release
 
 `ID=`の値を`OS_ID`、`VERSION_ID=`の値を`OS_VERSION_ID`としてメモする。`NAME`や`PRETTY_NAME`とは異なる項目である。表示に引用符がある場合は、値だけを記録し、引用符は付けない。
 
-#### 手順3: Linux kernelのバージョンを確認する
+#### 手順3:  Linuxカーネルのバージョンを確認する
 
 ```bash
 # Linuxカーネルのリリース番号を表示する。
 uname -r
 ```
 
-`-r`はkernelのreleaseを表示する指定である。表示された文字列全体を`KERNEL_RELEASE`としてメモする。OSのバージョンとkernelのバージョンは別の情報である。
+`-r`はカーネルのリリースを表示する指定である。表示された文字列全体を`KERNEL_RELEASE`としてメモする。OSのバージョンとカーネルのバージョンは別の情報である。
 
 #### 手順4: PID 1のプロセス名を確認する
 
@@ -174,7 +182,7 @@ jdu-check P0
 
 6件すべてが`PASS`、結果が`6 / 6 checks cleared`になればP0の記録は完成である。`FAIL`なら指摘された項目の実機情報を再確認し、ファイルを修正して再実行する。何度でも実行できる。
 
-`RESULT`は課題の判定、`REPORT`は教員サーバーへの送信結果である。送信に失敗した場合はファイルを消したりresetしたりせず、通信・登録の状態を確認して再実行する。
+`RESULT`は課題の判定、`REPORT`は教員サーバーへの送信結果である。送信に失敗した場合はファイルを消したりリセットしたりせず、通信・登録の状態を確認して再実行する。
 
 #### 手順9: 次の練習へ進む
 
@@ -183,22 +191,21 @@ jdu-check P0
 cd ~
 ```
 
-P1へ進む。CloudShellへ戻りたい場合だけ`exit`を実行する。初回のP0ではreset不要である。P0の記録を消してやり直す場合だけ、Ubuntuで`jdu-reset P0`を実行する。
+P1へ進む。CloudShellへ戻りたい場合だけ`exit`を実行する。初回のP0ではリセット不要である。P0の記録を消してやり直す場合だけ、Ubuntuで`jdu-reset P0`を実行する。
 
-## P1 Shell、path、file、text
+## P1 ファイルを整理し、ログを抽出する
+
+> コピーした元データと、抜き出した行の内容・順序を見比べる。
 
 ### 学ぶこと
 
-- Home directoryと作業directoryを区別する。
-- Directoryを作る。
-- Fileをコピーする。
-- Logから必要な行を保存する。
+ホームと現在地の違いを意識してファイルを整理し、指定の行だけを保存する。
 
 ### 課題
 
 `~/jdu-lab/p1/inbox`に設定ファイルとログがある。`~/jdu-lab/p1/practice01`は未完成で、不要な`.tmp`ファイルが残っている。次の状態に仕上げる。
 
-1. `practice01`の下に`config`、`logs`、`notes`の3つのディレクトリを作る。
+1. `practice01`の下に`config`、`logs`、`notes`の三つのディレクトリを作る。
 2. `inbox/config/training.conf`を`practice01/config/training.conf`へ、`inbox/logs/practice.log`を`practice01/logs/practice.log`へコピーする。元ファイルとコピーの内容を変えない。
 3. `practice01`以下の`.tmp`ファイルをすべて削除する。それ以外のファイルは消さない。
 4. 完成した`practice01`以下のディレクトリとファイルの所有者を、Ubuntuの管理ユーザー`ssm-user`にする。
@@ -209,7 +216,7 @@ P1へ進む。CloudShellへ戻りたい場合だけ`exit`を実行する。初�
 
 ### 解答例（操作手順）
 
-#### 手順1: Home directoryへ移動する
+#### 手順1: ホームディレクトリへ移動する
 
 ```bash
 # ホームディレクトリへ移動する。
@@ -220,7 +227,7 @@ pwd
 
 表示が`/home/ssm-user`であることを確認する。
 
-#### 手順2: P1 directoryへ移動する
+#### 手順2: P1 ディレクトリへ移動する
 
 ```bash
 # P1の作業ディレクトリへ移動する。
@@ -233,7 +240,7 @@ tree
 
 `inbox`と、未完成の`practice01`を確認する。
 
-#### 手順3: 必要なdirectoryを作る
+#### 手順3: 必要なディレクトリを作る
 
 ```bash
 # P1の作業ディレクトリへ移動する。
@@ -248,9 +255,9 @@ mkdir -p practice01/notes
 tree practice01
 ```
 
-#### 手順4: Config fileをコピーする
+#### 手順4: 設定ファイルをコピーする
 
-コピー先のdirectoryへ移動する。
+コピー先のディレクトリへ移動する。
 
 ```bash
 # コピー先の設定ディレクトリへ移動する。
@@ -263,9 +270,9 @@ cp ../../inbox/config/training.conf .
 ls -l
 ```
 
-`.`は現在のdirectoryを表す。
+`.`は現在のディレクトリを表す。
 
-#### 手順5: Log fileをコピーする
+#### 手順5: ログファイルをコピーする
 
 ```bash
 # コピー先のログディレクトリへ移動する。
@@ -278,7 +285,7 @@ cp ../../inbox/logs/practice.log .
 ls -l
 ```
 
-#### 手順6: 一時fileを確認して削除する
+#### 手順6: 一時ファイルを確認して削除する
 
 `practice01`へ移動し、削除前の構成を確認する。
 
@@ -291,16 +298,16 @@ pwd
 tree
 ```
 
-`tree`の表示から、`staging`の中にある`training.conf.tmp`と`practice.log.tmp`を探す。次に、同じ2つのfileを`find`で検索する。
+`tree`の表示から、`staging`の中にある`training.conf.tmp`と`practice.log.tmp`を探す。次に、同じ2つのファイルを`find`で検索する。
 
 ```bash
 # 現在地以下の.tmpファイルだけを検索する。
 find . -type f -name '*.tmp' -print
 ```
 
-`.`は現在のdirectoryから探す指定、`-type f`は通常のfileだけを対象にする条件、`-name '*.tmp'`は名前が`.tmp`で終わる条件、`-print`は一致したパスを表示する指示である。`'*.tmp'`を引用符で囲む理由を含め、詳しい読み方は巻末の参照資料で説明する。
+`.`は現在のディレクトリから探す指定、`-type f`は通常のファイルだけを対象にする条件、`-name '*.tmp'`は名前が`.tmp`で終わる条件、`-print`は一致したパスを表示する指示である。`'*.tmp'`を引用符で囲む理由を含め、詳しい読み方は巻末の参照資料で説明する。
 
-`./staging/training.conf.tmp`と`./staging/practice.log.tmp`が表示されることを確認する。表示順は問わない。検索結果と`tree`の構成を照合したら、この2つの不要なfileを`rm`で削除する。
+`./staging/training.conf.tmp`と`./staging/practice.log.tmp`が表示されることを確認する。表示順は問わない。検索結果と`tree`の構成を照合したら、この2つの不要なファイルを`rm`で削除する。
 
 ```bash
 # 確認済みの不要な一時ファイル2件を削除する。
@@ -324,7 +331,7 @@ pwd
 grep 'WARN' ../logs/practice.log
 ```
 
-`WARN`を含む行だけが表示されることを確認する。次に、同じcommandに`>`を追加して、結果を`warnings.txt`へ保存する。`>`は出力先を画面からfileへ変更し、同名のfileがあれば内容を上書きする。
+`WARN`を含む行だけが表示されることを確認する。次に、同じコマンドに`>`を追加して、結果を`warnings.txt`へ保存する。`>`は出力先を画面からファイルへ変更し、同名のファイルがあれば内容を上書きする。
 
 ```bash
 # WARN行をwarnings.txtへ保存する。
@@ -370,13 +377,15 @@ jdu-check P1
 
 全6件がPASSになったら、M1へ進む。
 
-## P2 User、group、permission、setgid
+## P2 共有先の読み書きを分ける
+
+> 文書を読む操作と、ディレクトリに新しく作る操作を区別する。
 
 ### 学ぶこと
 
-- Primary groupとsupplementary groupを確認する。
-- 共有directoryへgroup permissionを設定する。
-- setgidで新しいfileのgroupを継承する。
+- Primary グループとsupplementary グループを確認する。
+- 共有ディレクトリへグループ permissionを設定する。
+- setgidで新しいファイルのグループを継承する。
 
 ### 課題
 
@@ -405,7 +414,7 @@ jdu-check P1
 
 ### 解答例（操作手順）
 
-#### 手順1: 管理userを確認する
+#### 手順1: 管理ユーザーを確認する
 
 ```bash
 # ホームディレクトリへ移動する。
@@ -416,7 +425,7 @@ id -un
 id
 ```
 
-#### 手順2: 初期groupを確認する
+#### 手順2: 初期グループを確認する
 
 ```bash
 # 共有グループの登録内容を表示する。
@@ -429,7 +438,7 @@ id jdupracticeviewer
 
 初期状態では`jdupracticeviewer`が`practiceops`に入り、`jdupracticewriter`が入っていない。
 
-#### 手順3: Group membershipを修正する
+#### 手順3: グループの所属を修正する
 
 ```bash
 # ホームディレクトリへ移動する。
@@ -446,7 +455,7 @@ id jdupracticewriter
 id jdupracticeviewer
 ```
 
-#### 手順4: 共有directoryを設定する
+#### 手順4: 共有ディレクトリを設定する
 
 ```bash
 # /srvへ移動する。
@@ -474,7 +483,7 @@ ls -ld jdu-practice-share
 
 #### 手順5: GUIDE.txtを設定する
 
-対象directoryへ移動する。
+対象ディレクトリへ移動する。
 
 ```bash
 # 共有ディレクトリへ移動する。
@@ -500,7 +509,7 @@ ls -l GUIDE.txt
 
 所有者・所有グループが`root practiceops`、権限が`-rw-rw-r--`になることを確認する。所有者と所有グループには読み書き、その他のユーザーには読み取りだけを許可している。
 
-#### 手順6: Writerへ切り替えてfileを作る
+#### 手順6: 書き込み担当者へ切り替えてファイルを作る
 
 ```bash
 # ホームディレクトリへ戻る。
@@ -527,7 +536,7 @@ id -un
 
 最後に`ssm-user`と表示されることを確認する。
 
-#### 手順7: Viewerのreadとwriteを確認する
+#### 手順7: 閲覧担当者の読み書きを確認する
 
 ```bash
 # ホームディレクトリへ戻る。
@@ -569,21 +578,23 @@ jdu-check P2
 
 全6件がPASSになったら、M2へ進む。
 
-## P3 Processとpackage
+## P3 プロセスと導入状態を確認する
+
+> 対象のPIDとサービス名を照合し、パッケージの導入を別に確かめる。
 
 第8章を読んだら手順1～4でプロセスを確認・停止する。続いて第9章を読み、手順5でパッケージを導入する。
 
 ### 学ぶこと
 
-- systemd serviceとprocessのPIDを対応させる。
-- Main PIDを`ps`で照合し、対象のserviceを停止する。
-- `apt`でpackageをinstallする。
+- systemd サービスとプロセスのPIDを対応させる。
+- Main PIDを`ps`で照合し、対象のサービスを停止する。
+- `apt`でパッケージをインストールする。
 
 ### 課題
 
 初期状態で`jdu-p3-process1.service`、`jdu-p3-process2.service`、`jdu-p3-process3.service`が動いている。`figlet`は未インストールである。次のAとBの両方を完了する。
 
-**課題A - process2だけを停止する。** `jdu-p3-process2.service`のMain PIDを調べ、そのPIDのプロセスを`ps`で確かめる。対象のserviceを`systemctl stop`で停止する。`process2`だけが停止し、`process1`と`process3`は動いたままにする。
+**課題A - process2だけを停止する。** `jdu-p3-process2.service`のMain PIDを調べ、そのPIDのプロセスを`ps`で確かめる。対象のサービスを`systemctl stop`で停止する。`process2`だけが停止し、`process1`と`process3`は動いたままにする。
 
 **課題B - パッケージを導入する。** `figlet`のパッケージ情報を調べ、`apt`でインストールする。コマンドを1回実行する。
 
@@ -591,7 +602,7 @@ jdu-check P2
 
 ### 解答例（操作手順）
 
-#### 手順1: 3 serviceを確認する
+#### 手順1: 三つのサービスを確認する
 
 ```bash
 # ホームディレクトリへ移動する。
@@ -613,7 +624,7 @@ systemctl status jdu-p3-process2.service
 
 `Main PID:`の右に出る番号を手元にメモする。ページャーが開いた場合は`q`で終了する。
 
-#### 手順3: メモしたPIDのprocessを見る
+#### 手順3: メモしたPIDのプロセスを見る
 
 例えば、メモした番号が`1234`なら次のように入力する。`1234`を自分の画面の番号に置き換える。
 
@@ -624,7 +635,7 @@ ps -fp 1234
 
 `PID`、`USER`、`CMD`を確認する。
 
-#### 手順4: Process2のserviceを停止する
+#### 手順4: Process2のサービスを停止する
 
 ```bash
 # process2のサービスを停止する。
@@ -639,7 +650,7 @@ systemctl is-active jdu-p3-process3.service
 
 順に`active`、`inactive`、`active`になる。
 
-#### 手順5: figletを調査してinstallする
+#### 手順5: figletを調査してインストールする
 
 ```bash
 # ホームディレクトリへ移動する。
@@ -662,13 +673,15 @@ jdu-check P3
 
 全2件がPASSになったら、M3へ進む。
 
-## P4 systemd service
+## P4 サービスの起動と自動起動を分ける
+
+> 現在の稼働と自動起動の設定を一つずつ見る。
 
 ### 学ぶこと
 
-- Unit fileを読む。
-- Activeとenabledを別々に設定する。
-- `User`、`WorkingDirectory`、`ExecStart`をunitの設定として読む。
+- ユニットファイルを読む。
+- activeとenabledを別々に設定する。
+- `User`、`WorkingDirectory`、`ExecStart`をユニットの設定として読む。
 
 ### 課題
 
@@ -682,7 +695,7 @@ jdu-check P3
 
 ### 解答例（操作手順）
 
-#### 手順1: Unit fileを読む
+#### 手順1: ユニットファイルを読む
 
 ```bash
 # ホームディレクトリへ移動する。
@@ -702,7 +715,7 @@ systemctl is-active jdu-practice-status.service
 systemctl is-enabled jdu-practice-status.service
 ```
 
-#### 手順3: Serviceをstartする
+#### 手順3: サービスを起動する
 
 ```bash
 # サービスを今すぐ起動する。
@@ -711,7 +724,7 @@ sudo systemctl start jdu-practice-status.service
 systemctl is-active jdu-practice-status.service
 ```
 
-#### 手順4: Boot時にstartするよう設定する
+#### 手順4: 起動時に自動で動くよう設定する
 
 ```bash
 # 起動時の自動実行を有効にする。
@@ -731,13 +744,15 @@ jdu-check P4
 
 全2件がPASSになったら、M4へ進む。
 
-## P5 Port、socket、HTTP、journal
+## P5 待受・応答・ログを照合する
+
+> 同じサービスのPID、待受、今回の要求と記録を対応させる。
 
 ### 学ぶこと
 
-- Service、process、listening socketを対応させる。
+- サービス、プロセス、listening socketを対応させる。
 - IP addressとportを読む。
-- HTTP requestがjournalへ記録されることを確認する。
+- HTTP リクエストがjournalへ記録されることを確認する。
 
 ### 課題
 
@@ -753,7 +768,7 @@ jdu-check P4
 
 ### 解答例（操作手順）
 
-#### 手順1: Unit fileを読む
+#### 手順1: ユニットファイルを読む
 
 ```bash
 # ホームディレクトリへ移動する。
@@ -762,9 +777,9 @@ cd ~
 systemctl cat jdu-practice-web.service
 ```
 
-`127.0.0.1`、`8181`、`jdupracticeweb`、content fileのpathを確認する。
+`127.0.0.1`、`8181`、`jdupracticeweb`、content ファイルのpathを確認する。
 
-#### 手順2: Serviceをstartする
+#### 手順2: サービスを起動する
 
 ```bash
 # Webサービスを今すぐ起動する。
@@ -773,7 +788,7 @@ sudo systemctl start jdu-practice-web.service
 systemctl is-active jdu-practice-web.service
 ```
 
-#### 手順3: Listening socketを確認する
+#### 手順3: 待受ソケットを確認する
 
 ```bash
 # 8181番ポートの待受アドレスとPIDを表示する。
@@ -782,7 +797,7 @@ sudo ss -lntp | grep ':8181'
 
 `127.0.0.1:8181`を確認する。同じ出力で`0.0.0.0:8181`や`[::]:8181`の待受がないことも確認する。前者はこのホスト内からの接続だけを受け付ける。後者は全アドレスでの待受を表す。
 
-#### 手順4: Socket PIDとMain PIDを比較する
+#### 手順4: 待受側のPIDとMain PIDを比較する
 
 ```bash
 # サービスの状態を表示し、Main PIDの数字を読む。
@@ -793,16 +808,16 @@ sudo ss -lntp | grep ':8181'
 
 `systemctl status`の`Main PID:`と、`ss`の`users:`欄にある`pid=`の数字が同じであることを確認する。同じなら、このサービスの主プロセスが8181番ポートで待ち受けている。
 
-#### 手順5: HTTP responseを確認する
+#### 手順5: HTTP 応答を確認する
 
 ```bash
 # HTTPの応答ヘッダーと本文を表示する。
 curl -i http://127.0.0.1:8181/
 ```
 
-#### 手順6: Service userのread権限を確認する
+#### 手順6: サービス用ユーザーの読み取り権限を確認する
 
-Content directoryへ移動する。
+Content ディレクトリへ移動する。
 
 ```bash
 # 公開ファイルのディレクトリへ移動する。
@@ -821,11 +836,11 @@ getent passwd jdupracticeweb
 sudo -u jdupracticeweb -- cat index.txt
 ```
 
-`ls -ld`は各directory自身の権限を、`ls -l`は`index.txt`の所有者・group・権限を表示する。ファイルを読むには、ファイルのread権限に加え、そこへ至る各directoryを通過するためのexecute権限も必要である。`id`ではサービス用ユーザーのgroupを、`getent passwd`ではログインシェルを確認する。
+`ls -ld`は各ディレクトリ自身の権限を、`ls -l`は`index.txt`の所有者・グループ・権限を表示する。ファイルを読むには、ファイルの読み取り権限に加え、そこへ至る各ディレクトリを通過するための通過権限も必要である。`id`ではサービス用ユーザーのグループを、`getent passwd`ではログインシェルを確認する。
 
 `sudo -u jdupracticeweb -- cat index.txt`は、`jdupracticeweb`の権限で`cat index.txt`を**一回だけ**実行する。`--`は`sudo`のオプションの終わりを示す。内容が表示されれば、そのユーザーはファイルを読めている。`jdupracticeweb`のログインシェルは`/usr/sbin/nologin`なので、通常の`su -`で対話ログインするのではなく、この方法で確認する。
 
-#### 手順7: 学生用requestを送る
+#### 手順7: 学生用リクエストを送る
 
 ```bash
 # 指定したパスへHTTPリクエストを送る。
@@ -836,7 +851,7 @@ sudo journalctl -u jdu-practice-web.service --no-pager -n 20
 
 `REQUEST path=/p5-check`を確認する。
 
-#### 手順8: Closed portと比較する
+#### 手順8: 待受のないポートと比較する
 
 ```bash
 # 待受のない18181番ポートへ接続を試す。
@@ -858,13 +873,15 @@ jdu-check P5
 
 全4件がPASSになったら、M5へ進む。
 
-## P6 SSH、remote command、scp
+## P6 二つのホスト間でファイルを渡す
+
+> 最初に実行場所を確認する。Ubuntu側2件とCloudShell側4件を両方見る。
 
 ### 学ぶこと
 
 - CloudShellとUbuntuを区別する。
-- `scp`でuploadとdownloadを行う。
-- SSH remote commandを実行する。
+- `scp`でアップロードとダウンロードを行う。
+- SSHリモートコマンドを実行する。
 
 ### 課題
 
@@ -911,7 +928,7 @@ id -un
 hostname
 ```
 
-#### 手順2: CloudShell側の作業directoryを作る
+#### 手順2: CloudShell側の作業ディレクトリを作る
 
 ```bash
 # CloudShellにP6の作業ディレクトリを作る。
@@ -922,7 +939,7 @@ cd ~/jdu-lab/p6
 pwd
 ```
 
-#### 手順3: Upload元fileを作る
+#### 手順3: 送信元ファイルを作る
 
 ```bash
 # 転送元ファイルへ指定の1行を書く。
@@ -933,7 +950,7 @@ cat practice-source.txt
 sha256sum practice-source.txt
 ```
 
-#### 手順4: Ubuntu側のdirectoryを作る
+#### 手順4: Ubuntu側のディレクトリを作る
 
 CloudShellで実行する。
 
@@ -942,9 +959,9 @@ CloudShellで実行する。
 ssh jdu-ubuntu 'mkdir -p ~/jdu-lab/p6'
 ```
 
-#### 手順5: Ubuntuへuploadする
+#### 手順5: Ubuntuへアップロードする
 
-CloudShellのP6 directoryにいる状態で実行する。
+CloudShellのP6 ディレクトリにいる状態で実行する。
 
 ```bash
 # CloudShellのP6ディレクトリへ移動する。
@@ -959,16 +976,16 @@ sha256sum practice-source.txt
 
 2つのSHA-256が同じであることを確認する。
 
-#### 手順6: SSH remote commandで結果fileを作る
+#### 手順6: SSHリモートコマンドで結果ファイルを作る
 
-CloudShellで、次の1 commandをそのまま実行する。
+CloudShellで、次の1 コマンドをそのまま実行する。
 
 ```bash
 # Ubuntu上で3つの実測値を結果ファイルへ保存する。
 ssh jdu-ubuntu 'cd ~/jdu-lab/p6 && printf "REMOTE_USER=%s\nREMOTE_HOST=%s\nREMOTE_PATH=%s\n" "$(id -un)" "$(hostname)" "$HOME" > practice-remote-result.txt'
 ```
 
-内容をremoteで確認する。
+内容を接続先で確認する。
 
 ```bash
 # SSH経由でUbuntu上の結果ファイルを表示する。
@@ -996,7 +1013,7 @@ exit
 
 Ubuntu側2件がPASSになる。
 
-#### 手順8: Result fileをdownloadする
+#### 手順8: 結果ファイルをダウンロードする
 
 CloudShellで実行する。
 
@@ -1026,6 +1043,8 @@ jdu-check P6
 
 CloudShell側4件がPASSになったら、M6へ進む。
 
+<!-- page -->
+
 ## 学習順序
 
 教科書の章は授業回数と一対一ではない。理解した範囲から演習へ進み、必要なら章へ戻る。
@@ -1044,4 +1063,18 @@ P0 → P1 → M1 → P2 → M2 → P3 → M3 → P4 → M4
    → P5 → M5 → P6 → M6 → M7（統合課題）
 ```
 
-Pは問題文だけで試してから解答例を見ることも、解答例を見ながら進めることもできる。M1～M6ではPの手順を見ずに、必要なcommandを自分で選ぶ。M7では、M2、M4、M5で学んだ内容を統合する。
+Pは問題文だけで試してから解答例を見ることも、解答例を見ながら進めることもできる。M1～M6ではPの手順を見ずに、必要なコマンドを自分で選ぶ。M7では、M2、M4、M5で学んだ内容を統合する。
+
+### 次の課題へ移る前に
+
+| 練習 | 自分の画面を見て説明できること |
+|---|---|
+| P0 | Ubuntuの版とカーネルの版を、どの出力から拾ったか |
+| P1 | ログの途中にあるWARNと最後の4行で、選び方がどう違うか |
+| P2 | 共有先でファイルを作れないことが、なぜ成功の証拠になるか |
+| P3 | 停止対象を同名の別プロセスとどう見分けたか |
+| P4 | 現在の稼働と自動起動を示す行はどれか |
+| P5 | 自分の要求がログに残ったと何から分かるか |
+| P6 | どこから送り、どこで結果を作り、どこに戻したか |
+
+この確認は復習用で、提出や採点の項目は増えない。

@@ -1,21 +1,14 @@
-﻿<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.9.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 549 484"><svg class="d2-891511414 d2-svg" width="549" height="484" viewBox="-38 -38 549 484"><rect x="-38" y="-38" width="549" height="484" rx="0" fill="#FFFFFF" stroke-width="0" /><style type="text/css"><![CDATA[
-.d2-891511414 .text-bold {
-	font-family: "NotoSansJP";
-}
-]]></style><style type="text/css"><![CDATA[.shape {
-  shape-rendering: geometricPrecision;
-  stroke-linejoin: round;
-}
-.connection {
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.blend {
-  mix-blend-mode: multiply;
-  opacity: 0.5;
-}
-
-		.d2-891511414 .stroke-B2{stroke:#0D32B2;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.light-code{display: block}.dark-code{display: none}]]></style><g class="dWJ1bnR1 boundary"><g class="shape" ><rect x="0" y="0" width="473" height="335" rx="10" stroke="#173B65" fill="#FAFBFD" style="stroke-width:3;" /></g><text x="236.5" y="29" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">Ubuntuディストリビューション</text></g><g class="aG9zdA== hardware"><g class="shape" ><rect x="0" y="335" width="473" height="74" rx="10" stroke="#B66516" fill="#FFF0D6" style="stroke-width:2;" /></g><text x="236.5" y="381.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">ハードウェアまたは仮想マシン</text></g><g class="dWJ1bnR1LmFwcHM= app"><g class="shape" ><rect x="0" y="39" width="473" height="74" rx="10" stroke="#23834D" fill="#E5F5EA" style="stroke-width:2;" /></g><text x="236.5" y="85.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">アプリケーション・サービス</text></g><g class="dWJ1bnR1Lm1hbmFnZW1lbnQ= identity"><g class="shape" ><rect x="0" y="113" width="473" height="74" rx="10" stroke="#6941A5" fill="#F0E8FF" style="stroke-width:2;" /></g><text x="236.5" y="159.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">systemd・APT・設定</text></g><g class="dWJ1bnR1LnVzZXJzcGFjZQ== app"><g class="shape" ><rect x="0" y="187" width="473" height="74" rx="10" stroke="#23834D" fill="#E5F5EA" style="stroke-width:2;" /></g><text x="236.5" y="233.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">ライブラリ・コマンド・シェル</text></g><g class="dWJ1bnR1Lmtlcm5lbA== os"><g class="shape" ><rect x="0" y="261" width="473" height="74" rx="10" stroke="#2563A6" fill="#E8F1FF" style="stroke-width:2;" /></g><text x="236.5" y="307.5" fill="#172033" class="text-bold" style="text-anchor:middle;font-size:24px">Linuxカーネル</text></g><mask id="d2-891511414" maskUnits="userSpaceOnUse" x="-38" y="-38" width="549" height="484">
-<rect x="-38" y="-38" width="549" height="484" fill="white"></rect>
-
-</mask></svg></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="202" viewBox="0 0 1000 202" font-family="Noto Sans CJK JP,Noto Sans JP,Yu Gothic,sans-serif">
+<title>Ubuntuを構成するもの</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#122c46"/></marker></defs>
+<rect x="0" y="0" width="1000" height="202" rx="8" fill="#f6f8fa"/>
+<rect x="16" y="14" width="968" height="52" rx="8" fill="#122c46"/>
+<text text-anchor="middle" x="181" y="48" font-size="23" font-weight="700" fill="white">Ubuntu</text>
+<text text-anchor="middle" x="660" y="48" font-size="22" font-weight="500" fill="white">一つの環境として配布・更新する</text>
+<rect x="16" y="75" width="968" height="52" rx="8" fill="#d8f2ed"/>
+<text text-anchor="middle" x="181" y="109" font-size="23" font-weight="700" fill="#00786a">ユーザー空間</text>
+<text text-anchor="middle" x="660" y="109" font-size="22" font-weight="500" fill="#122c46">Bash・GNU coreutils・ライブラリ・APT・systemd</text>
+<rect x="16" y="136" width="968" height="52" rx="8" fill="#e2edfa"/>
+<text text-anchor="middle" x="181" y="170" font-size="23" font-weight="700" fill="#265d98">Linuxカーネル</text>
+<text text-anchor="middle" x="660" y="170" font-size="22" font-weight="500" fill="#122c46">プロセス・ファイル・機器・通信などを管理する</text>
+</svg>
