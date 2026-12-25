@@ -1,0 +1,11 @@
+[
+  {"titles":{"ja":"OSとシェルの基本","uz":"Operatsion tizim va shell asoslari","ru":"Основы ОС и оболочки"},"items":["01","02","03","P0"]},
+  {"titles":{"ja":"ファイルと入出力","uz":"Fayllar va kiritish-chiqarish","ru":"Файлы и ввод-вывод"},"items":["04","05","P1","M1"]},
+  {"titles":{"ja":"ユーザーとアクセス権","uz":"Foydalanuvchilar va ruxsatlar","ru":"Пользователи и права доступа"},"items":["06","07","P2","M2"]},
+  {"titles":{"ja":"プロセスとパッケージ","uz":"Jarayonlar va paketlar","ru":"Процессы и пакеты"},"items":["08","09","P3","M3"]},
+  {"titles":{"ja":"サービスの管理","uz":"Xizmatlarni boshqarish","ru":"Управление службами"},"items":["10","P4","M4"]},
+  {"titles":{"ja":"通信とログの確認","uz":"Ulanish va jurnallarni tekshirish","ru":"Проверка соединений и журналов"},"items":["11","P5","M5"]},
+  {"titles":{"ja":"SSHとファイル転送","uz":"SSH va fayl uzatish","ru":"SSH и передача файлов"},"items":["12","P6","M6"]},
+  {"titles":{"ja":"総合ミッションとまとめ","uz":"Yakuniy topshiriq va xulosa","ru":"Итоговое задание и выводы"},"items":["M7","afterword"]},
+  {"titles":{"ja":"共通の手順と早見表","uz":"Umumiy qoidalar va lug‘at","ru":"Общие правила и справочник"},"items":["practice","missions","reference"]}
+]

@@ -5,7 +5,10 @@ import binascii
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
 import sys
+import time
 from urllib.parse import urlsplit, parse_qs
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -29,8 +32,52 @@ def load_config():
     }
 
 
+def run_check(task):
+    if not re.fullmatch(r"P[0-6]|M[1-7]", task):
+        raise ValueError("Unknown task")
+    checks = [["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
+               "jdu-ubuntu", "/usr/local/bin/jdu-check", task]]
+    if task in ("P6", "M6"):
+        checks.append([str(Path.home() / ".local/bin/jdu-cloudcheck"), task])
+    saved = True
+    for command in checks:
+        try:
+            result = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True,
+                                    timeout=90, text=True, errors="replace")
+            print(result.stdout, flush=True)
+            saved = saved and bool(re.search(r"(?m)^REPORT    PASS ", result.stdout))
+        except (subprocess.TimeoutExpired, OSError):
+            saved = False
+    return saved
+
+
+def browser_grading(endpoint, server_id, token):
+    def report(**fields):
+        request = Request(endpoint + "/student/check",
+                          data=json.dumps({"server_id": server_id, **fields}).encode(),
+                          headers={"Content-Type": "application/json", "Authorization": "Bearer " + token},
+                          method="POST")
+        with urlopen(request, timeout=15) as result:
+            return json.load(result)
+
+    print("Browser grading for this Lab only (60 min). Stop with Ctrl+C. Keep this CloudShell tab open.", flush=True)
+    end = time.monotonic() + 3600
+    try:
+        while time.monotonic() < end:
+            job = report()
+            if job:
+                if not re.fullmatch(r"[0-9a-f]{32}", job.get("id", "")):
+                    raise ValueError("Invalid check ID")
+                report(id=job["id"], saved=run_check(job["task"]))
+            time.sleep(10)
+    except KeyboardInterrupt:
+        print("Browser grading stopped.")
+    return 0
+
+
 def main():
-    if len(sys.argv) != 1:
+    browser = sys.argv[1:] == ["--grade"]
+    if len(sys.argv) != 1 and not browser:
         raise ValueError("Run jdu-my-progress without arguments.")
     config = load_config()
     endpoint = config.get("JDU_PROGRESS_ENDPOINT", "").rstrip("/")
@@ -42,6 +89,11 @@ def main():
     origin = urlsplit(endpoint)
     if origin.scheme != "https" or not origin.netloc or origin.username or origin.password or origin.query or origin.fragment or len(token) < 32:
         raise ValueError("Invalid progress configuration.")
+    if browser:
+        state = Path(os.environ.get("JDU_STUDENT_STATE_DIR", str(Path.home() / ".jdu-student")))
+        if not (state / "progress.env").is_file():
+            raise ValueError("Use --grade in CloudShell.")
+        return browser_grading(endpoint, server_id, token)
     request = Request(endpoint + "/student/session", data=json.dumps({"server_id": server_id}).encode(),
                       headers={"Content-Type": "application/json", "Authorization": "Bearer " + token}, method="POST")
     with urlopen(request, timeout=20) as result:

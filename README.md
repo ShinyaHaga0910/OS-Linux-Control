@@ -1,6 +1,10 @@
 # OS-Linux-Control — 2026
 
-学生向けの言語別入口: [日本語](2026/materials/ubuntu_os_foundations/docs/ja/README.md) · [Русский](2026/materials/ubuntu_os_foundations/docs/ru/README.md) · [O‘zbekcha](2026/materials/ubuntu_os_foundations/docs/uz/README.md)
+**[ブラウザで教科書を読む](https://shinyahaga0910.github.io/OS-Linux-Control/)**
+
+初回準備、全12章、練習P、自力課題M、早見表を同じ入口から開けます。採点は教員が案内する別サイトで行います。PDFのダウンロードは不要です。
+
+GitHubで読む場合の言語別入口: [日本語](2026/materials/ubuntu_os_foundations/docs/ja/README.md) · [Русский](2026/materials/ubuntu_os_foundations/docs/ru/README.md) · [O‘zbekcha](2026/materials/ubuntu_os_foundations/docs/uz/README.md)
 
 Japan Digital UniversityのOS・Linux基礎を学ぶ公開教材と実習環境です。2026年度は[Introduction-CyberSecurity](https://github.com/ShinyaHaga0910/Introduction-CyberSecurity)という統合科目の前半で使用し、2027年度以降は独立した科目の教材として使えるように管理します。担当教員の個人GitHubアカウントで管理します。
 
@@ -20,6 +24,7 @@ Japan Digital UniversityのOS・Linux基礎を学ぶ公開教材と実習環境�
 
 ## 教員・制作担当者向け
 
+- [教材サイトの更新・Google認証付き採点サイトの設定](development/student-portal/README.md)
 - [進捗サーバーの構築・更新](./2026/lab/teacher/README.md)
 - [学生手順の試行](./2026/STUDENT_TRIAL.md)
 - [教科書・演習・採点の対応表](2026/materials/ubuntu_os_foundations/instructor/coverage.md)

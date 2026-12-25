@@ -376,11 +376,24 @@ assert not any(value["Type"].startswith("AWS::EC2::") for value in resources.val
 assert resources["ProgressTable"]["Type"] == "AWS::DynamoDB::Table"
 assert resources["ProgressTable"]["Properties"]["BillingMode"] == "PAY_PER_REQUEST"
 assert resources["ProgressTable"]["Properties"]["TimeToLiveSpecification"]["Enabled"] is True
-assert resources["ProgressFunction"]["Properties"]["Code"]["ZipFile"] == lambda_source
+import base64, gzip, re
+from pathlib import Path
+embedded = resources["ProgressFunction"]["Properties"]["Code"]["ZipFile"]
+packed = re.search('CHECKS_PAGE = "([^"]+)"', embedded)[1]
+assert embedded.replace(packed, "") == lambda_source
+assert gzip.decompress(base64.b64decode(packed)) == Path(sys.argv[2]).with_name("checks.html").read_bytes()
+assert Path(sys.argv[1]).stat().st_size <= 51200
 assert template["Parameters"]["AdminKeyHash"]["NoEcho"] is True
 assert template["Parameters"]["RegistrationKeyHash"]["NoEcho"] is True
 route_keys = {value["Properties"]["RouteKey"] for value in resources.values() if value["Type"] == "AWS::ApiGatewayV2::Route"}
-assert route_keys == {"POST /register", "POST /status", "POST /link-email", "POST /submit", "POST /admin/session", "GET /dashboard", "GET /health", "POST /student/session", "GET /student/progress"}
+assert route_keys == {"POST /register", "POST /status", "POST /link-email", "POST /submit", "POST /admin/session", "GET /dashboard", "GET /health", "POST /student/session", "GET /student/progress",
+                      "GET /portal/me", "POST /portal/link", "GET /checks",
+                      "POST /portal/check", "POST /student/check"}
+assert template["Parameters"]["PortalGoogleClientId"]["Default"] == ""
+for key in ("PortalMeGET", "PortalLinkPOST", "PortalCheckPOST"):
+    assert resources[key]["Condition"] == "HasPortal"
+    assert resources[key]["Properties"]["AuthorizationType"] == "JWT"
+    assert resources[key]["Properties"]["AuthorizerId"] == {"Ref": "PortalAuthorizer"}
 assert template["Outputs"]["BaseUrl"]["Value"]["Fn::Sub"].startswith("https://")
 assert 'M6U|M6C' in lambda_source
 assert 'P[0-6]|P6U|P6C' in lambda_source

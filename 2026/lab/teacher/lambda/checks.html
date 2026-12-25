@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uz"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-client" content="__CLIENT__">
+<title>JDU · OS &amp; Linux</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px 16px;max-width:820px;background:#f4f7fa;color:#132a40;font:16px/1.65 system-ui,sans-serif}
+header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+main{margin:20px 0;padding:clamp(16px,4vw,36px);border:1px solid #d7e1e6;border-radius:16px;background:white}
+button,input,select{font:inherit;color:inherit;padding:9px 14px;border-radius:8px;border:1px solid #b9cbd4;background:white;max-width:100%}
+button{cursor:pointer;font-weight:620;color:#00675e}
+button:hover,button[aria-pressed=true],#grade{background:#00675e;color:white}
+button:disabled{opacity:.55;cursor:wait}
+a{color:#00675e}
+code{display:block;color:#b4fbe6;padding:12px;background:#112a41;border-radius:9px;overflow:auto}
+h1{font-size:1.5em;margin-top:0}
+.row{padding:12px 0;border-bottom:1px solid #d7e1e6}
+.row button{min-width:60px}
+.active{background:#e8f5f2}
+#alert{color:#953820}
+form button{margin-top:8px}
+strong{color:#00675e}
+</style></head>
+<body><header><b>JDU &nbsp; / &nbsp; OS &amp; Linux</b>
+<nav><button lang="uz">O‘zbekcha</button><button lang="ru">Русский</button><button lang="ja">日本語</button></nav></header>
+<p role="alert" id="alert"></p>
+<main><h1 id="title"></h1><section id="login"><p id="intro"></p><div id="signin"></div></section>
+<section id="authed" hidden><button id="logout"></button>
+<form hidden><p id="hint"></p><input name="code" autocomplete="off" maxlength="22" required pattern="[A-Za-z0-9_\\-]{22}"><button id="pair"></button></form>
+<section id="lab" hidden>
+<p id="guide"></p><code>jdu-my-progress --grade</code>
+<p><select id="task" aria-label="Lab"></select> <button id="grade"></button> <button id="refresh"></button></p>
+<p role="status" id="state"></p><div id="list"></div>
+</section></section></main><a id="back"></a>
+<script nonce="__NONCE__">
+"use strict";
+const copy = {
+ ja:["採点結果","大学のGoogleアカウント（@jdu.uz）でログインしてください。","ログアウト","CloudShellで jdu-my-progress を実行し、表示されたURLを開きます。本人の進捗ページにある使い切りコードだけを入力してください。Labに登録したメールと同じアカウントを使います。","Labを連携","別タブのCloudShellで下のコマンドを実行し、開いたまま採点してください。受付は60分間です。Ctrl+Cで終了できます。","採点する","結果を更新","未提出","教材に戻る","JDUアカウント、連携コード、Labの接続を確認して再試行してください。","受付待ち","採点中","結果を保存しました","提出できませんでした","受付時間が過ぎました"],
+ ru:["Результаты","Войдите с аккаунтом Google университета (@jdu.uz).","Выйти","Выполните jdu-my-progress в CloudShell. Откройте личную страницу по ссылке и введите только одноразовый код. Адрес в Lab должен совпадать с адресом Google.","Подключить Lab","В отдельной вкладке CloudShell выполните команду ниже. Оставьте вкладку открытой на время проверки. Сеанс длится 60 минут. Для выхода нажмите Ctrl+C.","Оценить","Обновить","Нет отправки","К учебнику","Проверьте аккаунт JDU, код и подключение к Lab.","Ожидание Lab","Проверка","Сохранено","Ошибка отправки","Время ожидания истекло"],
+ uz:["Natijalar","Universitet Google hisobingiz (@jdu.uz) bilan kiring.","Chiqish","CloudShell’da jdu-my-progress ni bajaring. Shaxsiy sahifani ochib, faqat bir martalik kodni kiriting. Lab va Google email manzillari bir xil bo‘lishi kerak.","Labni bog‘lash","CloudShell’ning alohida oynasida quyidagi buyruqni bajaring. Oynani ochiq qoldiring. Seans 60 daqiqa davom etadi. To‘xtatish uchun Ctrl+C ni bosing.","Baholash","Yangilash","Hali yuborilmadi","Darslikka qaytish","JDU hisobini, kodni va Lab ulanishini tekshiring.","Lab kutilmoqda","Tekshirilmoqda","Saqlandi","Yuborilmadi","Kutish vaqti tugadi"]
+};
+const $=id=>document.getElementById(id), form=document.querySelector("form");
+const query=new URLSearchParams(location.search);
+const tasks=["P0","P1","M1","P2","M2","P3","M3","P4","M4","P5","M5","P6","M6","M7"];
+for (const task of tasks) $("task").add(new Option(task,task));
+if(tasks.includes(query.get("task"))) $("task").value=query.get("task");
+let lang=Object.hasOwn(copy,query.get("lang"))?query.get("lang"):"uz";
+let token,data,poll,expiry,serial=0;
+function draw(){
+ const t=copy[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll("nav button").forEach(el=>{
+   el.onclick=()=>{lang=el.lang;draw()};
+   el.setAttribute("aria-pressed",el.lang===lang);
+ });
+ ["title","intro","logout","hint","pair","guide","grade","refresh","","back"].forEach((id,i)=>{if(id) $(id).textContent=t[i]});
+ form.elements.code.setAttribute("aria-label",t[4]);
+ $("back").href="https://shinyahaga0910.github.io/OS-Linux-Control/#"+lang+"/"+$("task").value;
+ $("login").hidden=!!data;
+ $("authed").hidden=!data;
+ form.hidden=!data||data.linked;
+ $("lab").hidden=!data?.linked;
+ $("list").replaceChildren();
+ $("state").textContent="";
+ if(!data?.linked)return;
+ const job=data.job;
+ $("grade").disabled=["waiting","running"].includes(job.state);
+ if(job.state)$("state").textContent=job.task+" · "+t[11+["waiting","running","saved","failed","expired"].indexOf(job.state)];
+ for(const id of tasks){
+   const row=document.createElement("div"), button=document.createElement("button");
+   button.textContent=id;
+   button.onclick=()=>{$("task").value=id;draw();$("grade").focus()};
+   row.className=id===$("task").value?"row active":"row";
+   const score=data.scores[id];
+   let label=score?(score.complete?"✓ ":"")+score.passed+"/"+score.total:t[8];
+   if(score && ["P6","M6"].includes(id)) label+=" · Ubuntu "+(score.ubuntu?.passed??"–")+"/2 · CloudShell "+(score.cloud?.passed??"–")+"/4";
+   row.append(button,document.createTextNode(label));$("list").append(row);
+ }
+}
+function logout(){
+ serial++; clearTimeout(poll);clearTimeout(expiry);
+ token=data=null;form.reset();$("alert").textContent="";
+ window.google?.accounts.id.disableAutoSelect();draw();
+}
+async function request(path,body){
+ const current=++serial;
+ clearTimeout(poll);
+ $("grade").disabled=true;
+ $("alert").textContent="…";
+ const opts={cache:"no-store",credentials:"omit",redirect:"error",headers:{Authorization:"Bearer "+token}};
+ if(body){opts.method="POST";opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(body)}
+ try{
+   const r=await fetch("/portal/"+path,opts);
+   if(current!==serial)return;
+   if(!r.ok){if(r.status===403||r.status===401)logout();$("alert").textContent=copy[lang][10];draw();return}
+   const next=await r.json();
+   if(current!==serial)return;
+   const ttl=next.expires*1000-Date.now();
+   if(!(ttl>0)){logout();return}
+   data=next;clearTimeout(expiry);expiry=setTimeout(logout,Math.min(3600000,ttl));
+   $("alert").textContent="";draw();
+   if(data.linked && $("grade").disabled)poll=setTimeout(()=>request("me"),5000);
+ }catch{if(current===serial){$("alert").textContent=copy[lang][10];draw()}}
+}
+$("task").onchange=draw;
+$("grade").onclick=()=>request("check",{task:$("task").value});
+$("refresh").onclick=()=>request("me");
+$("logout").onclick=logout;
+form.onsubmit=e=>{e.preventDefault();request("link",{code:form.elements.code.value.trim()});form.reset()};
+window.addEventListener("pageshow",e=>{if(e.persisted)logout()});
+draw();
+const sdk=document.createElement("script");
+sdk.src="https://accounts.google.com/gsi/client";
+sdk.onload=()=>{
+ google.accounts.id.initialize({client_id:document.querySelector('meta[name="google-client"]').content,
+   hd:"jdu.uz",auto_select:false,callback:r=>{token=r.credential;request("me")}});
+ google.accounts.id.renderButton($("signin"),{size:"large",locale:lang});
+};
+sdk.onerror=()=>{$("alert").textContent=copy[lang][10]};
+document.head.append(sdk);
+</script></body></html>

@@ -297,3 +297,118 @@ assert app.handler(event("POST /submit", submit_body, auth), None)["statusCode"]
 assert app.handler(event("POST /student/session", {"server_id": server_id}, auth), None)["statusCode"] == 200
 assert app.handler(event("POST /admin/session", {}, {"X-JDU-Admin-Key": admin_key}), None)["statusCode"] == 200
 print("PASS retired registration key rejected while existing submission and viewing remain available")
+
+def delete_once(TableName, Key, ConditionExpression, ExpressionAttributeValues):
+    old = fake_ddb.items.get(Key["pk"]["S"])
+    assert ConditionExpression == "expiresAt > :now"
+    if not old or int(old["expiresAt"]["N"]) <= int(ExpressionAttributeValues[":now"]["N"]):
+        raise ConditionalCheckFailedException()
+    del fake_ddb.items[Key["pk"]["S"]]
+
+
+fake_ddb.delete_item = delete_once
+client = "999-unit.apps.googleusercontent.com"
+claims = {"iss": "https://accounts.google.com", "aud": client, "hd": "jdu.uz",
+          "email_verified": "true", "email": "updated@jdu.uz", "sub": "123",
+          "exp": str(int(app.time.time()) + 600)}
+
+
+def portal(route="GET /portal/me", code=None, overrides=None, origin="https://abc.execute-api.us-east-1.amazonaws.com"):
+    request = event(route, {"code": code}, {"Origin": origin})
+    request["requestContext"]["authorizer"] = {"jwt": {"claims": {**claims, **(overrides or {})}}}
+    return app.handler(request, None)
+
+
+def new_code():
+    result = app.handler(event("POST /student/session", {"server_id": server_id}, auth), None)
+    token = parse_qs(urlparse(json.loads(result["body"])["url"]).query)["session"][0]
+    personal = app.handler(event("GET /student/progress", query={"session": token}), None)
+    code = app.re.search(r"<code>([A-Za-z0-9_-]{22})</code>", personal["body"])[1]
+    assert code not in app.handler(event("GET /dashboard", query={"session": session_token}), None)["body"]
+    return code
+
+
+assert portal()["statusCode"] == 403
+app.PORTAL_CLIENT = client
+import base64, gzip
+from pathlib import Path
+app.CHECKS_PAGE = base64.b64encode(gzip.compress(Path(source_path).with_name("checks.html").read_bytes()))
+landing = app.handler(event("GET /checks"), None)
+assert landing["statusCode"] == 200 and client in landing["body"]
+assert "__NONCE__" not in landing["body"] and "frame-ancestors 'none'" in landing["headers"]["Content-Security-Policy"]
+assert portal(origin="")["statusCode"] == 200
+assert portal(origin="https://example.org")["statusCode"] == 403
+assert app.handler(event("GET /portal/me", headers={"Origin": "https://abc.execute-api.us-east-1.amazonaws.com"}), None)["statusCode"] == 403
+for key, value in dict(iss="", aud="other", hd="", email_verified=False, email="a@example.org", sub="", exp=1).items():
+    assert portal(overrides={key: value})["statusCode"] == 403
+assert json.loads(portal()["body"])["linked"] is False
+link = "POST /portal/link"
+expired = new_code()
+fake_ddb.items["PAIR#" + app.digest(expired)]["expiresAt"]["N"] = "1"
+assert portal(link, expired)["statusCode"] == 400
+code = new_code()
+assert portal(link, code, {"email": "other@jdu.uz"})["statusCode"] == 400
+assert portal(link, code)["statusCode"] == 200
+assert portal(link, code)["statusCode"] == 400
+result = portal()
+assert result["headers"]["Cache-Control"] == "no-store"
+assert "Access-Control-Allow-Origin" not in result["headers"]
+assert not any(value in result["body"] for value in [server_id, "@jdu.uz", "tokenHash", code])
+data = json.loads(result["body"])
+assert data["linked"] and data["scores"]["P6"]["total"] == 6 and "P0" in data["scores"]
+assert not json.loads(portal(overrides={"sub": "456"})["body"])["linked"]
+assert not json.loads(portal(overrides={"email": "other@jdu.uz"})["body"])["linked"]
+original_put = fake_ddb.put_item
+original_update = fake_ddb.update_item
+
+
+def put_job(TableName, Item, ConditionExpression, ExpressionAttributeValues):
+    key = Item["pk"]["S"]
+    old = fake_ddb.items.get(key)
+    if old and int(old["deadline"]["N"]) > int(ExpressionAttributeValues[":now"]["N"]):
+        raise ConditionalCheckFailedException()
+    original_put(TableName, Item)
+
+
+def update_job(TableName, Key, UpdateExpression, ConditionExpression, ExpressionAttributeValues):
+    old = fake_ddb.items[Key["pk"]["S"]]
+    values = ExpressionAttributeValues
+    if old["jobId"] != values[":id"] or old["jobState"] != values[":old"]:
+        raise ConditionalCheckFailedException()
+    old.update(jobState=values[":state"], deadline=values[":deadline"])
+
+
+def request_task(task, sub="123"):
+    request = event("POST /portal/check", {"task": task}, {"Origin": "https://abc.execute-api.us-east-1.amazonaws.com"})
+    request["requestContext"]["authorizer"] = {"jwt": {"claims": {**claims, "sub": sub}}}
+    return app.handler(request, None)
+
+
+def lab(headers, **fields):
+    return app.handler(event("POST /student/check", {"server_id":server_id, **fields}, headers), None)
+
+
+fake_ddb.put_item = put_job
+fake_ddb.update_item = update_job
+assert request_task("P2", "456")["statusCode"] == 400
+assert request_task("M0")["statusCode"] == 400
+assert request_task("M7")["statusCode"] == 200
+assert json.loads(request_task("P2")["body"])["job"]["task"] == "M7"
+assert lab({})["statusCode"] == 403
+job = json.loads(lab(auth)["body"])
+assert job["task"] == "M7"
+assert json.loads(lab(auth)["body"]) == {}
+lab(auth, id="unrelated", saved=True)
+assert json.loads(portal()["body"])["job"]["state"] == "running"
+lab(auth, id=job["id"], saved=True)
+assert json.loads(portal()["body"])["job"]["state"] == "saved"
+assert json.loads(request_task("P6")["body"])["job"]["task"] == "P6"
+fake_ddb.items["CHECK#" + server_id]["deadline"] = {"N": "0"}
+assert json.loads(lab(auth)["body"]) == {}
+assert json.loads(portal()["body"])["job"]["state"] == "expired"
+fake_ddb.put_item, fake_ddb.update_item = original_put, original_update
+print("PASS browser grading ownership, task allowlist, duplicate requests and expiry")
+
+fake_ddb.items["SERVER#" + server_id]["tokenHash"] = {"S": "revoked"}
+assert not json.loads(portal()["body"])["linked"]
+print("PASS student portal identity, expiry, one-time pairing, score isolation and revocation")
